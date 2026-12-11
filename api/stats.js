@@ -1,17 +1,17 @@
 const https = require('https');
 
 // ============================================================
-// USER CONFIGURATION
+// USER CONFIGURATION (Set in Vercel Environment Variables)
 // ============================================================
 const LAT = process.env.LAT || 26.9124;
 const LON = process.env.LON || 75.7873;
 const CITY_LABEL = process.env.CITY_LABEL || 'Jaipur';
 
 const VALORANT_REGION = process.env.VALORANT_REGION || 'ap';
+const VALORANT_PLATFORM = process.env.VALORANT_PLATFORM || 'pc';
 const VALORANT_NAME = process.env.VALORANT_NAME || 'ARKEE';
 const VALORANT_TAG = process.env.VALORANT_TAG || 'FTW';
-const HENRIK_API_KEY =
-  process.env.HENRIK_API_KEY || '';
+const HENRIK_API_KEY = (process.env.HENRIK_API_KEY || '').trim();
 // ============================================================
 
 const CACHE_TTL_MS = 60 * 1000;
@@ -19,12 +19,12 @@ let cachedPayload = null;
 let lastFetchTime = 0;
 let inFlightPromise = null;
 
-function fetchUrl(url, options) {
+function fetchDetailed(url, options) {
   const opts = options || {};
-  const timeoutMs = opts.timeout || 5000;
+  const timeoutMs = opts.timeout || 6000;
   const headers = Object.assign(
     {
-      'User-Agent': 'Mozilla/5.0 (compatible; iPadDeskClock/2.0)',
+      'User-Agent': 'Mozilla/5.0 (compatible; iPadDeskClock/2.1)',
       'Accept': 'application/json, application/rss+xml, text/xml;q=0.9, */*;q=0.8'
     },
     opts.headers || {}
@@ -37,7 +37,7 @@ function fetchUrl(url, options) {
         res.statusCode < 400 &&
         res.headers.location
       ) {
-        fetchUrl(res.headers.location, opts).then(resolve);
+        fetchDetailed(res.headers.location, opts).then(resolve);
         return;
       }
 
@@ -46,27 +46,39 @@ function fetchUrl(url, options) {
         body += chunk;
       });
       res.on('end', function () {
-        if (res.statusCode >= 200 && res.statusCode < 300) {
-          resolve(body);
-        } else {
-          resolve(null);
-        }
+        resolve({
+          ok: res.statusCode >= 200 && res.statusCode < 300,
+          status: res.statusCode,
+          body: body
+        });
       });
     });
 
     req.setTimeout(timeoutMs, function () {
       req.destroy();
-      resolve(null);
+      resolve({ ok: false, status: 408, body: '', error: 'Timeout' });
     });
 
-    req.on('error', function () {
-      resolve(null);
+    req.on('error', function (err) {
+      resolve({
+        ok: false,
+        status: 0,
+        body: '',
+        error: err && err.message ? err.message : 'Network error'
+      });
     });
   });
 }
 
+function fetchUrl(url, options) {
+  return fetchDetailed(url, options).then(function (res) {
+    return res.ok ? res.body : null;
+  });
+}
+
 function fetchJson(url, options) {
-  return fetchUrl(url, options).then(function (text) {
+  const opts = typeof options === 'number' ? { timeout: options } : options;
+  return fetchUrl(url, opts).then(function (text) {
     if (!text) return null;
     try {
       return JSON.parse(text);
@@ -158,7 +170,7 @@ async function fetchTopSteamGame() {
       const url =
         'https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=' +
         game.appid;
-      return fetchJson(url, { timeout: 4000 }).then(function (data) {
+      return fetchJson(url, { timeout: 4500 }).then(function (data) {
         const count =
           data && data.response && typeof data.response.player_count === 'number'
             ? data.response.player_count
@@ -184,48 +196,89 @@ async function fetchTopSteamGame() {
 }
 
 async function fetchValorantRank() {
-  const encodedName = encodeURIComponent(VALORANT_NAME);
-  const encodedTag = encodeURIComponent(VALORANT_TAG);
-  const url =
-    'https://api.henrikdev.xyz/valorant/v2/mmr/' +
-    encodeURIComponent(VALORANT_REGION) +
-    '/' +
-    encodedName +
-    '/' +
-    encodedTag;
+  const riotId = VALORANT_NAME + '#' + VALORANT_TAG;
 
-  const headers = {};
-  if (HENRIK_API_KEY) {
-    headers['Authorization'] = HENRIK_API_KEY;
+  if (!HENRIK_API_KEY) {
+    return {
+      configured: false,
+      riotId: riotId,
+      rank: 'Missing API Key',
+      rr: 0,
+      peak: '',
+      note: 'Add HENRIK_API_KEY in Vercel & Redeploy'
+    };
   }
 
-  const res = await fetchJson(url, { timeout: 4500, headers: headers });
-  if (res && res.status === 200 && res.data && res.data.current_data) {
-    const cur = res.data.current_data;
-    const peak =
-      res.data.highest_rank && res.data.highest_rank.patched_tier
-        ? res.data.highest_rank.patched_tier
+  const url =
+    'https://api.henrikdev.xyz/valorant/v3/mmr/' +
+    encodeURIComponent(VALORANT_REGION) +
+    '/' +
+    encodeURIComponent(VALORANT_PLATFORM) +
+    '/' +
+    encodeURIComponent(VALORANT_NAME) +
+    '/' +
+    encodeURIComponent(VALORANT_TAG);
+
+  const resp = await fetchDetailed(url, {
+    timeout: 9000,
+    headers: { Authorization: HENRIK_API_KEY }
+  });
+
+  let parsed = null;
+  if (resp.body) {
+    try {
+      parsed = JSON.parse(resp.body);
+    } catch (e) {
+      parsed = null;
+    }
+  }
+
+  if (resp.ok && parsed && parsed.data) {
+    const cur = parsed.data.current || {};
+    const tierName =
+      cur.tier && cur.tier.name ? cur.tier.name : 'Unranked';
+    const peakName =
+      parsed.data.peak && parsed.data.peak.tier && parsed.data.peak.tier.name
+        ? parsed.data.peak.tier.name
         : '';
+
     return {
       configured: true,
-      riotId: VALORANT_NAME + '#' + VALORANT_TAG,
-      rank: cur.currenttierpatched || 'Unranked',
-      rr: typeof cur.ranking_in_tier === 'number' ? cur.ranking_in_tier : 0,
+      riotId: riotId,
+      rank: tierName,
+      rr: typeof cur.rr === 'number' ? cur.rr : 0,
       lastChange:
-        typeof cur.mmr_change_to_last_game === 'number'
-          ? cur.mmr_change_to_last_game
-          : null,
-      peak: peak
+        typeof cur.last_change === 'number' ? cur.last_change : null,
+      peak: peakName,
+      note: tierName === 'Unranked' && peakName ? 'Peak: ' + peakName : ''
     };
+  }
+
+  let reason = 'HTTP ' + resp.status;
+  if (resp.status === 401 || resp.status === 403) {
+    reason = 'Invalid API Key (401)';
+  } else if (resp.status === 404) {
+    reason = 'Account/Region Not Found (404)';
+  } else if (resp.status === 429) {
+    reason = 'Rate Limited (429)';
+  } else if (resp.status === 408) {
+    reason = 'Riot Upstream Timeout';
+  } else if (
+    parsed &&
+    parsed.errors &&
+    parsed.errors[0] &&
+    parsed.errors[0].message
+  ) {
+    reason = parsed.errors[0].message;
   }
 
   return {
     configured: true,
-    riotId: VALORANT_NAME + '#' + VALORANT_TAG,
-    rank: 'Unranked / Syncing',
+    riotId: riotId,
+    rank: 'Rank Unavailable',
     rr: 0,
     peak: '',
-    note: 'Play 1 comp match or retrying'
+    note: reason
   };
 }
 
@@ -252,14 +305,14 @@ async function refreshAllStats() {
   const newsUrl = 'https://dotesports.com/feed';
 
   const results = await Promise.all([
-    fetchJson(weatherUrl, 4500),
-    fetchJson(aqiUrl, 4500),
-    fetchJson(fxUrl, 4500),
-    fetchJson(cryptoUrl, 4500),
-    fetchJson(goldUrl, 4000),
+    fetchJson(weatherUrl, 5000),
+    fetchJson(aqiUrl, 5000),
+    fetchJson(fxUrl, 5000),
+    fetchJson(cryptoUrl, 5000),
+    fetchJson(goldUrl, 4500),
     fetchValorantRank(),
     fetchTopSteamGame(),
-    fetchUrl(newsUrl, { timeout: 4500 })
+    fetchUrl(newsUrl, { timeout: 5000 })
   ]);
 
   const weather = results[0];
