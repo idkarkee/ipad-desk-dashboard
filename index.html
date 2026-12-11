@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Nothing Desk">
+  <title>Nothing Pixel Desk Clock</title>
+  <style type="text/css">
+    * {
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #050403;
+      color: #ff9f1c;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    #app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 16px 26px 20px 26px;
+      background-color: #050403;
+      -webkit-transition: opacity 0.6s ease;
+      transition: opacity 0.6s ease;
+    }
+
+    body.night-mode #app {
+      opacity: 0.38;
+    }
+
+    .top-bar {
+      width: 100%;
+      height: 24px;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #8c5811;
+    }
+
+    .top-left {
+      float: left;
+    }
+
+    .top-right {
+      float: right;
+      cursor: pointer;
+      padding: 2px 10px;
+      border: 1px solid #3a2307;
+      border-radius: 4px;
+      background-color: #120b03;
+      color: #d98216;
+    }
+
+    .clear {
+      clear: both;
+    }
+
+    /* Nothing / Retro Pixel-Matrix Clock Frame */
+    .nothing-bezel {
+      width: 100%;
+      max-width: 860px;
+      margin: 6px auto 0 auto;
+      border: 3px solid #241505;
+      background-color: #140b03;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
+      cursor: pointer;
+    }
+
+    .clock-top-row {
+      display: table;
+      table-layout: fixed;
+      width: 100%;
+      border-bottom: 3px solid #241505;
+    }
+
+    .date-cell {
+      display: table-cell;
+      width: 74%;
+      vertical-align: middle;
+      padding: 12px 18px;
+      border-right: 3px solid #241505;
+      background-color: #190e04;
+      text-align: left;
+    }
+
+    .ampm-cell {
+      display: table-cell;
+      width: 26%;
+      vertical-align: middle;
+      padding: 10px;
+      background-color: #190e04;
+      text-align: center;
+    }
+
+    .ampm-badge {
+      display: inline-block;
+      width: 100%;
+      padding: 6px 0;
+      background-color: #ff9f1c;
+      text-align: center;
+    }
+
+    .clock-digits-row {
+      display: table;
+      table-layout: fixed;
+      width: 100%;
+      background-color: #160c03;
+    }
+
+    .digit-box {
+      display: table-cell;
+      width: 23.5%;
+      vertical-align: middle;
+      text-align: center;
+      padding: 18px 8px;
+      border-right: 3px solid #241505;
+    }
+
+    .digit-box.last {
+      border-right: none;
+    }
+
+    .colon-box {
+      display: table-cell;
+      width: 6%;
+      vertical-align: middle;
+      text-align: center;
+      padding: 18px 0;
+      border-right: 3px solid #241505;
+    }
+
+    /* 4 Groups x 3 Large Across-the-Room Cards */
+    .stats-deck {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 18px;
+      cursor: pointer;
+    }
+
+    .deck-header {
+      width: 100%;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #b56e12;
+    }
+
+    .deck-title {
+      float: left;
+    }
+
+    .deck-dots {
+      float: right;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: #2b1905;
+      border: 1px solid #5c360b;
+      margin-left: 6px;
+    }
+
+    .dot.active {
+      background-color: #ff9f1c;
+      border-color: #ff9f1c;
+      width: 22px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 3px;
+      background-color: #1c1004;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      width: 0%;
+      height: 3px;
+      background-color: #ff9f1c;
+    }
+
+    .cards-row {
+      display: table;
+      table-layout: fixed;
+      width: -webkit-calc(100% + 28px);
+      width: calc(100% + 28px);
+      border-spacing: 14px 0;
+      margin-left: -14px;
+      margin-right: -14px;
+      -webkit-transition: opacity 0.22s ease;
+      transition: opacity 0.22s ease;
+    }
+
+    .cards-row.fading {
+      opacity: 0.12;
+    }
+
+    .big-card {
+      display: table-cell;
+      width: 33.333%;
+      vertical-align: top;
+      background-color: #110903;
+      border: 2px solid #2d1b06;
+      padding: 16px 18px 14px 18px;
+      height: 156px;
+    }
+
+    .card-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: #a86610;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-main {
+      font-size: 30px;
+      font-weight: 700;
+      color: #ff9f1c;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-main.news-headline {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.32;
+      white-space: normal;
+      max-height: 64px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .card-sub {
+      font-size: 14px;
+      font-weight: 500;
+      color: #d98216;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pos {
+      color: #52d669;
+    }
+
+    .neg {
+      color: #ff5947;
+    }
+
+    @media screen and (max-width: 820px) {
+      .card-main {
+        font-size: 22px;
+      }
+      .big-card {
+        padding: 12px;
+        height: 144px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="top-bar">
+      <div class="top-left" id="sync-label">BOOTING MATRIX...</div>
+      <div class="top-right" id="night-btn">NIGHT: AUTO</div>
+      <div class="clear"></div>
+    </div>
+
+    <div class="nothing-bezel" id="clock-bezel">
+      <div class="clock-top-row">
+        <div class="date-cell" id="svg-date"></div>
+        <div class="ampm-cell">
+          <div class="ampm-badge" id="svg-ampm"></div>
+        </div>
+      </div>
+      <div class="clock-digits-row">
+        <div class="digit-box" id="svg-d0"></div>
+        <div class="digit-box" id="svg-d1"></div>
+        <div class="colon-box" id="svg-colon"></div>
+        <div class="digit-box" id="svg-d2"></div>
+        <div class="digit-box last" id="svg-d3"></div>
+      </div>
+    </div>
+
+    <div class="stats-deck" id="stats-deck">
+      <div class="deck-header">
+        <div class="deck-title" id="group-title">GROUP 1/4 &bull; LIVE WORLD DEMOGRAPHICS</div>
+        <div class="deck-dots">
+          <span class="dot active" id="dot-0"></span>
+          <span class="dot" id="dot-1"></span>
+          <span class="dot" id="dot-2"></span>
+          <span class="dot" id="dot-3"></span>
+        </div>
+        <div class="clear"></div>
+      </div>
+
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="cards-row" id="cards-row">
+        <div class="big-card">
+          <div class="card-kicker" id="k-0">--</div>
+          <div class="card-main" id="m-0">--</div>
+          <div class="card-sub" id="s-0">--</div>
+        </div>
+        <div class="big-card">
+          <div class="card-kicker" id="k-1">--</div>
+          <div class="card-main" id="m-1">--</div>
+          <div class="card-sub" id="s-1">--</div>
+        </div>
+        <div class="big-card">
+          <div class="card-kicker" id="k-2">--</div>
+          <div class="card-main" id="m-2">--</div>
+          <div class="card-sub" id="s-2">--</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    (function () {
+      var GLYPHS = {
+        '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
+        '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+        '2': ['01110', '10001', '00001', '00110', '01000', '10000', '11111'],
+        '3': ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
+        '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
+        '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
+        '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'],
+        '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+        '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+        '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
+        ':': ['000', '010', '010', '000', '010', '010', '000'],
+        '-': ['00000', '00000', '00000', '11111', '00000', '00000', '00000'],
+        ' ': ['000', '000', '000', '000', '000', '000', '000'],
+        'A': ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
+        'D': ['11100', '10010', '10001', '10001', '10001', '10010', '11100'],
+        'E': ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
+        'F': ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
+        'H': ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
+        'I': ['01110', '00100', '00100', '00100', '00100', '00100', '01110'],
+        'M': ['10001', '11011', '10101', '10101', '10001', '10001', '10001'],
+        'N': ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
+        'O': ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
+        'P': ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
+        'R': ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
+        'S': ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
+        'T': ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
+        'U': ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
+        'W': ['10001', '10001', '10001', '10101', '10101', '11011', '10001']
+      };
+
+      var DAYS_SHORT = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+      function buildPixelSvg(text, pixelSize, gap, color, offColor, heightPx) {
+        var chars = ('' + text).split('');
+        var charSpacing = 2;
+        var totalCols = 0;
+        var i, r, c;
+
+        for (i = 0; i < chars.length; i++) {
+          var g = GLYPHS[chars[i]] || GLYPHS[' '];
+          totalCols += g[0].length;
+          if (i < chars.length - 1) totalCols += charSpacing;
+        }
+
+        var step = pixelSize + gap;
+        var vbWidth = totalCols * step - gap;
+        var vbHeight = 7 * step - gap;
+        var rects = '';
+        var colOffset = 0;
+
+        for (i = 0; i < chars.length; i++) {
+          var glyph = GLYPHS[chars[i]] || GLYPHS[' '];
+          var cols = glyph[0].length;
+          for (r = 0; r < 7; r++) {
+            for (c = 0; c < cols; c++) {
+              var bit = glyph[r].charAt(c);
+              var fill = bit === '1' ? color : offColor;
+              if (fill) {
+                var x = (colOffset + c) * step;
+                var y = r * step;
+                rects +=
+                  '<rect x="' + x + '" y="' + y + '" width="' + pixelSize +
+                  '" height="' + pixelSize + '" fill="' + fill + '"/>';
+              }
+            }
+          }
+          colOffset += cols + charSpacing;
+        }
+
+        return (
+          '<svg viewBox="0 0 ' + vbWidth + ' ' + vbHeight +
+          '" style="height:' + heightPx + 'px; width:auto; display:inline-block; vertical-align:middle;" ' +
+          'xmlns="http://www.w3.org/2000/svg">' + rects + '</svg>'
+        );
+      }
+
+      var use24Hour = false;
+      var nightOverride = null;
+      var currentGroup = 0;
+      var totalGroups = 4;
+      var rotationMs = 10000;
+      var groupStartTime = new Date().getTime();
+      var newsIndex = 0;
+      var burnInStep = 0;
+      var apiData = null;
+      var lastRenderedClockKey = '';
+
+      var POP_EPOCH_MS = Date.UTC(2026, 11, 11, 0, 0, 0);
+      var POP_BASE = 8342190000;
+      var BIRTHS_PER_SEC = 4.50;
+      var DEATHS_PER_SEC = 1.83;
+      var NET_PER_SEC = BIRTHS_PER_SEC - DEATHS_PER_SEC;
+
+      function pad2(num) {
+        return num < 10 ? '0' + num : '' + num;
+      }
+
+      function formatCommas(num) {
+        var str = '' + Math.floor(num);
+        var out = '';
+        var count = 0;
+        var i;
+        for (i = str.length - 1; i >= 0; i--) {
+          out = str.charAt(i) + out;
+          count++;
+          if (count % 3 === 0 && i !== 0 && str.charAt(i - 1) !== '-') {
+            out = ',' + out;
+          }
+        }
+        return out;
+      }
+
+      function formatInrCompact(num) {
+        if (num >= 10000000) {
+          return '&#8377;' + (num / 10000000).toFixed(2) + ' Cr';
+        }
+        if (num >= 100000) {
+          return '&#8377;' + (num / 100000).toFixed(2) + ' L';
+        }
+        return '&#8377;' + formatCommas(num);
+      }
+
+      function updateNightMode(hour) {
+        var isNight;
+        var btnEl = document.getElementById('night-btn');
+        if (nightOverride !== null) {
+          isNight = nightOverride;
+          btnEl.innerHTML = isNight ? 'NIGHT: ON' : 'NIGHT: OFF';
+        } else {
+          isNight = (hour >= 23 || hour < 6);
+          btnEl.innerHTML = isNight ? 'NIGHT: AUTO (DIM)' : 'NIGHT: AUTO';
+        }
+        document.body.className = isNight ? 'night-mode' : '';
+      }
+
+      function updateClock() {
+        var now = new Date();
+        var hours = now.getHours();
+        var mins = now.getMinutes();
+        var secs = now.getSeconds();
+        var ampmStr = '24H';
+
+        updateNightMode(hours);
+
+        if (!use24Hour) {
+          ampmStr = hours >= 12 ? 'PM' : 'AM';
+          hours = hours % 12;
+          if (hours === 0) hours = 12;
+        }
+
+        var hmStr = pad2(hours) + pad2(mins);
+        var dateStr =
+          DAYS_SHORT[now.getDay()] + ' ' +
+          pad2(now.getDate()) + '-' +
+          pad2(now.getMonth() + 1);
+        var colonVisible = (secs % 2 === 0);
+        var renderKey = hmStr + '|' + dateStr + '|' + ampmStr + '|' + (colonVisible ? '1' : '0');
+
+        if (renderKey === lastRenderedClockKey) return;
+        lastRenderedClockKey = renderKey;
+
+        document.getElementById('svg-date').innerHTML =
+          buildPixelSvg(dateStr, 6, 1, '#ff9f1c', null, 38);
+
+        document.getElementById('svg-ampm').innerHTML =
+          buildPixelSvg(ampmStr, 6, 1, '#140b03', null, 38);
+
+        var dChars = hmStr.split('');
+        document.getElementById('svg-d0').innerHTML =
+          buildPixelSvg(dChars[0], 14, 2, '#ff9f1c', '#211204', 150);
+        document.getElementById('svg-d1').innerHTML =
+          buildPixelSvg(dChars[1], 14, 2, '#ff9f1c', '#211204', 150);
+        document.getElementById('svg-d2').innerHTML =
+          buildPixelSvg(dChars[2], 14, 2, '#ff9f1c', '#211204', 150);
+        document.getElementById('svg-d3').innerHTML =
+          buildPixelSvg(dChars[3], 14, 2, '#ff9f1c', '#211204', 150);
+
+        document.getElementById('svg-colon').innerHTML =
+          buildPixelSvg(':', 14, 2, colonVisible ? '#ff9f1c' : '#3a2006', null, 150);
+      }
+
+      function getLiveDemographics() {
+        var now = new Date();
+        var nowMs = now.getTime();
+        var elapsedSec = (nowMs - POP_EPOCH_MS) / 1000;
+        var worldPop = POP_BASE + (elapsedSec * NET_PER_SEC);
+
+        var startUtcMs = Date.UTC(
+          now.getUTCFullYear(),
+          now.getUTCMonth(),
+          now.getUTCDate(),
+          0, 0, 0
+        );
+        var secToday = (nowMs - startUtcMs) / 1000;
+
+        return {
+          pop: formatCommas(worldPop),
+          births: formatCommas(secToday * BIRTHS_PER_SEC),
+          deaths: formatCommas(secToday * DEATHS_PER_SEC)
+        };
+      }
+
+      function getGroupCards(groupIdx) {
+        var city = (apiData && apiData.city) ? apiData.city : 'Jaipur';
+
+        if (groupIdx === 0) {
+          var demo = getLiveDemographics();
+          return [
+            {
+              kicker: 'World Population',
+              main: demo.pop,
+              sub: '+2.67 net growth / sec'
+            },
+            {
+              kicker: 'Births Today (UTC)',
+              main: demo.births,
+              sub: '~4.50 births / sec'
+            },
+            {
+              kicker: 'Deaths Today (UTC)',
+              main: demo.deaths,
+              sub: '~1.83 deaths / sec'
+            }
+          ];
+        }
+
+        if (groupIdx === 1) {
+          var cWeather = {
+            kicker: city + ' Weather',
+            main: '--',
+            sub: 'Syncing weather...'
+          };
+          if (apiData && apiData.weather) {
+            cWeather.main = apiData.weather.tempC + '&deg;C';
+            cWeather.sub =
+              apiData.weather.condition + ' &bull; Wind ' + apiData.weather.windKmh + ' km/h';
+          }
+
+          var cAir = {
+            kicker: city + ' Air Quality',
+            main: '--',
+            sub: 'Syncing AQI...'
+          };
+          if (apiData && apiData.air) {
+            cAir.main = 'AQI ' + apiData.air.usAqi;
+            cAir.sub = apiData.air.label + ' &bull; PM2.5 ' + apiData.air.pm25;
+          }
+
+          var cSun = {
+            kicker: 'Sunrise &amp; Sunset',
+            main: '--',
+            sub: 'Syncing solar times...'
+          };
+          if (apiData && apiData.sun) {
+            cSun.main = '&#9728; ' + apiData.sun.sunrise;
+            cSun.sub = 'Sunset: ' + apiData.sun.sunset;
+          }
+
+          return [cWeather, cAir, cSun];
+        }
+
+        if (groupIdx === 2) {
+          var cFx = {
+            kicker: 'USD &harr; INR Rate',
+            main: '--',
+            sub: 'Syncing FX...'
+          };
+          if (apiData && apiData.fx) {
+            cFx.main = '$1 = &#8377;' + apiData.fx.usdInr.toFixed(2);
+            cFx.sub = '$100 USD = &#8377;' + formatCommas(apiData.fx.inrPer100Usd) + ' INR';
+          }
+
+          var cBtc = {
+            kicker: 'Bitcoin (USD / INR)',
+            main: '--',
+            sub: 'Syncing BTC...'
+          };
+          if (apiData && apiData.btc) {
+            var sign = apiData.btc.change24h >= 0 ? '+' : '';
+            var cls = apiData.btc.change24h >= 0 ? 'pos' : 'neg';
+            cBtc.main = '$' + formatCommas(apiData.btc.usd);
+            cBtc.sub =
+              formatInrCompact(apiData.btc.inr) +
+              ' &bull; <span class="' + cls + '">' + sign + apiData.btc.change24h + '%</span>';
+          }
+
+          var cGold = {
+            kicker: '24K Gold (USD / INR)',
+            main: '--',
+            sub: 'Syncing XAU...'
+          };
+          if (apiData && apiData.gold) {
+            cGold.main = '$' + formatCommas(apiData.gold.usdOz) + '/oz';
+            cGold.sub =
+              apiData.gold.inr10g
+                ? ('&#8377;' + formatCommas(apiData.gold.inr10g) + ' / 10g INR')
+                : 'Spot XAU/USD';
+          }
+
+          return [cFx, cBtc, cGold];
+        }
+
+        var cVal = {
+          kicker: 'Valorant Comp Rank',
+          main: '--',
+          sub: 'Syncing Riot MMR...'
+        };
+        if (apiData && apiData.valorant) {
+          cVal.main = apiData.valorant.rank;
+          if (apiData.valorant.note) {
+            cVal.sub = apiData.valorant.riotId + ' &bull; ' + apiData.valorant.note;
+          } else {
+            var rrStr = apiData.valorant.rr + ' RR';
+            if (typeof apiData.valorant.lastChange === 'number') {
+              var deltaSign = apiData.valorant.lastChange >= 0 ? '+' : '';
+              rrStr += ' (' + deltaSign + apiData.valorant.lastChange + ')';
+            }
+            if (apiData.valorant.peak) {
+              rrStr += ' &bull; Peak ' + apiData.valorant.peak;
+            }
+            cVal.sub = rrStr;
+          }
+        }
+
+        var cSteam = {
+          kicker: 'Steam #1 Live Game',
+          main: '--',
+          sub: 'Syncing Steam charts...'
+        };
+        if (apiData && apiData.steam) {
+          cSteam.main = apiData.steam.topName;
+          cSteam.sub =
+            formatCommas(apiData.steam.topPlayers) +
+            ' online' +
+            (apiData.steam.runnerUpName ? (' &bull; #2 ' + apiData.steam.runnerUpName) : '');
+        }
+
+        var cNews = {
+          kicker: 'Esports &amp; Gaming Wire',
+          main: 'Loading headlines...',
+          sub: 'Global Gaming Feed',
+          isNews: true
+        };
+        if (apiData && apiData.news && apiData.news.length > 0) {
+          var item = apiData.news[newsIndex % apiData.news.length];
+          cNews.main = item.title;
+          cNews.sub =
+            item.source +
+            ' (' + ((newsIndex % apiData.news.length) + 1) + '/' + apiData.news.length + ')';
+        }
+
+        return [cVal, cSteam, cNews];
+      }
+
+      var GROUP_TITLES = [
+        'GROUP 1/4 &bull; LIVE WORLD DEMOGRAPHICS',
+        'GROUP 2/4 &bull; LOCAL WEATHER, AQI &amp; SUN',
+        'GROUP 3/4 &bull; FX, BITCOIN &amp; GOLD (USD &amp; INR)',
+        'GROUP 4/4 &bull; VALORANT, STEAM LIVE &amp; ESPORTS NEWS'
+      ];
+
+      function renderCards() {
+        var cards = getGroupCards(currentGroup);
+        var i;
+
+        for (i = 0; i < 3; i++) {
+          var c = cards[i];
+          document.getElementById('k-' + i).innerHTML = c.kicker;
+          var mainEl = document.getElementById('m-' + i);
+          mainEl.innerHTML = c.main;
+          mainEl.className = c.isNews ? 'card-main news-headline' : 'card-main';
+          document.getElementById('s-' + i).innerHTML = c.sub;
+        }
+
+        document.getElementById('group-title').innerHTML = GROUP_TITLES[currentGroup];
+
+        for (i = 0; i < totalGroups; i++) {
+          document.getElementById('dot-' + i).className =
+            i === currentGroup ? 'dot active' : 'dot';
+        }
+      }
+
+      function nextGroup() {
+        var rowEl = document.getElementById('cards-row');
+        rowEl.className = 'cards-row fading';
+        setTimeout(function () {
+          currentGroup = (currentGroup + 1) % totalGroups;
+          if (currentGroup === 3) {
+            newsIndex++;
+          }
+          groupStartTime = new Date().getTime();
+          renderCards();
+          rowEl.className = 'cards-row';
+        }, 200);
+      }
+
+      function fetchStats() {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', '/api/stats?t=' + new Date().getTime(), true);
+        xhr.timeout = 9000;
+
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+              try {
+                apiData = JSON.parse(xhr.responseText);
+                var now = new Date();
+                document.getElementById('sync-label').innerHTML =
+                  'MATRIX LIVE &bull; SYNCED ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+                renderCards();
+              } catch (e) {
+                document.getElementById('sync-label').innerHTML = 'SYNC PARSE RETRYING';
+              }
+            } else {
+              document.getElementById('sync-label').innerHTML = 'OFFLINE &bull; LOCAL COUNTERS LIVE';
+            }
+          }
+        };
+
+        xhr.onerror = function () {
+          document.getElementById('sync-label').innerHTML = 'OFFLINE &bull; LOCAL COUNTERS LIVE';
+        };
+
+        xhr.send();
+      }
+
+      function shiftPixels() {
+        var offsets = [[0, 0], [1, 1], [2, 0], [1, -1], [-1, -1], [-2, 0], [-1, 1]];
+        burnInStep = (burnInStep + 1) % offsets.length;
+        var appEl = document.getElementById('app');
+        appEl.style.left = offsets[burnInStep][0] + 'px';
+        appEl.style.top = offsets[burnInStep][1] + 'px';
+      }
+
+      document.getElementById('stats-deck').onclick = function () {
+        nextGroup();
+      };
+
+      document.getElementById('clock-bezel').onclick = function () {
+        use24Hour = !use24Hour;
+        lastRenderedClockKey = '';
+        updateClock();
+      };
+
+      document.getElementById('night-btn').onclick = function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        if (nightOverride === null) {
+          nightOverride = true;
+        } else if (nightOverride === true) {
+          nightOverride = false;
+        } else {
+          nightOverride = null;
+        }
+        updateClock();
+      };
+
+      setInterval(function () {
+        var elapsed = new Date().getTime() - groupStartTime;
+        if (elapsed >= rotationMs) {
+          nextGroup();
+        } else {
+          var pct = Math.min(100, Math.floor((elapsed / rotationMs) * 100));
+          document.getElementById('progress-fill').style.width = pct + '%';
+        }
+        updateClock();
+        if (currentGroup === 0) {
+          renderCards();
+        }
+      }, 250);
+
+      setInterval(fetchStats, 60000);
+      setInterval(shiftPixels, 180000);
+
+      updateClock();
+      renderCards();
+      fetchStats();
+    })();
+  </script>
+</body>
+</html>

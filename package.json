@@ -1,0 +1,9 @@
+{
+  "name": "ipad-desk-dashboard",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Nothing-style pixel desk clock and live telemetry dashboard for iOS 9.3.6",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

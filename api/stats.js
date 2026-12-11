@@ -1,0 +1,411 @@
+const https = require('https');
+
+// ============================================================
+// USER CONFIGURATION
+// ============================================================
+const LAT = process.env.LAT || 26.9124;
+const LON = process.env.LON || 75.7873;
+const CITY_LABEL = process.env.CITY_LABEL || 'Jaipur';
+
+const VALORANT_REGION = process.env.VALORANT_REGION || 'ap';
+const VALORANT_NAME = process.env.VALORANT_NAME || 'ARKEE';
+const VALORANT_TAG = process.env.VALORANT_TAG || 'FTW';
+const HENRIK_API_KEY =
+  process.env.HENRIK_API_KEY || 'HDEV-74c9d577-19ca-4dd8-94bd-b00ac862d2d2';
+// ============================================================
+
+const CACHE_TTL_MS = 60 * 1000;
+let cachedPayload = null;
+let lastFetchTime = 0;
+let inFlightPromise = null;
+
+function fetchUrl(url, options) {
+  const opts = options || {};
+  const timeoutMs = opts.timeout || 5000;
+  const headers = Object.assign(
+    {
+      'User-Agent': 'Mozilla/5.0 (compatible; iPadDeskClock/2.0)',
+      'Accept': 'application/json, application/rss+xml, text/xml;q=0.9, */*;q=0.8'
+    },
+    opts.headers || {}
+  );
+
+  return new Promise(function (resolve) {
+    const req = https.get(url, { headers: headers }, function (res) {
+      if (
+        res.statusCode >= 300 &&
+        res.statusCode < 400 &&
+        res.headers.location
+      ) {
+        fetchUrl(res.headers.location, opts).then(resolve);
+        return;
+      }
+
+      let body = '';
+      res.on('data', function (chunk) {
+        body += chunk;
+      });
+      res.on('end', function () {
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          resolve(body);
+        } else {
+          resolve(null);
+        }
+      });
+    });
+
+    req.setTimeout(timeoutMs, function () {
+      req.destroy();
+      resolve(null);
+    });
+
+    req.on('error', function () {
+      resolve(null);
+    });
+  });
+}
+
+function fetchJson(url, options) {
+  return fetchUrl(url, options).then(function (text) {
+    if (!text) return null;
+    try {
+      return JSON.parse(text);
+    } catch (e) {
+      return null;
+    }
+  });
+}
+
+function getAqiCategory(aqi) {
+  if (aqi == null) return '';
+  if (aqi <= 50) return 'Good';
+  if (aqi <= 100) return 'Moderate';
+  if (aqi <= 150) return 'Sensitive';
+  if (aqi <= 200) return 'Unhealthy';
+  if (aqi <= 300) return 'Very Unhealthy';
+  return 'Hazardous';
+}
+
+function getWeatherText(code) {
+  if (code == null) return 'Clear';
+  if (code === 0) return 'Clear Sky';
+  if (code <= 3) return 'Partly Cloudy';
+  if (code === 45 || code === 48) return 'Foggy';
+  if (code >= 51 && code <= 67) return 'Rain';
+  if (code >= 71 && code <= 77) return 'Snow';
+  if (code >= 80 && code <= 82) return 'Showers';
+  if (code >= 95) return 'Thunderstorm';
+  return 'Cloudy';
+}
+
+function formatIsoClock12(isoStr) {
+  if (!isoStr || isoStr.indexOf('T') === -1) return '--:--';
+  const timePart = isoStr.split('T')[1];
+  const parts = timePart.split(':');
+  let h = parseInt(parts[0], 10);
+  const m = parts[1] || '00';
+  const suffix = h >= 12 ? 'PM' : 'AM';
+  h = h % 12;
+  if (h === 0) h = 12;
+  return (h < 10 ? '0' + h : '' + h) + ':' + m + ' ' + suffix;
+}
+
+function decodeXmlEntities(str) {
+  return str
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&#8217;|&#8216;/g, "'")
+    .replace(/&#8220;|&#8221;/g, '"')
+    .replace(/&#8211;|&#8212;/g, '-')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function parseRssHeadlines(xmlText, sourceLabel) {
+  if (!xmlText) return [];
+  const items = [];
+  const itemRegex = /<item[\s\S]*?<\/item>/gi;
+  let match;
+  while ((match = itemRegex.exec(xmlText)) !== null && items.length < 6) {
+    const titleMatch = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(match[0]);
+    if (titleMatch && titleMatch[1]) {
+      const clean = decodeXmlEntities(titleMatch[1]);
+      if (clean && clean.length > 12) {
+        items.push({
+          title: clean,
+          source: sourceLabel
+        });
+      }
+    }
+  }
+  return items;
+}
+
+async function fetchTopSteamGame() {
+  const candidates = [
+    { appid: 730, name: 'Counter-Strike 2' },
+    { appid: 570, name: 'Dota 2' },
+    { appid: 578080, name: 'PUBG: BATTLEGROUNDS' },
+    { appid: 1172470, name: 'Apex Legends' }
+  ];
+
+  const responses = await Promise.all(
+    candidates.map(function (game) {
+      const url =
+        'https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=' +
+        game.appid;
+      return fetchJson(url, { timeout: 4000 }).then(function (data) {
+        const count =
+          data && data.response && typeof data.response.player_count === 'number'
+            ? data.response.player_count
+            : 0;
+        return { name: game.name, players: count };
+      });
+    })
+  );
+
+  responses.sort(function (a, b) {
+    return b.players - a.players;
+  });
+
+  if (responses[0] && responses[0].players > 0) {
+    return {
+      topName: responses[0].name,
+      topPlayers: responses[0].players,
+      runnerUpName: responses[1] ? responses[1].name : '',
+      runnerUpPlayers: responses[1] ? responses[1].players : 0
+    };
+  }
+  return null;
+}
+
+async function fetchValorantRank() {
+  const encodedName = encodeURIComponent(VALORANT_NAME);
+  const encodedTag = encodeURIComponent(VALORANT_TAG);
+  const url =
+    'https://api.henrikdev.xyz/valorant/v2/mmr/' +
+    encodeURIComponent(VALORANT_REGION) +
+    '/' +
+    encodedName +
+    '/' +
+    encodedTag;
+
+  const headers = {};
+  if (HENRIK_API_KEY) {
+    headers['Authorization'] = HENRIK_API_KEY;
+  }
+
+  const res = await fetchJson(url, { timeout: 4500, headers: headers });
+  if (res && res.status === 200 && res.data && res.data.current_data) {
+    const cur = res.data.current_data;
+    const peak =
+      res.data.highest_rank && res.data.highest_rank.patched_tier
+        ? res.data.highest_rank.patched_tier
+        : '';
+    return {
+      configured: true,
+      riotId: VALORANT_NAME + '#' + VALORANT_TAG,
+      rank: cur.currenttierpatched || 'Unranked',
+      rr: typeof cur.ranking_in_tier === 'number' ? cur.ranking_in_tier : 0,
+      lastChange:
+        typeof cur.mmr_change_to_last_game === 'number'
+          ? cur.mmr_change_to_last_game
+          : null,
+      peak: peak
+    };
+  }
+
+  return {
+    configured: true,
+    riotId: VALORANT_NAME + '#' + VALORANT_TAG,
+    rank: 'Unranked / Syncing',
+    rr: 0,
+    peak: '',
+    note: 'Play 1 comp match or retrying'
+  };
+}
+
+async function refreshAllStats() {
+  const weatherUrl =
+    'https://api.open-meteo.com/v1/forecast?latitude=' +
+    LAT +
+    '&longitude=' +
+    LON +
+    '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m' +
+    '&daily=sunrise,sunset&timezone=auto&forecast_days=1';
+
+  const aqiUrl =
+    'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' +
+    LAT +
+    '&longitude=' +
+    LON +
+    '&current=us_aqi,pm2_5';
+
+  const fxUrl = 'https://open.er-api.com/v6/latest/USD';
+  const cryptoUrl =
+    'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,pax-gold&vs_currencies=usd,inr&include_24hr_change=true';
+  const goldUrl = 'https://api.gold-api.com/price/XAU';
+  const newsUrl = 'https://dotesports.com/feed';
+
+  const results = await Promise.all([
+    fetchJson(weatherUrl, 4500),
+    fetchJson(aqiUrl, 4500),
+    fetchJson(fxUrl, 4500),
+    fetchJson(cryptoUrl, 4500),
+    fetchJson(goldUrl, 4000),
+    fetchValorantRank(),
+    fetchTopSteamGame(),
+    fetchUrl(newsUrl, { timeout: 4500 })
+  ]);
+
+  const weather = results[0];
+  const aqi = results[1];
+  const fx = results[2];
+  const crypto = results[3];
+  const goldSpot = results[4];
+  const valorant = results[5];
+  const steamTop = results[6];
+  const newsXml = results[7];
+
+  const prev = cachedPayload || {};
+
+  const usdInr =
+    fx && fx.rates && typeof fx.rates.INR === 'number'
+      ? Math.round(fx.rates.INR * 100) / 100
+      : prev.fx
+      ? prev.fx.usdInr
+      : 84.85;
+
+  let goldUsdOz = null;
+  if (goldSpot && typeof goldSpot.price === 'number' && goldSpot.price > 500) {
+    goldUsdOz = Math.round(goldSpot.price * 100) / 100;
+  } else if (
+    crypto &&
+    crypto['pax-gold'] &&
+    typeof crypto['pax-gold'].usd === 'number'
+  ) {
+    goldUsdOz = Math.round(crypto['pax-gold'].usd * 100) / 100;
+  } else if (prev.gold && prev.gold.usdOz) {
+    goldUsdOz = prev.gold.usdOz;
+  }
+
+  const goldInr10g =
+    goldUsdOz && usdInr
+      ? Math.round((goldUsdOz / 31.1034768) * 10 * usdInr)
+      : prev.gold
+      ? prev.gold.inr10g
+      : null;
+
+  let btcBlock = prev.btc || null;
+  if (crypto && crypto.bitcoin && typeof crypto.bitcoin.usd === 'number') {
+    const btcUsd = Math.round(crypto.bitcoin.usd);
+    const btcInr =
+      typeof crypto.bitcoin.inr === 'number'
+        ? Math.round(crypto.bitcoin.inr)
+        : Math.round(btcUsd * usdInr);
+    btcBlock = {
+      usd: btcUsd,
+      inr: btcInr,
+      change24h: Math.round((crypto.bitcoin.usd_24h_change || 0) * 10) / 10
+    };
+  }
+
+  let sunBlock = prev.sun || null;
+  if (
+    weather &&
+    weather.daily &&
+    weather.daily.sunrise &&
+    weather.daily.sunrise[0] &&
+    weather.daily.sunset &&
+    weather.daily.sunset[0]
+  ) {
+    sunBlock = {
+      sunrise: formatIsoClock12(weather.daily.sunrise[0]),
+      sunset: formatIsoClock12(weather.daily.sunset[0])
+    };
+  }
+
+  const parsedNews = parseRssHeadlines(newsXml, 'Dot Esports');
+  const headlines =
+    parsedNews.length > 0
+      ? parsedNews
+      : prev.news || [
+          {
+            title: 'Counter-Strike 2 & Valorant lead global PC esports viewership',
+            source: 'Esports Wire'
+          }
+        ];
+
+  const nextPayload = {
+    updatedAt: Date.now(),
+    city: CITY_LABEL,
+    weather:
+      weather && weather.current
+        ? {
+            tempC: Math.round(weather.current.temperature_2m * 10) / 10,
+            feelsC: Math.round(weather.current.apparent_temperature * 10) / 10,
+            windKmh: Math.round(weather.current.wind_speed_10m),
+            condition: getWeatherText(weather.current.weather_code)
+          }
+        : prev.weather || null,
+    air:
+      aqi && aqi.current
+        ? {
+            usAqi: Math.round(aqi.current.us_aqi),
+            pm25: Math.round(aqi.current.pm2_5 * 10) / 10,
+            label: getAqiCategory(aqi.current.us_aqi)
+          }
+        : prev.air || null,
+    sun: sunBlock,
+    fx: {
+      usdInr: usdInr,
+      inrPer100Usd: Math.round(usdInr * 100)
+    },
+    btc: btcBlock,
+    gold: goldUsdOz
+      ? {
+          usdOz: goldUsdOz,
+          inr10g: goldInr10g
+        }
+      : prev.gold || null,
+    valorant: valorant || prev.valorant || null,
+    steam: steamTop || prev.steam || null,
+    news: headlines
+  };
+
+  cachedPayload = nextPayload;
+  lastFetchTime = Date.now();
+  return nextPayload;
+}
+
+module.exports = async function handler(req, res) {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+
+  const now = Date.now();
+  if (cachedPayload && now - lastFetchTime < CACHE_TTL_MS) {
+    res.statusCode = 200;
+    res.end(JSON.stringify(cachedPayload));
+    return;
+  }
+
+  if (!inFlightPromise) {
+    inFlightPromise = refreshAllStats().finally(function () {
+      inFlightPromise = null;
+    });
+  }
+
+  try {
+    const data = await inFlightPromise;
+    res.statusCode = 200;
+    res.end(JSON.stringify(data));
+  } catch (err) {
+    res.statusCode = 200;
+    res.end(JSON.stringify(cachedPayload || { error: 'Upstream unavailable' }));
+  }
+};
