@@ -11,7 +11,7 @@ const VALORANT_REGION = process.env.VALORANT_REGION || 'ap';
 const VALORANT_NAME = process.env.VALORANT_NAME || 'ARKEE';
 const VALORANT_TAG = process.env.VALORANT_TAG || 'FTW';
 const HENRIK_API_KEY =
-  process.env.HENRIK_API_KEY || 'HDEV-74c9d577-19ca-4dd8-94bd-b00ac862d2d2';
+  process.env.HENRIK_API_KEY || '';
 // ============================================================
 
 const CACHE_TTL_MS = 60 * 1000;
