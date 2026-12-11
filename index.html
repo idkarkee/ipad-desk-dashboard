@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Nothing Desk">
-  <title>Nothing Pixel Desk Clock</title>
+  <title>Nothing Pixel Desk Console</title>
   <style type="text/css">
     * {
       -webkit-box-sizing: border-box;
@@ -19,7 +19,7 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      background-color: #050403;
+      background-color: #060402;
       color: #ff9f1c;
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       overflow: hidden;
@@ -27,97 +27,188 @@
       user-select: none;
     }
 
+    /* Subtle dot-matrix hardware surface */
     #app {
       position: relative;
       width: 100%;
       height: 100%;
-      padding: 16px 26px 20px 26px;
-      background-color: #050403;
+      padding: 14px 18px 14px 18px;
+      background-color: #070503;
+      background-image: -webkit-radial-gradient(#241506 1px, transparent 1px);
+      background-image: radial-gradient(#241506 1px, transparent 1px);
+      background-size: 16px 16px;
       -webkit-transition: opacity 0.6s ease;
       transition: opacity 0.6s ease;
     }
 
     body.night-mode #app {
-      opacity: 0.38;
+      opacity: 0.36;
     }
 
-    .top-bar {
+    /* Outer hardware chassis */
+    .chassis {
+      position: relative;
       width: 100%;
-      height: 24px;
-      font-size: 11px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: #8c5811;
+      height: 100%;
+      border: 2px solid #2c1a06;
+      background-color: rgba(12, 7, 2, 0.92);
+      padding: 12px 14px;
     }
 
-    .top-left {
-      float: left;
+    /* Corner registration screws / marks */
+    .corner-mark {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border: 1px solid #6e420c;
+      background-color: #1a0f04;
+      z-index: 5;
     }
+    .cm-tl { top: 4px; left: 4px; }
+    .cm-tr { top: 4px; right: 4px; }
+    .cm-bl { bottom: 4px; left: 4px; }
+    .cm-br { bottom: 4px; right: 4px; }
 
-    .top-right {
-      float: right;
-      cursor: pointer;
-      padding: 2px 10px;
-      border: 1px solid #3a2307;
-      border-radius: 4px;
-      background-color: #120b03;
-      color: #d98216;
-    }
-
-    .clear {
-      clear: both;
-    }
-
-    /* Nothing / Retro Pixel-Matrix Clock Frame */
-    .nothing-bezel {
+    /* ============================================================
+       UPPER SECTION: FULL-WIDTH NOTHING PIXEL CLOCK CONSOLE
+       ============================================================ */
+    .clock-console {
       width: 100%;
-      max-width: 860px;
-      margin: 6px auto 0 auto;
-      border: 3px solid #241505;
-      background-color: #140b03;
-      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
+      border: 2px solid #301c07;
+      background-color: #120a03;
       cursor: pointer;
     }
 
-    .clock-top-row {
+    .console-meta-bar {
       display: table;
       table-layout: fixed;
       width: 100%;
-      border-bottom: 3px solid #241505;
+      border-bottom: 2px solid #291806;
+      background-color: #170d04;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    .meta-left {
+      display: table-cell;
+      width: 36%;
+      vertical-align: middle;
+      text-align: left;
+      color: #c77714;
+    }
+
+    .meta-center {
+      display: table-cell;
+      width: 38%;
+      vertical-align: middle;
+      text-align: center;
+      color: #9c5d10;
+    }
+
+    .meta-right {
+      display: table-cell;
+      width: 26%;
+      vertical-align: middle;
+      text-align: right;
+    }
+
+    .led-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 4px;
+      background-color: #ff9f1c;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .led-dot.live {
+      background-color: #4cd964;
+    }
+
+    .day-meter-wrap {
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .day-pip {
+      display: inline-block;
+      width: 5px;
+      height: 9px;
+      margin-right: 2px;
+      background-color: #261605;
+      vertical-align: middle;
+    }
+
+    .day-pip.on {
+      background-color: #ff9f1c;
+    }
+
+    .night-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border: 1px solid #4d2e0a;
+      background-color: #1f1205;
+      color: #ff9f1c;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+    }
+
+    /* Date + Live Seconds + AM/PM Ribbon */
+    .clock-sub-row {
+      display: table;
+      table-layout: fixed;
+      width: 100%;
+      border-bottom: 2px solid #291806;
+      background-color: #150c03;
     }
 
     .date-cell {
       display: table-cell;
-      width: 74%;
+      width: 58%;
       vertical-align: middle;
-      padding: 12px 18px;
-      border-right: 3px solid #241505;
-      background-color: #190e04;
+      padding: 10px 16px;
+      border-right: 2px solid #291806;
       text-align: left;
+    }
+
+    .sec-cell {
+      display: table-cell;
+      width: 22%;
+      vertical-align: middle;
+      padding: 10px 10px;
+      border-right: 2px solid #291806;
+      text-align: center;
+      background-color: #120a03;
     }
 
     .ampm-cell {
       display: table-cell;
-      width: 26%;
+      width: 20%;
       vertical-align: middle;
-      padding: 10px;
-      background-color: #190e04;
+      padding: 8px 12px;
       text-align: center;
     }
 
     .ampm-badge {
-      display: inline-block;
+      display: block;
       width: 100%;
       padding: 6px 0;
       background-color: #ff9f1c;
       text-align: center;
     }
 
+    /* Oversized Hero Digits */
     .clock-digits-row {
       display: table;
       table-layout: fixed;
       width: 100%;
-      background-color: #160c03;
+      background-color: #110902;
     }
 
     .digit-box {
@@ -125,8 +216,8 @@
       width: 23.5%;
       vertical-align: middle;
       text-align: center;
-      padding: 18px 8px;
-      border-right: 3px solid #241505;
+      padding: 18px 6px;
+      border-right: 2px solid #261605;
     }
 
     .digit-box.last {
@@ -139,208 +230,332 @@
       vertical-align: middle;
       text-align: center;
       padding: 18px 0;
-      border-right: 3px solid #241505;
+      border-right: 2px solid #261605;
     }
 
-    /* 4 Groups x 3 Large Across-the-Room Cards */
-    .stats-deck {
+    /* ============================================================
+       LOWER SECTION: 3 LARGE GRAPHIC TELEMETRY CARDS + GROUP TABS
+       ============================================================ */
+    .telemetry-section {
       position: absolute;
-      left: 26px;
-      right: 26px;
-      bottom: 18px;
-      cursor: pointer;
-    }
-
-    .deck-header {
-      width: 100%;
-      margin-bottom: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #b56e12;
-    }
-
-    .deck-title {
-      float: left;
-    }
-
-    .deck-dots {
-      float: right;
-    }
-
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background-color: #2b1905;
-      border: 1px solid #5c360b;
-      margin-left: 6px;
-    }
-
-    .dot.active {
-      background-color: #ff9f1c;
-      border-color: #ff9f1c;
-      width: 22px;
-    }
-
-    .progress-bar-bg {
-      width: 100%;
-      height: 3px;
-      background-color: #1c1004;
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-
-    .progress-bar-fill {
-      width: 0%;
-      height: 3px;
-      background-color: #ff9f1c;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
     }
 
     .cards-row {
       display: table;
       table-layout: fixed;
-      width: -webkit-calc(100% + 28px);
-      width: calc(100% + 28px);
-      border-spacing: 14px 0;
-      margin-left: -14px;
-      margin-right: -14px;
-      -webkit-transition: opacity 0.22s ease;
-      transition: opacity 0.22s ease;
+      width: -webkit-calc(100% + 24px);
+      width: calc(100% + 24px);
+      border-spacing: 12px 0;
+      margin-left: -12px;
+      margin-right: -12px;
+      margin-bottom: 10px;
+      -webkit-transition: opacity 0.25s ease;
+      transition: opacity 0.25s ease;
+      cursor: pointer;
     }
 
     .cards-row.fading {
-      opacity: 0.12;
+      opacity: 0.14;
     }
 
     .big-card {
       display: table-cell;
       width: 33.333%;
       vertical-align: top;
-      background-color: #110903;
-      border: 2px solid #2d1b06;
-      padding: 16px 18px 14px 18px;
-      height: 156px;
+      background-color: #130b03;
+      border: 2px solid #301c07;
+      padding: 14px 16px 12px 16px;
+      height: 226px;
     }
 
-    .card-kicker {
-      font-size: 12px;
+    .card-top {
+      width: 100%;
+      border-bottom: 1px solid #291806;
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 1.3px;
       text-transform: uppercase;
-      color: #a86610;
+    }
+
+    .card-mod {
+      float: left;
+      color: #8f5710;
+    }
+
+    .card-kicker {
+      float: right;
+      color: #d98618;
+    }
+
+    .card-hero-wrap {
+      width: 100%;
+      min-height: 46px;
       margin-bottom: 10px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .card-main {
-      font-size: 30px;
+      font-size: 34px;
       font-weight: 700;
       color: #ff9f1c;
-      letter-spacing: -0.3px;
-      line-height: 1.15;
-      margin-bottom: 10px;
+      letter-spacing: -0.4px;
+      line-height: 1.12;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .card-main.news-headline {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 600;
-      line-height: 1.32;
+      line-height: 1.34;
       white-space: normal;
-      max-height: 64px;
+      max-height: 92px;
       overflow: hidden;
-      margin-bottom: 8px;
     }
 
-    .card-sub {
-      font-size: 14px;
-      font-weight: 500;
-      color: #d98216;
+    /* Graphic widget slot inside every card */
+    .card-graphic {
+      width: 100%;
+      min-height: 52px;
+      margin-bottom: 10px;
+    }
+
+    /* Segmented & smooth hardware bars */
+    .meter-track {
+      width: 100%;
+      height: 14px;
+      background-color: #1f1205;
+      border: 1px solid #452909;
+      padding: 2px;
+      margin-bottom: 6px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background-color: #ff9f1c;
+    }
+
+    .meter-fill.green {
+      background-color: #4cd964;
+    }
+
+    .meter-labels {
+      width: 100%;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #9e5f11;
+      text-transform: uppercase;
+    }
+
+    .ml-left { float: left; }
+    .ml-right { float: right; color: #d98618; }
+
+    /* Dual value highlight pill (USD + INR, Weather + Icon, etc.) */
+    .dual-box {
+      display: table;
+      table-layout: fixed;
+      width: 100%;
+      border: 1px solid #382108;
+      background-color: #1b0f04;
+    }
+
+    .dual-cell {
+      display: table-cell;
+      vertical-align: middle;
+      padding: 8px 10px;
+    }
+
+    .dual-cell.right {
+      text-align: right;
+      border-left: 1px solid #382108;
+    }
+
+    .dual-tag {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #9c5d10;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .dual-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ff9f1c;
+    }
+
+    /* 6-segment AQI spectrum bar */
+    .aqi-bar {
+      display: table;
+      table-layout: fixed;
+      width: 100%;
+      height: 14px;
+      border: 1px solid #3d2409;
+      margin-bottom: 6px;
+    }
+
+    .aqi-seg {
+      display: table-cell;
+      height: 12px;
+      opacity: 0.25;
+      border-right: 1px solid #120a03;
+    }
+
+    .aqi-seg.active {
+      opacity: 1.0;
+    }
+
+    .card-footer {
+      width: 100%;
+      border-top: 1px solid #241505;
+      padding-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #c77714;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .pos {
-      color: #52d669;
+    .pos { color: #4cd964; }
+    .neg { color: #ff5947; }
+
+    /* Bottom 4-Group Hardware Selector Strip (No loading bar!) */
+    .group-tabs {
+      display: table;
+      table-layout: fixed;
+      width: -webkit-calc(100% + 16px);
+      width: calc(100% + 16px);
+      border-spacing: 8px 0;
+      margin-left: -8px;
+      margin-right: -8px;
     }
 
-    .neg {
-      color: #ff5947;
+    .gtab {
+      display: table-cell;
+      width: 25%;
+      text-align: center;
+      padding: 8px 6px;
+      background-color: #120a03;
+      border: 1px solid #2e1b06;
+      color: #8f5710;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      cursor: pointer;
     }
 
+    .gtab.active {
+      background-color: #ff9f1c;
+      border-color: #ff9f1c;
+      color: #120a03;
+    }
+
+    /* Portrait iPad adjustment */
     @media screen and (max-width: 820px) {
-      .card-main {
-        font-size: 22px;
-      }
-      .big-card {
-        padding: 12px;
-        height: 144px;
-      }
+      .card-main { font-size: 24px; }
+      .big-card { height: 245px; padding: 12px; }
+      .dual-val { font-size: 13px; }
     }
   </style>
 </head>
 <body>
   <div id="app">
-    <div class="top-bar">
-      <div class="top-left" id="sync-label">BOOTING MATRIX...</div>
-      <div class="top-right" id="night-btn">NIGHT: AUTO</div>
-      <div class="clear"></div>
-    </div>
+    <div class="chassis">
+      <div class="corner-mark cm-tl"></div>
+      <div class="corner-mark cm-tr"></div>
+      <div class="corner-mark cm-bl"></div>
+      <div class="corner-mark cm-br"></div>
 
-    <div class="nothing-bezel" id="clock-bezel">
-      <div class="clock-top-row">
-        <div class="date-cell" id="svg-date"></div>
-        <div class="ampm-cell">
-          <div class="ampm-badge" id="svg-ampm"></div>
+      <!-- UPPER NOTHING PIXEL-MATRIX CLOCK CONSOLE -->
+      <div class="clock-console" id="clock-console">
+        <div class="console-meta-bar">
+          <div class="meta-left">
+            <span class="led-dot" id="sync-led"></span><span id="sync-label">CONNECTING FEED...</span>
+          </div>
+          <div class="meta-center">
+            <span class="day-meter-wrap" id="day-pips"></span>
+            <span id="day-pct-label" style="margin-left:6px;">DAY --%</span>
+          </div>
+          <div class="meta-right">
+            <span class="night-pill" id="night-btn">NIGHT: AUTO</span>
+          </div>
+        </div>
+
+        <div class="clock-sub-row">
+          <div class="date-cell" id="svg-date"></div>
+          <div class="sec-cell" id="svg-sec"></div>
+          <div class="ampm-cell">
+            <div class="ampm-badge" id="svg-ampm"></div>
+          </div>
+        </div>
+
+        <div class="clock-digits-row">
+          <div class="digit-box" id="svg-d0"></div>
+          <div class="digit-box" id="svg-d1"></div>
+          <div class="colon-box" id="svg-colon"></div>
+          <div class="digit-box" id="svg-d2"></div>
+          <div class="digit-box last" id="svg-d3"></div>
         </div>
       </div>
-      <div class="clock-digits-row">
-        <div class="digit-box" id="svg-d0"></div>
-        <div class="digit-box" id="svg-d1"></div>
-        <div class="colon-box" id="svg-colon"></div>
-        <div class="digit-box" id="svg-d2"></div>
-        <div class="digit-box last" id="svg-d3"></div>
-      </div>
-    </div>
 
-    <div class="stats-deck" id="stats-deck">
-      <div class="deck-header">
-        <div class="deck-title" id="group-title">GROUP 1/4 &bull; LIVE WORLD DEMOGRAPHICS</div>
-        <div class="deck-dots">
-          <span class="dot active" id="dot-0"></span>
-          <span class="dot" id="dot-1"></span>
-          <span class="dot" id="dot-2"></span>
-          <span class="dot" id="dot-3"></span>
-        </div>
-        <div class="clear"></div>
-      </div>
+      <!-- LOWER 3 LARGE GRAPHIC CARDS + 4 DIRECT GROUP TABS -->
+      <div class="telemetry-section">
+        <div class="cards-row" id="cards-row">
+          <div class="big-card">
+            <div class="card-top">
+              <span class="card-mod" id="mod-0">MOD 01</span>
+              <span class="card-kicker" id="k-0">--</span>
+              <div class="clear"></div>
+            </div>
+            <div class="card-hero-wrap">
+              <div class="card-main" id="m-0">--</div>
+            </div>
+            <div class="card-graphic" id="g-0"></div>
+            <div class="card-footer" id="f-0">--</div>
+          </div>
 
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progress-fill"></div>
-      </div>
+          <div class="big-card">
+            <div class="card-top">
+              <span class="card-mod" id="mod-1">MOD 02</span>
+              <span class="card-kicker" id="k-1">--</span>
+              <div class="clear"></div>
+            </div>
+            <div class="card-hero-wrap">
+              <div class="card-main" id="m-1">--</div>
+            </div>
+            <div class="card-graphic" id="g-1"></div>
+            <div class="card-footer" id="f-1">--</div>
+          </div>
 
-      <div class="cards-row" id="cards-row">
-        <div class="big-card">
-          <div class="card-kicker" id="k-0">--</div>
-          <div class="card-main" id="m-0">--</div>
-          <div class="card-sub" id="s-0">--</div>
+          <div class="big-card">
+            <div class="card-top">
+              <span class="card-mod" id="mod-2">MOD 03</span>
+              <span class="card-kicker" id="k-2">--</span>
+              <div class="clear"></div>
+            </div>
+            <div class="card-hero-wrap">
+              <div class="card-main" id="m-2">--</div>
+            </div>
+            <div class="card-graphic" id="g-2"></div>
+            <div class="card-footer" id="f-2">--</div>
+          </div>
         </div>
-        <div class="big-card">
-          <div class="card-kicker" id="k-1">--</div>
-          <div class="card-main" id="m-1">--</div>
-          <div class="card-sub" id="s-1">--</div>
-        </div>
-        <div class="big-card">
-          <div class="card-kicker" id="k-2">--</div>
-          <div class="card-main" id="m-2">--</div>
-          <div class="card-sub" id="s-2">--</div>
+
+        <div class="group-tabs">
+          <div class="gtab active" id="tab-0">01 &bull; WORLD</div>
+          <div class="gtab" id="tab-1">02 &bull; JAIPUR</div>
+          <div class="gtab" id="tab-2">03 &bull; MARKETS</div>
+          <div class="gtab" id="tab-3">04 &bull; GAMING</div>
         </div>
       </div>
     </div>
@@ -348,6 +563,14 @@
 
   <script type="text/javascript">
     (function () {
+      // ============================================================
+      // SETTINGS (Change ROTATION_MS to adjust group switch speed)
+      // ============================================================
+      var ROTATION_MS = 24000; // 24 seconds per group
+
+      // ============================================================
+      // 5x7 PIXEL MATRIX BITMAP FONT (Pure SVG for iOS 9.3.6)
+      // ============================================================
       var GLYPHS = {
         '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
         '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
@@ -363,11 +586,15 @@
         '-': ['00000', '00000', '00000', '11111', '00000', '00000', '00000'],
         ' ': ['000', '000', '000', '000', '000', '000', '000'],
         'A': ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
+        'C': ['01111', '10000', '10000', '10000', '10000', '10000', '01111'],
         'D': ['11100', '10010', '10001', '10001', '10001', '10010', '11100'],
         'E': ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
         'F': ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
+        'G': ['01111', '10000', '10000', '10111', '10001', '10001', '01111'],
         'H': ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
         'I': ['01110', '00100', '00100', '00100', '00100', '00100', '01110'],
+        'J': ['00111', '00010', '00010', '00010', '10010', '10010', '01100'],
+        'L': ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
         'M': ['10001', '11011', '10101', '10101', '10001', '10001', '10001'],
         'N': ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
         'O': ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
@@ -376,10 +603,13 @@
         'S': ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
         'T': ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
         'U': ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
-        'W': ['10001', '10001', '10001', '10101', '10101', '11011', '10001']
+        'V': ['10001', '10001', '10001', '10001', '10001', '01010', '00100'],
+        'W': ['10001', '10001', '10001', '10101', '10101', '11011', '10001'],
+        'Y': ['10001', '10001', '01010', '00100', '00100', '00100', '00100']
       };
 
       var DAYS_SHORT = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      var MONTHS_SHORT = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
       function buildPixelSvg(text, pixelSize, gap, color, offColor, heightPx) {
         var chars = ('' + text).split('');
@@ -425,16 +655,71 @@
         );
       }
 
+      // Pixel-art weather icon generator (Sun / Cloud / Rain)
+      function buildWeatherIconSvg(conditionText) {
+        var cond = (conditionText || '').toLowerCase();
+        var grid;
+        if (cond.indexOf('rain') !== -1 || cond.indexOf('shower') !== -1 || cond.indexOf('thunder') !== -1) {
+          grid = [
+            '00111100',
+            '01111110',
+            '11111111',
+            '11111111',
+            '00000000',
+            '01010101',
+            '10101010'
+          ];
+        } else if (cond.indexOf('cloud') !== -1 || cond.indexOf('fog') !== -1) {
+          grid = [
+            '00011100',
+            '00111110',
+            '01111111',
+            '11111111',
+            '11111111',
+            '01111110',
+            '00000000'
+          ];
+        } else {
+          grid = [
+            '0001000',
+            '0101010',
+            '0011100',
+            '1111111',
+            '0011100',
+            '0101010',
+            '0001000'
+          ];
+        }
+
+        var rects = '';
+        var r, c;
+        var cols = grid[0].length;
+        for (r = 0; r < grid.length; r++) {
+          for (c = 0; c < cols; c++) {
+            if (grid[r].charAt(c) === '1') {
+              rects += '<rect x="' + (c * 5) + '" y="' + (r * 5) + '" width="4" height="4" fill="#ff9f1c"/>';
+            }
+          }
+        }
+        return (
+          '<svg viewBox="0 0 ' + (cols * 5) + ' 35" style="height:30px; width:auto; vertical-align:middle;" ' +
+          'xmlns="http://www.w3.org/2000/svg">' + rects + '</svg>'
+        );
+      }
+
+      // ============================================================
+      // STATE & LIVE DEMOGRAPHIC COUNTERS
+      // ============================================================
       var use24Hour = false;
       var nightOverride = null;
       var currentGroup = 0;
       var totalGroups = 4;
-      var rotationMs = 10000;
       var groupStartTime = new Date().getTime();
       var newsIndex = 0;
       var burnInStep = 0;
       var apiData = null;
       var lastRenderedClockKey = '';
+      var lastRenderedSecKey = '';
 
       var POP_EPOCH_MS = Date.UTC(2026, 11, 11, 0, 0, 0);
       var POP_BASE = 8342190000;
@@ -484,6 +769,19 @@
         document.body.className = isNight ? 'night-mode' : '';
       }
 
+      function updateDayMeter(now) {
+        var secToday = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+        var pct = Math.min(100, Math.floor((secToday / 86400) * 100));
+        var activePips = Math.round((pct / 100) * 16);
+        var html = '';
+        var i;
+        for (i = 0; i < 16; i++) {
+          html += '<span class="day-pip' + (i < activePips ? ' on' : '') + '"></span>';
+        }
+        document.getElementById('day-pips').innerHTML = html;
+        document.getElementById('day-pct-label').innerHTML = 'DAY ' + pct + '%';
+      }
+
       function updateClock() {
         var now = new Date();
         var hours = now.getHours();
@@ -499,11 +797,20 @@
           if (hours === 0) hours = 12;
         }
 
+        var secStr = ':' + pad2(secs);
+        if (secStr !== lastRenderedSecKey) {
+          lastRenderedSecKey = secStr;
+          document.getElementById('svg-sec').innerHTML =
+            buildPixelSvg(secStr, 5, 1, '#ff9f1c', '#241405', 32);
+          updateDayMeter(now);
+        }
+
         var hmStr = pad2(hours) + pad2(mins);
         var dateStr =
           DAYS_SHORT[now.getDay()] + ' ' +
-          pad2(now.getDate()) + '-' +
-          pad2(now.getMonth() + 1);
+          pad2(now.getDate()) + ' ' +
+          MONTHS_SHORT[now.getMonth()] + ' ' +
+          now.getFullYear();
         var colonVisible = (secs % 2 === 0);
         var renderKey = hmStr + '|' + dateStr + '|' + ampmStr + '|' + (colonVisible ? '1' : '0');
 
@@ -511,23 +818,24 @@
         lastRenderedClockKey = renderKey;
 
         document.getElementById('svg-date').innerHTML =
-          buildPixelSvg(dateStr, 6, 1, '#ff9f1c', null, 38);
+          buildPixelSvg(dateStr, 5, 1, '#ff9f1c', null, 32);
 
         document.getElementById('svg-ampm').innerHTML =
-          buildPixelSvg(ampmStr, 6, 1, '#140b03', null, 38);
+          buildPixelSvg(ampmStr, 5, 1, '#120a03', null, 32);
 
+        // Tall 196px hero digits with recessed LED matrix grid
         var dChars = hmStr.split('');
         document.getElementById('svg-d0').innerHTML =
-          buildPixelSvg(dChars[0], 14, 2, '#ff9f1c', '#211204', 150);
+          buildPixelSvg(dChars[0], 18, 2, '#ff9f1c', '#211204', 196);
         document.getElementById('svg-d1').innerHTML =
-          buildPixelSvg(dChars[1], 14, 2, '#ff9f1c', '#211204', 150);
+          buildPixelSvg(dChars[1], 18, 2, '#ff9f1c', '#211204', 196);
         document.getElementById('svg-d2').innerHTML =
-          buildPixelSvg(dChars[2], 14, 2, '#ff9f1c', '#211204', 150);
+          buildPixelSvg(dChars[2], 18, 2, '#ff9f1c', '#211204', 196);
         document.getElementById('svg-d3').innerHTML =
-          buildPixelSvg(dChars[3], 14, 2, '#ff9f1c', '#211204', 150);
+          buildPixelSvg(dChars[3], 18, 2, '#ff9f1c', '#211204', 196);
 
         document.getElementById('svg-colon').innerHTML =
-          buildPixelSvg(':', 14, 2, colonVisible ? '#ff9f1c' : '#3a2006', null, 150);
+          buildPixelSvg(':', 18, 2, colonVisible ? '#ff9f1c' : '#331c05', null, 196);
       }
 
       function getLiveDemographics() {
@@ -543,172 +851,260 @@
           0, 0, 0
         );
         var secToday = (nowMs - startUtcMs) / 1000;
+        var utcPct = Math.min(100, Math.round((secToday / 86400) * 100));
+        var milestonePct = Math.min(100, Math.max(0, Math.round(((worldPop - 8300000000) / 100000000) * 100)));
 
         return {
+          popRaw: worldPop,
           pop: formatCommas(worldPop),
           births: formatCommas(secToday * BIRTHS_PER_SEC),
-          deaths: formatCommas(secToday * DEATHS_PER_SEC)
+          deaths: formatCommas(secToday * DEATHS_PER_SEC),
+          utcPct: utcPct,
+          milestonePct: milestonePct
         };
+      }
+
+      function buildMeterHtml(pct, leftText, rightText, isGreen) {
+        var safePct = Math.max(2, Math.min(100, pct));
+        return (
+          '<div class="meter-track"><div class="meter-fill' + (isGreen ? ' green' : '') +
+          '" style="width:' + safePct + '%;"></div></div>' +
+          '<div class="meter-labels"><span class="ml-left">' + leftText +
+          '</span><span class="ml-right">' + rightText + '</span><div class="clear"></div></div>'
+        );
+      }
+
+      function buildDualBoxHtml(leftTag, leftVal, rightTag, rightVal) {
+        return (
+          '<div class="dual-box">' +
+            '<div class="dual-cell"><span class="dual-tag">' + leftTag + '</span><span class="dual-val">' + leftVal + '</span></div>' +
+            '<div class="dual-cell right"><span class="dual-tag">' + rightTag + '</span><span class="dual-val">' + rightVal + '</span></div>' +
+          '</div>'
+        );
+      }
+
+      function buildAqiBarHtml(usAqi) {
+        var colors = ['#4cd964', '#ffd60a', '#ff9f0a', '#ff453a', '#bf5af2', '#ac1c3a'];
+        var activeIdx = 0;
+        if (usAqi > 300) activeIdx = 5;
+        else if (usAqi > 200) activeIdx = 4;
+        else if (usAqi > 150) activeIdx = 3;
+        else if (usAqi > 100) activeIdx = 2;
+        else if (usAqi > 50) activeIdx = 1;
+
+        var segs = '';
+        var i;
+        for (i = 0; i < 6; i++) {
+          segs += '<div class="aqi-seg' + (i === activeIdx ? ' active' : '') + '" style="background-color:' + colors[i] + ';"></div>';
+        }
+        return (
+          '<div class="aqi-bar">' + segs + '</div>' +
+          '<div class="meter-labels"><span class="ml-left">0 GOOD</span><span class="ml-right">300+ HAZ</span><div class="clear"></div></div>'
+        );
       }
 
       function getGroupCards(groupIdx) {
         var city = (apiData && apiData.city) ? apiData.city : 'Jaipur';
 
+        // GROUP 1: S1 (World Pop), S2 (Births Today), S3 (Deaths Today)
         if (groupIdx === 0) {
           var demo = getLiveDemographics();
           return [
             {
+              mod: 'S1 // GLOBAL',
               kicker: 'World Population',
               main: demo.pop,
-              sub: '+2.67 net growth / sec'
+              graphic: buildMeterHtml(demo.milestonePct, '8.30B', demo.milestonePct + '% TO 8.40B', false),
+              footer: 'NET GROWTH: +2.67 HUMANS / SEC'
             },
             {
-              kicker: 'Births Today (UTC)',
+              mod: 'S2 // UTC DAY',
+              kicker: 'Births Today',
               main: demo.births,
-              sub: '~4.50 births / sec'
+              graphic: buildMeterHtml(demo.utcPct, '00:00 UTC', demo.utcPct + '% DAY ELAPSED', true),
+              footer: 'GLOBAL RATE: ~4.50 BIRTHS / SEC'
             },
             {
-              kicker: 'Deaths Today (UTC)',
+              mod: 'S3 // UTC DAY',
+              kicker: 'Deaths Today',
               main: demo.deaths,
-              sub: '~1.83 deaths / sec'
+              graphic: buildMeterHtml(demo.utcPct, '00:00 UTC', demo.utcPct + '% DAY ELAPSED', false),
+              footer: 'GLOBAL RATE: ~1.83 DEATHS / SEC'
             }
           ];
         }
 
+        // GROUP 2: S4 (Weather), S5 (Air Quality), S11 (Sunrise & Sunset)
         if (groupIdx === 1) {
           var cWeather = {
+            mod: 'S4 // ATMOS',
             kicker: city + ' Weather',
             main: '--',
-            sub: 'Syncing weather...'
+            graphic: buildDualBoxHtml('CONDITION', 'SYNCING', 'FEELS LIKE', '--'),
+            footer: 'WAITING FOR OPEN-METEO FEED'
           };
           if (apiData && apiData.weather) {
             cWeather.main = apiData.weather.tempC + '&deg;C';
-            cWeather.sub =
-              apiData.weather.condition + ' &bull; Wind ' + apiData.weather.windKmh + ' km/h';
+            cWeather.graphic =
+              '<div class="dual-box">' +
+                '<div class="dual-cell"><span class="dual-tag">SKY STATUS</span><span class="dual-val">' + apiData.weather.condition + '</span></div>' +
+                '<div class="dual-cell right" style="width:68px; text-align:center;">' + buildWeatherIconSvg(apiData.weather.condition) + '</div>' +
+              '</div>';
+            cWeather.footer =
+              'FEELS LIKE ' + apiData.weather.feelsC + '&deg;C &bull; WIND ' + apiData.weather.windKmh + ' KM/H';
           }
 
           var cAir = {
+            mod: 'S5 // AIR',
             kicker: city + ' Air Quality',
             main: '--',
-            sub: 'Syncing AQI...'
+            graphic: buildAqiBarHtml(0),
+            footer: 'WAITING FOR AQI SENSOR'
           };
           if (apiData && apiData.air) {
             cAir.main = 'AQI ' + apiData.air.usAqi;
-            cAir.sub = apiData.air.label + ' &bull; PM2.5 ' + apiData.air.pm25;
+            cAir.graphic = buildAqiBarHtml(apiData.air.usAqi);
+            cAir.footer =
+              'STATUS: ' + apiData.air.label.toUpperCase() + ' &bull; PM2.5 ' + apiData.air.pm25 + ' &micro;g/m&sup3;';
           }
 
           var cSun = {
+            mod: 'S11 // SOLAR',
             kicker: 'Sunrise &amp; Sunset',
             main: '--',
-            sub: 'Syncing solar times...'
+            graphic: buildDualBoxHtml('SUNRISE', '--:--', 'SUNSET', '--:--'),
+            footer: 'SOLAR HORIZON CYCLE'
           };
           if (apiData && apiData.sun) {
-            cSun.main = '&#9728; ' + apiData.sun.sunrise;
-            cSun.sub = 'Sunset: ' + apiData.sun.sunset;
+            cSun.main = apiData.sun.sunrise;
+            cSun.graphic = buildDualBoxHtml('DAWN RISE', apiData.sun.sunrise, 'DUSK SET', apiData.sun.sunset);
+            cSun.footer = city.toUpperCase() + ' LOCAL SOLAR TIMINGS';
           }
 
           return [cWeather, cAir, cSun];
         }
 
+        // GROUP 3: S8 (USD/INR), S6 (Bitcoin USD + INR), Gold Value (USD + INR)
         if (groupIdx === 2) {
           var cFx = {
+            mod: 'S8 // FOREX',
             kicker: 'USD &harr; INR Rate',
             main: '--',
-            sub: 'Syncing FX...'
+            graphic: buildDualBoxHtml('$100 USD', '--', '&#8377;1,000 INR', '--'),
+            footer: 'MID-MARKET EXCHANGE RATE'
           };
           if (apiData && apiData.fx) {
+            var usdFor1000Inr = (1000 / apiData.fx.usdInr).toFixed(2);
             cFx.main = '$1 = &#8377;' + apiData.fx.usdInr.toFixed(2);
-            cFx.sub = '$100 USD = &#8377;' + formatCommas(apiData.fx.inrPer100Usd) + ' INR';
+            cFx.graphic = buildDualBoxHtml(
+              '$100 USD',
+              '&#8377;' + formatCommas(apiData.fx.inrPer100Usd),
+              '&#8377;1,000 INR',
+              '$' + usdFor1000Inr
+            );
+            cFx.footer = 'LIVE INTERBANK USD/INR CONVERSION';
           }
 
           var cBtc = {
+            mod: 'S6 // CRYPTO',
             kicker: 'Bitcoin (USD / INR)',
             main: '--',
-            sub: 'Syncing BTC...'
+            graphic: buildDualBoxHtml('INR VALUE', '--', '24H MOVE', '--'),
+            footer: 'COINGECKO LIVE SPOT'
           };
           if (apiData && apiData.btc) {
-            var sign = apiData.btc.change24h >= 0 ? '+' : '';
+            var sign = apiData.btc.change24h >= 0 ? '&#9650; +' : '&#9660; ';
             var cls = apiData.btc.change24h >= 0 ? 'pos' : 'neg';
             cBtc.main = '$' + formatCommas(apiData.btc.usd);
-            cBtc.sub =
-              formatInrCompact(apiData.btc.inr) +
-              ' &bull; <span class="' + cls + '">' + sign + apiData.btc.change24h + '%</span>';
+            cBtc.graphic = buildDualBoxHtml(
+              'INR SPOT',
+              formatInrCompact(apiData.btc.inr),
+              '24H DELTA',
+              '<span class="' + cls + '">' + sign + apiData.btc.change24h + '%</span>'
+            );
+            cBtc.footer = '1 BTC = &#8377;' + formatCommas(apiData.btc.inr) + ' INR';
           }
 
           var cGold = {
+            mod: 'XAU // METAL',
             kicker: '24K Gold (USD / INR)',
             main: '--',
-            sub: 'Syncing XAU...'
+            graphic: buildDualBoxHtml('INDIAN 10G', '--', 'TROY OZ', '--'),
+            footer: 'BULLION SPOT PRICE'
           };
           if (apiData && apiData.gold) {
             cGold.main = '$' + formatCommas(apiData.gold.usdOz) + '/oz';
-            cGold.sub =
-              apiData.gold.inr10g
-                ? ('&#8377;' + formatCommas(apiData.gold.inr10g) + ' / 10g INR')
-                : 'Spot XAU/USD';
+            cGold.graphic = buildDualBoxHtml(
+              '24K / 10 GRAMS',
+              apiData.gold.inr10g ? ('&#8377;' + formatCommas(apiData.gold.inr10g)) : '--',
+              'GLOBAL XAU',
+              '$' + formatCommas(apiData.gold.usdOz)
+            );
+            cGold.footer = 'LIVE SPOT GOLD IN USD &amp; INR (10G)';
           }
 
           return [cFx, cBtc, cGold];
         }
 
+        // GROUP 4: Valorant Live Rank, Steam #1 Live Game, Gaming/Esports News
         var cVal = {
+          mod: 'RIOT // MMR',
           kicker: 'Valorant Comp Rank',
           main: '--',
-          sub: 'Syncing Riot MMR...'
+          graphic: buildMeterHtml(0, '0 RR', '100 RR', false),
+          footer: 'ARKEE#FTW &bull; AP SERVER'
         };
         if (apiData && apiData.valorant) {
           cVal.main = apiData.valorant.rank;
-          if (apiData.valorant.note) {
-            cVal.sub = apiData.valorant.riotId + ' &bull; ' + apiData.valorant.note;
-          } else {
-            var rrStr = apiData.valorant.rr + ' RR';
-            if (typeof apiData.valorant.lastChange === 'number') {
-              var deltaSign = apiData.valorant.lastChange >= 0 ? '+' : '';
-              rrStr += ' (' + deltaSign + apiData.valorant.lastChange + ')';
-            }
-            if (apiData.valorant.peak) {
-              rrStr += ' &bull; Peak ' + apiData.valorant.peak;
-            }
-            cVal.sub = rrStr;
+          var rrVal = apiData.valorant.rr || 0;
+          var deltaTxt = '0 RR';
+          if (typeof apiData.valorant.lastChange === 'number') {
+            var dSign = apiData.valorant.lastChange >= 0 ? '+' : '';
+            deltaTxt = 'LAST: ' + dSign + apiData.valorant.lastChange + ' RR';
           }
+          cVal.graphic = buildMeterHtml(rrVal, rrVal + ' / 100 RR', deltaTxt, rrVal >= 50);
+          cVal.footer =
+            apiData.valorant.note
+              ? (apiData.valorant.riotId + ' &bull; ' + apiData.valorant.note)
+              : (apiData.valorant.riotId + (apiData.valorant.peak ? (' &bull; PEAK: ' + apiData.valorant.peak.toUpperCase()) : ''));
         }
 
         var cSteam = {
-          kicker: 'Steam #1 Live Game',
+          mod: 'STEAM // LIVE',
+          kicker: 'Most Played on Steam',
           main: '--',
-          sub: 'Syncing Steam charts...'
+          graphic: buildDualBoxHtml('#1 CONCURRENT', '--', '#2 RUNNER UP', '--'),
+          footer: 'VALVE LIVE PLAYER TELEMETRY'
         };
         if (apiData && apiData.steam) {
           cSteam.main = apiData.steam.topName;
-          cSteam.sub =
-            formatCommas(apiData.steam.topPlayers) +
-            ' online' +
-            (apiData.steam.runnerUpName ? (' &bull; #2 ' + apiData.steam.runnerUpName) : '');
+          cSteam.graphic = buildDualBoxHtml(
+            '#1 LIVE PLAYERS',
+            formatCommas(apiData.steam.topPlayers),
+            '#2 ' + (apiData.steam.runnerUpName || 'DOTA 2').toUpperCase(),
+            formatCommas(apiData.steam.runnerUpPlayers)
+          );
+          cSteam.footer = 'GLOBAL CONCURRENT STEAM PLAYERS ONLINE';
         }
 
         var cNews = {
-          kicker: 'Esports &amp; Gaming Wire',
-          main: 'Loading headlines...',
-          sub: 'Global Gaming Feed',
+          mod: 'WIRE // NEWS',
+          kicker: 'Esports &amp; Gaming',
+          main: 'Loading global headlines...',
+          graphic: '',
+          footer: 'DOT ESPORTS LIVE FEED',
           isNews: true
         };
         if (apiData && apiData.news && apiData.news.length > 0) {
-          var item = apiData.news[newsIndex % apiData.news.length];
+          var idx = newsIndex % apiData.news.length;
+          var item = apiData.news[idx];
           cNews.main = item.title;
-          cNews.sub =
-            item.source +
-            ' (' + ((newsIndex % apiData.news.length) + 1) + '/' + apiData.news.length + ')';
+          cNews.footer =
+            item.source.toUpperCase() + ' &bull; STORY ' + (idx + 1) + ' OF ' + apiData.news.length;
         }
 
         return [cVal, cSteam, cNews];
       }
-
-      var GROUP_TITLES = [
-        'GROUP 1/4 &bull; LIVE WORLD DEMOGRAPHICS',
-        'GROUP 2/4 &bull; LOCAL WEATHER, AQI &amp; SUN',
-        'GROUP 3/4 &bull; FX, BITCOIN &amp; GOLD (USD &amp; INR)',
-        'GROUP 4/4 &bull; VALORANT, STEAM LIVE &amp; ESPORTS NEWS'
-      ];
 
       function renderCards() {
         var cards = getGroupCards(currentGroup);
@@ -716,26 +1112,35 @@
 
         for (i = 0; i < 3; i++) {
           var c = cards[i];
+          document.getElementById('mod-' + i).innerHTML = c.mod;
           document.getElementById('k-' + i).innerHTML = c.kicker;
+
           var mainEl = document.getElementById('m-' + i);
           mainEl.innerHTML = c.main;
           mainEl.className = c.isNews ? 'card-main news-headline' : 'card-main';
-          document.getElementById('s-' + i).innerHTML = c.sub;
+
+          var graphicEl = document.getElementById('g-' + i);
+          if (c.isNews) {
+            graphicEl.style.display = 'none';
+          } else {
+            graphicEl.style.display = 'block';
+            graphicEl.innerHTML = c.graphic;
+          }
+
+          document.getElementById('f-' + i).innerHTML = c.footer;
         }
 
-        document.getElementById('group-title').innerHTML = GROUP_TITLES[currentGroup];
-
         for (i = 0; i < totalGroups; i++) {
-          document.getElementById('dot-' + i).className =
-            i === currentGroup ? 'dot active' : 'dot';
+          document.getElementById('tab-' + i).className =
+            i === currentGroup ? 'gtab active' : 'gtab';
         }
       }
 
-      function nextGroup() {
+      function switchToGroup(targetIdx) {
         var rowEl = document.getElementById('cards-row');
         rowEl.className = 'cards-row fading';
         setTimeout(function () {
-          currentGroup = (currentGroup + 1) % totalGroups;
+          currentGroup = targetIdx % totalGroups;
           if (currentGroup === 3) {
             newsIndex++;
           }
@@ -756,19 +1161,22 @@
               try {
                 apiData = JSON.parse(xhr.responseText);
                 var now = new Date();
+                document.getElementById('sync-led').className = 'led-dot live';
                 document.getElementById('sync-label').innerHTML =
-                  'MATRIX LIVE &bull; SYNCED ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+                  'TELEMETRY ONLINE &bull; ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
                 renderCards();
               } catch (e) {
-                document.getElementById('sync-label').innerHTML = 'SYNC PARSE RETRYING';
+                document.getElementById('sync-label').innerHTML = 'FEED PARSE RETRYING';
               }
             } else {
+              document.getElementById('sync-led').className = 'led-dot';
               document.getElementById('sync-label').innerHTML = 'OFFLINE &bull; LOCAL COUNTERS LIVE';
             }
           }
         };
 
         xhr.onerror = function () {
+          document.getElementById('sync-led').className = 'led-dot';
           document.getElementById('sync-label').innerHTML = 'OFFLINE &bull; LOCAL COUNTERS LIVE';
         };
 
@@ -783,16 +1191,25 @@
         appEl.style.top = offsets[burnInStep][1] + 'px';
       }
 
-      document.getElementById('stats-deck').onclick = function () {
-        nextGroup();
+      // Tap cards to advance to next group
+      document.getElementById('cards-row').onclick = function () {
+        switchToGroup(currentGroup + 1);
       };
 
-      document.getElementById('clock-bezel').onclick = function () {
+      // Tap any of the 4 bottom group tabs directly
+      document.getElementById('tab-0').onclick = function () { switchToGroup(0); };
+      document.getElementById('tab-1').onclick = function () { switchToGroup(1); };
+      document.getElementById('tab-2').onclick = function () { switchToGroup(2); };
+      document.getElementById('tab-3').onclick = function () { switchToGroup(3); };
+
+      // Tap clock to toggle 12h / 24h
+      document.getElementById('clock-console').onclick = function () {
         use24Hour = !use24Hour;
         lastRenderedClockKey = '';
         updateClock();
       };
 
+      // Tap Night button to toggle Auto / On / Off
       document.getElementById('night-btn').onclick = function (e) {
         if (e && e.stopPropagation) e.stopPropagation();
         if (nightOverride === null) {
@@ -805,13 +1222,11 @@
         updateClock();
       };
 
+      // Main 250ms tick loop (24s auto-rotation, no progress bar)
       setInterval(function () {
         var elapsed = new Date().getTime() - groupStartTime;
-        if (elapsed >= rotationMs) {
-          nextGroup();
-        } else {
-          var pct = Math.min(100, Math.floor((elapsed / rotationMs) * 100));
-          document.getElementById('progress-fill').style.width = pct + '%';
+        if (elapsed >= ROTATION_MS) {
+          switchToGroup(currentGroup + 1);
         }
         updateClock();
         if (currentGroup === 0) {
