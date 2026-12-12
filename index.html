@@ -27,12 +27,11 @@
       user-select: none;
     }
 
-    /* Subtle dot-matrix hardware surface */
     #app {
       position: relative;
       width: 100%;
       height: 100%;
-      padding: 14px 18px 14px 18px;
+      padding: 14px 18px;
       background-color: #070503;
       background-image: -webkit-radial-gradient(#241506 1px, transparent 1px);
       background-image: radial-gradient(#241506 1px, transparent 1px);
@@ -41,15 +40,9 @@
       transition: opacity 0.6s ease;
     }
 
-    body.night-mode #app {
-      opacity: 0.36;
-    }
+    body.night-mode #app { opacity: 0.36; }
+    body.alarm-active #app { opacity: 1.0 !important; }
 
-    body.alarm-active #app {
-      opacity: 1.0 !important;
-    }
-
-    /* Outer hardware chassis */
     .chassis {
       position: relative;
       width: 100%;
@@ -59,7 +52,6 @@
       padding: 12px 14px;
     }
 
-    /* Corner registration screws / marks */
     .corner-mark {
       position: absolute;
       width: 8px;
@@ -131,16 +123,9 @@
       margin-right: 6px;
       vertical-align: middle;
     }
+    .led-dot.live { background-color: #4cd964; }
 
-    .led-dot.live {
-      background-color: #4cd964;
-    }
-
-    .day-meter-wrap {
-      display: inline-block;
-      vertical-align: middle;
-    }
-
+    .day-meter-wrap { display: inline-block; vertical-align: middle; }
     .day-pip {
       display: inline-block;
       width: 4px;
@@ -149,10 +134,7 @@
       background-color: #261605;
       vertical-align: middle;
     }
-
-    .day-pip.on {
-      background-color: #ff9f1c;
-    }
+    .day-pip.on { background-color: #ff9f1c; }
 
     .top-pill {
       display: inline-block;
@@ -166,14 +148,12 @@
       cursor: pointer;
       margin-left: 6px;
     }
-
     .top-pill.armed {
       background-color: #ff9f1c;
       border-color: #ff9f1c;
       color: #120a03;
     }
 
-    /* Date + Live Seconds + AM/PM Ribbon */
     .clock-sub-row {
       display: table;
       table-layout: fixed;
@@ -195,7 +175,7 @@
       display: table-cell;
       width: 22%;
       vertical-align: middle;
-      padding: 10px 10px;
+      padding: 10px;
       border-right: 2px solid #291806;
       text-align: center;
       background-color: #120a03;
@@ -217,7 +197,6 @@
       text-align: center;
     }
 
-    /* Oversized Hero Digits */
     .clock-digits-row {
       display: table;
       table-layout: fixed;
@@ -233,10 +212,7 @@
       padding: 18px 6px;
       border-right: 2px solid #261605;
     }
-
-    .digit-box.last {
-      border-right: none;
-    }
+    .digit-box.last { border-right: none; }
 
     .colon-box {
       display: table-cell;
@@ -270,10 +246,7 @@
       transition: opacity 0.25s ease;
       cursor: pointer;
     }
-
-    .cards-row.fading {
-      opacity: 0.14;
-    }
+    .cards-row.fading { opacity: 0.14; }
 
     .big-card {
       display: table-cell;
@@ -295,16 +268,8 @@
       letter-spacing: 1.3px;
       text-transform: uppercase;
     }
-
-    .card-mod {
-      float: left;
-      color: #8f5710;
-    }
-
-    .card-kicker {
-      float: right;
-      color: #d98618;
-    }
+    .card-mod { float: left; color: #8f5710; }
+    .card-kicker { float: right; color: #d98618; }
 
     .card-hero-wrap {
       width: 100%;
@@ -346,15 +311,8 @@
       padding: 2px;
       margin-bottom: 6px;
     }
-
-    .meter-fill {
-      height: 100%;
-      background-color: #ff9f1c;
-    }
-
-    .meter-fill.green {
-      background-color: #4cd964;
-    }
+    .meter-fill { height: 100%; background-color: #ff9f1c; }
+    .meter-fill.green { background-color: #4cd964; }
 
     .meter-labels {
       width: 100%;
@@ -364,7 +322,6 @@
       color: #9e5f11;
       text-transform: uppercase;
     }
-
     .ml-left { float: left; }
     .ml-right { float: right; color: #d98618; }
 
@@ -375,18 +332,15 @@
       border: 1px solid #382108;
       background-color: #1b0f04;
     }
-
     .dual-cell {
       display: table-cell;
       vertical-align: middle;
       padding: 8px 10px;
     }
-
     .dual-cell.right {
       text-align: right;
       border-left: 1px solid #382108;
     }
-
     .dual-tag {
       display: block;
       font-size: 9px;
@@ -396,12 +350,7 @@
       text-transform: uppercase;
       margin-bottom: 2px;
     }
-
-    .dual-val {
-      font-size: 16px;
-      font-weight: 700;
-      color: #ff9f1c;
-    }
+    .dual-val { font-size: 16px; font-weight: 700; color: #ff9f1c; }
 
     .aqi-bar {
       display: table;
@@ -411,17 +360,13 @@
       border: 1px solid #3d2409;
       margin-bottom: 6px;
     }
-
     .aqi-seg {
       display: table-cell;
       height: 12px;
       opacity: 0.25;
       border-right: 1px solid #120a03;
     }
-
-    .aqi-seg.active {
-      opacity: 1.0;
-    }
+    .aqi-seg.active { opacity: 1.0; }
 
     .card-footer {
       width: 100%;
@@ -434,11 +379,9 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .pos { color: #4cd964; }
     .neg { color: #ff5947; }
 
-    /* Bottom 4-Group Hardware Selector Strip */
     .group-tabs {
       display: table;
       table-layout: fixed;
@@ -448,7 +391,6 @@
       margin-left: -8px;
       margin-right: -8px;
     }
-
     .gtab {
       display: table-cell;
       width: 25%;
@@ -463,7 +405,6 @@
       text-transform: uppercase;
       cursor: pointer;
     }
-
     .gtab.active {
       background-color: #ff9f1c;
       border-color: #ff9f1c;
@@ -471,7 +412,7 @@
     }
 
     /* ============================================================
-       CUSTOM DATE, TIME & RINGTONE ALARM MODAL (iOS 9 Safari Safe)
+       OVERSIZED PURE-SCROLL ALARM CONSOLE (NO TYPING / NO 6 BUTTONS)
        ============================================================ */
     .modal-backdrop {
       display: none;
@@ -480,274 +421,297 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background-color: rgba(4, 2, 1, 0.92);
+      background-color: rgba(4, 2, 1, 0.94);
       z-index: 50;
-      padding: 14px 20px;
+      padding: 16px 22px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
-
-    .modal-backdrop.open {
-      display: block;
-    }
+    .modal-backdrop.open { display: block; }
 
     .alarm-box {
       width: 100%;
-      max-width: 650px;
+      max-width: 860px;
       margin: 8px auto 0 auto;
       border: 3px solid #ff9f1c;
       background-color: #120a03;
-      padding: 14px 18px;
+      padding: 18px 24px;
       text-align: center;
     }
 
     .alarm-box-header {
       width: 100%;
       border-bottom: 2px solid #2e1b06;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-      font-size: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      font-size: 14px;
       font-weight: 700;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       color: #ff9f1c;
     }
 
-    .alarm-sec-label {
-      text-align: left;
-      font-size: 10px;
+    .sec-head-row {
+      width: 100%;
+      margin-bottom: 8px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 1.3px;
       text-transform: uppercase;
-      color: #9e5f11;
-      margin-bottom: 6px;
+      color: #a86610;
+    }
+    .sec-head-left { float: left; }
+    .sec-head-right {
+      float: right;
+      color: #ff9f1c;
+      border: 1px solid #5c360b;
+      background-color: #1c1004;
+      padding: 2px 10px;
+      cursor: pointer;
     }
 
-    /* Direct Custom Time Editor Row */
-    .custom-time-editor {
+    /* Drum Wheel Scrollers */
+    .wheel-drum {
+      position: relative;
+      width: 100%;
+      background-color: #0e0702;
+      border: 2px solid #5c360b;
+      cursor: ns-resize;
+      overflow: hidden;
+    }
+    .wheel-drum.date-drum { border-color: #4a2b08; }
+
+    .wheel-tag {
+      display: block;
+      background-color: #1b0f04;
+      border-bottom: 1px solid #2e1b06;
+      padding: 4px 0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      color: #a86610;
+      text-transform: uppercase;
+    }
+
+    .w-row {
+      width: 100%;
+      text-align: center;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .w-top, .w-bot {
+      height: 28px;
+      line-height: 28px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #6b3f0d;
+      cursor: pointer;
+    }
+
+    .w-curr {
+      height: 50px;
+      line-height: 50px;
+      font-size: 40px;
+      font-weight: 700;
+      color: #ff9f1c;
+      background-color: #1f1205;
+      border-top: 1px solid #5c360b;
+      border-bottom: 1px solid #5c360b;
+    }
+
+    .wheel-drum.date-drum .w-top,
+    .wheel-drum.date-drum .w-bot {
+      height: 24px;
+      line-height: 24px;
+      font-size: 15px;
+    }
+
+    .wheel-drum.date-drum .w-curr {
+      height: 42px;
+      line-height: 42px;
+      font-size: 28px;
+    }
+
+    /* Section 01: Time Scroller Panel */
+    .time-scroll-panel {
       display: table;
       table-layout: fixed;
       width: 100%;
-      background-color: #1a0f04;
-      border: 2px solid #362008;
-      padding: 8px 12px;
-      margin-bottom: 10px;
+      background-color: #170d04;
+      border: 1px solid #362008;
+      padding: 12px 14px;
+      margin-bottom: 14px;
     }
-
-    .cte-cell {
+    .tsp-cell {
       display: table-cell;
       vertical-align: middle;
       text-align: center;
+      padding: 0 6px;
     }
-
-    .cte-input {
-      width: 96px;
-      height: 54px;
-      background-color: #110902;
-      border: 2px solid #5c360b;
-      color: #ff9f1c;
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 38px;
-      font-weight: 700;
-      text-align: center;
-      padding: 2px 4px;
-      border-radius: 0;
-      -webkit-appearance: none;
-      -webkit-user-select: text;
-      user-select: text;
-    }
-
-    .cte-input:focus {
-      outline: none;
-      border-color: #ff9f1c;
-      background-color: #211204;
-    }
-
-    .cte-colon {
-      font-size: 38px;
+    .tsp-colon {
+      font-size: 44px;
       font-weight: 700;
       color: #ff9f1c;
-      padding: 0 4px;
     }
-
     .cte-ampm-btn {
-      display: inline-block;
-      min-width: 84px;
-      height: 54px;
-      line-height: 50px;
+      display: block;
+      width: 100%;
+      height: 128px;
+      line-height: 124px;
       background-color: #ff9f1c;
       border: 2px solid #ff9f1c;
       color: #120a03;
-      font-size: 20px;
+      font-size: 28px;
       font-weight: 700;
       letter-spacing: 1.5px;
       cursor: pointer;
     }
-
     .cte-ampm-btn.mode24 {
       background-color: #1f1205;
       border-color: #5c360b;
       color: #ff9f1c;
-      font-size: 16px;
+      font-size: 20px;
     }
 
-    .alarm-step-table {
-      display: table;
-      table-layout: fixed;
-      width: 100%;
-      border-spacing: 6px 0;
-      margin-left: -6px;
-      margin-right: -6px;
-      margin-bottom: 12px;
-    }
-
-    .step-btn {
-      display: table-cell;
-      padding: 9px 4px;
-      background-color: #1d1105;
-      border: 1px solid #4d2e0a;
-      color: #ff9f1c;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      cursor: pointer;
-    }
-
-    .step-btn.active-mode {
-      background-color: #ff9f1c;
-      border-color: #ff9f1c;
-      color: #120a03;
-    }
-
-    .step-btn:active {
-      background-color: #ff9f1c;
-      color: #120a03;
-    }
-
-    /* Custom Date Panel */
+    /* Section 02: Pure Date Scrollers + Right-Side Day of Week Card */
     .date-panel {
       background-color: #170d04;
       border: 1px solid #362008;
-      padding: 8px 10px;
-      margin-bottom: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
     }
-
-    .date-inputs-row {
+    .date-scroll-split {
       display: table;
       table-layout: fixed;
       width: 100%;
-      margin-top: 8px;
     }
-
-    .date-field-cell {
+    .ds-left {
       display: table-cell;
+      width: 67%;
       vertical-align: middle;
-      text-align: center;
-      padding: 0 4px;
+      padding-right: 10px;
     }
-
-    .date-sub-lbl {
-      display: block;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #8f5710;
-      margin-bottom: 3px;
-    }
-
-    .date-num-input {
-      width: 100%;
-      height: 36px;
-      background-color: #110902;
-      border: 1px solid #5c360b;
-      color: #ff9f1c;
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      text-align: center;
-      border-radius: 0;
-      -webkit-appearance: none;
-      -webkit-user-select: text;
-      user-select: text;
-    }
-
-    .date-num-input:focus {
-      outline: none;
-      border-color: #ff9f1c;
-    }
-
-    .date-summary-pill {
-      display: inline-block;
-      margin-top: 7px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      color: #d98618;
-      text-transform: uppercase;
-    }
-
-    /* Ringtone Selector Grid */
-    .tone-table {
-      display: table;
-      table-layout: fixed;
-      width: 100%;
-      border-spacing: 6px 0;
-      margin-left: -6px;
-      margin-right: -6px;
-      margin-bottom: 12px;
-    }
-
-    .tone-btn {
-      display: table-cell;
-      width: 20%;
-      vertical-align: middle;
-      padding: 8px 4px;
-      background-color: #1a0f04;
-      border: 1px solid #4d2e0a;
-      color: #c77714;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .tone-btn.selected {
-      background-color: #ff9f1c;
-      border-color: #ff9f1c;
-      color: #120a03;
-    }
-
-    .alarm-actions-table {
+    .ds-drums-table {
       display: table;
       table-layout: fixed;
       width: 100%;
       border-spacing: 8px 0;
       margin-left: -8px;
       margin-right: -8px;
-      margin-bottom: 8px;
+    }
+    .ds-drum-cell {
+      display: table-cell;
+      vertical-align: middle;
+    }
+    .ds-right {
+      display: table-cell;
+      width: 33%;
+      vertical-align: middle;
+      padding-left: 6px;
     }
 
-    .act-btn {
-      display: table-cell;
-      padding: 11px 6px;
+    .weekday-card {
+      width: 100%;
+      height: 114px;
+      background-color: #120a03;
       border: 2px solid #ff9f1c;
-      background-color: #1a0f04;
-      color: #ff9f1c;
-      font-size: 12px;
+      padding: 10px 10px;
+      text-align: center;
+    }
+    .wk-top-tag {
+      display: block;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 1.2px;
+      color: #a86610;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .wk-big {
+      display: block;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #ff9f1c;
+      letter-spacing: 1.5px;
+    }
+    .wk-full {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #e6911c;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+    .wk-date-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #9e5f11;
+      margin-top: 3px;
+    }
+
+    /* Section 03: Ringtone Selector Grid */
+    .tone-table {
+      display: table;
+      table-layout: fixed;
+      width: 100%;
+      border-spacing: 8px 0;
+      margin-left: -8px;
+      margin-right: -8px;
+      margin-bottom: 14px;
+    }
+    .tone-btn {
+      display: table-cell;
+      width: 20%;
+      vertical-align: middle;
+      padding: 11px 6px;
+      background-color: #1a0f04;
+      border: 1px solid #4d2e0a;
+      color: #c77714;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       cursor: pointer;
     }
+    .tone-btn.selected {
+      background-color: #ff9f1c;
+      border-color: #ff9f1c;
+      color: #120a03;
+    }
 
+    /* Section 04: Action Buttons */
+    .alarm-actions-table {
+      display: table;
+      table-layout: fixed;
+      width: 100%;
+      border-spacing: 10px 0;
+      margin-left: -10px;
+      margin-right: -10px;
+      margin-bottom: 8px;
+    }
+    .act-btn {
+      display: table-cell;
+      padding: 14px 8px;
+      border: 2px solid #ff9f1c;
+      background-color: #1a0f04;
+      color: #ff9f1c;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
     .act-btn.primary {
       background-color: #ff9f1c;
       color: #120a03;
     }
 
     .alarm-hint {
-      font-size: 10px;
+      font-size: 11px;
       color: #9e5f11;
       letter-spacing: 0.4px;
     }
@@ -765,20 +729,16 @@
       padding: 28px;
       text-align: center;
     }
-
-    .ring-backdrop.ringing {
-      display: block;
-    }
+    .ring-backdrop.ringing { display: block; }
 
     .ring-frame {
       width: 100%;
-      max-width: 680px;
-      margin: 42px auto 0 auto;
+      max-width: 720px;
+      margin: 48px auto 0 auto;
       border: 4px solid #ff9f1c;
       background-color: #140b03;
-      padding: 28px 24px;
+      padding: 32px 26px;
     }
-
     .ring-badge {
       display: inline-block;
       padding: 6px 18px;
@@ -790,23 +750,20 @@
       text-transform: uppercase;
       margin-bottom: 16px;
     }
-
     .ring-clock-big {
-      font-size: 82px;
+      font-size: 86px;
       font-weight: 700;
       color: #ff9f1c;
       line-height: 1.05;
       margin-bottom: 10px;
     }
-
     .ring-sub {
-      font-size: 14px;
+      font-size: 15px;
       color: #d98216;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
-
     .ring-btn-row {
       display: table;
       table-layout: fixed;
@@ -815,7 +772,6 @@
       margin-left: -16px;
       margin-right: -16px;
     }
-
     .ring-btn {
       display: table-cell;
       padding: 20px 12px;
@@ -828,18 +784,14 @@
       text-transform: uppercase;
       cursor: pointer;
     }
-
-    .ring-btn.stop {
-      background-color: #ff9f1c;
-      color: #120a03;
-    }
+    .ring-btn.stop { background-color: #ff9f1c; color: #120a03; }
 
     @media screen and (max-width: 820px) {
       .card-main { font-size: 24px; }
       .big-card { height: 245px; padding: 12px; }
       .dual-val { font-size: 13px; }
       .ring-clock-big { font-size: 62px; }
-      .cte-input { width: 76px; font-size: 30px; }
+      .wk-big { font-size: 30px; }
     }
   </style>
 </head>
@@ -937,69 +889,94 @@
     </div>
   </div>
 
-  <!-- CUSTOM DATE, TIME & RINGTONE ALARM MODAL -->
+  <!-- OVERSIZED SCROLL-WHEEL ALARM CONSOLE -->
   <div class="modal-backdrop" id="alarm-modal">
     <div class="alarm-box" id="alarm-modal-box">
-      <div class="alarm-box-header">NOTHING DESK ALARM // CUSTOM TIME, DATE &amp; TONE</div>
+      <div class="alarm-box-header">NOTHING DESK ALARM // SCROLL UP (+1) &bull; SCROLL DOWN (-1)</div>
 
-      <!-- 1. CUSTOM TIME EDITOR -->
-      <div class="alarm-sec-label">01 // CUSTOM TIME (TAP NUMBERS TO TYPE OR USE STEPPERS)</div>
-      <div class="custom-time-editor">
-        <div class="cte-cell" style="width:36%;">
-          <input type="tel" maxlength="2" class="cte-input" id="inp-hour" value="07" />
+      <!-- 01. SCROLLABLE TIME SETTER -->
+      <div class="sec-head-row">
+        <span class="sec-head-left">01 // ALARM TIME (SCROLL UP TO INCREASE &bull; SCROLL DOWN TO DECREASE)</span>
+        <div style="clear:both;"></div>
+      </div>
+      <div class="time-scroll-panel">
+        <div class="tsp-cell" style="width:36%;">
+          <div class="wheel-drum" id="wheel-hour">
+            <span class="wheel-tag">HOUR</span>
+            <div class="w-row w-top" id="wh-top">&#9650; 08</div>
+            <div class="w-row w-curr" id="wh-curr">07</div>
+            <div class="w-row w-bot" id="wh-bot">&#9660; 06</div>
+          </div>
         </div>
-        <div class="cte-cell" style="width:8%;">
-          <span class="cte-colon">:</span>
+        <div class="tsp-cell" style="width:8%;">
+          <span class="tsp-colon">:</span>
         </div>
-        <div class="cte-cell" style="width:36%;">
-          <input type="tel" maxlength="2" class="cte-input" id="inp-min" value="30" />
+        <div class="tsp-cell" style="width:36%;">
+          <div class="wheel-drum" id="wheel-min">
+            <span class="wheel-tag">MINUTE</span>
+            <div class="w-row w-top" id="wm-top">&#9650; 31</div>
+            <div class="w-row w-curr" id="wm-curr">30</div>
+            <div class="w-row w-bot" id="wm-bot">&#9660; 29</div>
+          </div>
         </div>
-        <div class="cte-cell" style="width:20%;">
+        <div class="tsp-cell" style="width:20%;">
           <div class="cte-ampm-btn" id="btn-ampm-toggle">AM</div>
         </div>
       </div>
 
-      <div class="alarm-step-table">
-        <div class="step-btn" id="btn-h-minus">-1 HR</div>
-        <div class="step-btn" id="btn-h-plus">+1 HR</div>
-        <div class="step-btn" id="btn-m-minus5">-5 MIN</div>
-        <div class="step-btn" id="btn-m-minus1">-1 MIN</div>
-        <div class="step-btn" id="btn-m-plus1">+1 MIN</div>
-        <div class="step-btn" id="btn-m-plus5">+5 MIN</div>
+      <!-- 02. PURE DATE SCROLLER + RIGHT-SIDE AUTOMATIC WEEKDAY DISPLAY -->
+      <div class="sec-head-row">
+        <span class="sec-head-left">02 // ALARM DATE (SCROLL NUMBERS TO SET DATE)</span>
+        <span class="sec-head-right" id="sched-mode-toggle">MODE: SPECIFIC DATE</span>
+        <div style="clear:both;"></div>
       </div>
-
-      <!-- 2. SCHEDULE & CUSTOM DATE SELECTOR -->
-      <div class="alarm-sec-label">02 // SCHEDULE &amp; CUSTOM DATE</div>
       <div class="date-panel">
-        <div class="alarm-step-table" style="margin-bottom:0;">
-          <div class="step-btn active-mode" id="mode-daily">EVERY DAY</div>
-          <div class="step-btn" id="mode-date">SPECIFIC DATE</div>
-          <div class="step-btn" id="btn-date-today">TODAY</div>
-          <div class="step-btn" id="btn-date-tomorrow">TOMORROW</div>
-          <div class="step-btn" id="btn-date-minus">-1 DAY</div>
-          <div class="step-btn" id="btn-date-plus">+1 DAY</div>
-        </div>
+        <div class="date-scroll-split">
+          <div class="ds-left">
+            <div class="ds-drums-table">
+              <div class="ds-drum-cell" style="width:31%;">
+                <div class="wheel-drum date-drum" id="wheel-day">
+                  <span class="wheel-tag">DAY</span>
+                  <div class="w-row w-top" id="wd-top">&#9650; 13</div>
+                  <div class="w-row w-curr" id="wd-curr">12</div>
+                  <div class="w-row w-bot" id="wd-bot">&#9660; 11</div>
+                </div>
+              </div>
+              <div class="ds-drum-cell" style="width:33%;">
+                <div class="wheel-drum date-drum" id="wheel-month">
+                  <span class="wheel-tag" id="wmo-tag">MONTH (DEC)</span>
+                  <div class="w-row w-top" id="wmo-top">&#9650; 01</div>
+                  <div class="w-row w-curr" id="wmo-curr">12</div>
+                  <div class="w-row w-bot" id="wmo-bot">&#9660; 11</div>
+                </div>
+              </div>
+              <div class="ds-drum-cell" style="width:36%;">
+                <div class="wheel-drum date-drum" id="wheel-year">
+                  <span class="wheel-tag">YEAR</span>
+                  <div class="w-row w-top" id="wy-top">&#9650; 2027</div>
+                  <div class="w-row w-curr" id="wy-curr">2026</div>
+                  <div class="w-row w-bot" id="wy-bot">&#9660; 2025</div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-        <div class="date-inputs-row" id="date-inputs-row" style="display:none;">
-          <div class="date-field-cell" style="width:28%;">
-            <span class="date-sub-lbl">DAY (DD)</span>
-            <input type="tel" maxlength="2" class="date-num-input" id="inp-day" value="12" />
-          </div>
-          <div class="date-field-cell" style="width:28%;">
-            <span class="date-sub-lbl">MONTH (MM)</span>
-            <input type="tel" maxlength="2" class="date-num-input" id="inp-month" value="12" />
-          </div>
-          <div class="date-field-cell" style="width:44%;">
-            <span class="date-sub-lbl">YEAR (YYYY)</span>
-            <input type="tel" maxlength="4" class="date-num-input" id="inp-year" value="2026" />
+          <div class="ds-right">
+            <div class="weekday-card">
+              <span class="wk-top-tag">DAY OF WEEK</span>
+              <span class="wk-big" id="wk-short">SAT</span>
+              <span class="wk-full" id="wk-full">SATURDAY</span>
+              <span class="wk-date-sub" id="wk-date-str">12 DEC 2026</span>
+            </div>
           </div>
         </div>
-
-        <div class="date-summary-pill" id="date-summary-label">REPEATS EVERY DAY</div>
       </div>
 
-      <!-- 3. RINGTONE SELECTOR -->
-      <div class="alarm-sec-label">03 // ALARM RINGTONE (TAP TO PREVIEW &amp; SELECT)</div>
+      <!-- 03. RINGTONE SELECTOR -->
+      <div class="sec-head-row">
+        <span class="sec-head-left">03 // ALARM RINGTONE (TAP TO PREVIEW &amp; SELECT)</span>
+        <div style="clear:both;"></div>
+      </div>
       <div class="tone-table">
         <div class="tone-btn selected" id="tone-0">01 GLYPH<br>CHIME</div>
         <div class="tone-btn" id="tone-1">02 CASIO<br>RETRO</div>
@@ -1008,7 +985,7 @@
         <div class="tone-btn" id="tone-4">05 RED<br>ALERT</div>
       </div>
 
-      <!-- 4. SAVE / OFF / TEST -->
+      <!-- 04. SAVE / OFF / TEST -->
       <div class="alarm-actions-table">
         <div class="act-btn primary" id="btn-alarm-save">ARM ALARM</div>
         <div class="act-btn" id="btn-alarm-off">TURN OFF</div>
@@ -1016,7 +993,7 @@
       </div>
 
       <div class="alarm-hint">
-        Keep iPad volume up &amp; Mute switch off. Tapping any ringtone or ARM unlocks Safari audio.
+        Scroll up (+1) or down (-1) on any wheel. Keep iPad volume up &amp; Mute switch off.
       </div>
     </div>
   </div>
@@ -1026,7 +1003,7 @@
     <div class="ring-frame">
       <div class="ring-badge">WAKE UP // ALARM TRIGGERED</div>
       <div class="ring-clock-big" id="ring-time-text">07:30 AM</div>
-      <div class="ring-sub" id="ring-sub-text">DAILY SCHEDULE &bull; GLYPH CHIME</div>
+      <div class="ring-sub" id="ring-sub-text">SCHEDULED ALARM &bull; GLYPH CHIME</div>
       <div class="ring-btn-row">
         <div class="ring-btn" id="btn-snooze">SNOOZE (5 MIN)</div>
         <div class="ring-btn stop" id="btn-dismiss">DISMISS ALARM</div>
@@ -1079,6 +1056,7 @@
       };
 
       var DAYS_SHORT = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      var DAYS_FULL = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
       var MONTHS_SHORT = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
       var TONE_NAMES = ['GLYPH CHIME', 'CASIO RETRO', 'CYBER PULSE', 'ZEN BELLS', 'RED ALERT'];
 
@@ -1154,7 +1132,7 @@
       }
 
       // ============================================================
-      // STATE & PERSISTENT ALARM STORAGE (TIME + DATE + RINGTONE)
+      // STATE & PERSISTENT ALARM STORAGE
       // ============================================================
       var use24Hour = false;
       var nightOverride = null;
@@ -1167,21 +1145,30 @@
       var lastRenderedClockKey = '';
       var lastRenderedSecKey = '';
 
+      function pad2(num) {
+        return num < 10 ? '0' + num : '' + num;
+      }
+
+      function buildIsoDate(y, m, d) {
+        return y + '-' + pad2(m) + '-' + pad2(d);
+      }
+
       var initNow = new Date();
       var alarmEnabled = false;
       var alarmHour = 7;
       var alarmMin = 30;
-      var alarmIsDaily = true;
-      var alarmDateStr =
-        initNow.getFullYear() + '-' +
-        (initNow.getMonth() + 1 < 10 ? '0' + (initNow.getMonth() + 1) : (initNow.getMonth() + 1)) + '-' +
-        (initNow.getDate() < 10 ? '0' + initNow.getDate() : initNow.getDate());
+      var alarmIsDaily = false;
+      var alarmDateStr = buildIsoDate(
+        initNow.getFullYear(),
+        initNow.getMonth() + 1,
+        initNow.getDate()
+      );
       var alarmToneIdx = 0;
 
-      // Modal editor working state
+      // Scroll-wheel editor working state
       var editHour = 7;
       var editMin = 30;
-      var editIsDaily = true;
+      var editIsDaily = false;
       var editYear = initNow.getFullYear();
       var editMonth = initNow.getMonth() + 1;
       var editDay = initNow.getDate();
@@ -1204,7 +1191,7 @@
         if (savedEnabled === '1') alarmEnabled = true;
         if (savedH !== null && !isNaN(parseInt(savedH, 10))) alarmHour = parseInt(savedH, 10);
         if (savedM !== null && !isNaN(parseInt(savedM, 10))) alarmMin = parseInt(savedM, 10);
-        if (savedDaily === '0') alarmIsDaily = false;
+        if (savedDaily === '1') alarmIsDaily = true;
         if (savedDate && savedDate.length === 10) alarmDateStr = savedDate;
         if (savedTone !== null && !isNaN(parseInt(savedTone, 10))) {
           alarmToneIdx = Math.max(0, Math.min(4, parseInt(savedTone, 10)));
@@ -1260,7 +1247,6 @@
         if (!ctx) return;
         var idx = typeof toneIdx === 'number' ? toneIdx : alarmToneIdx;
 
-        // 0: GLYPH CHIME (Crisp Nothing-inspired bell arpeggio)
         if (idx === 0) {
           scheduleNote(ctx, 880.0, 0.00, 0.16, 'triangle', 0.28);
           scheduleNote(ctx, 1318.5, 0.11, 0.16, 'triangle', 0.28);
@@ -1268,8 +1254,6 @@
           scheduleNote(ctx, 1760.0, 0.33, 0.28, 'sine', 0.30);
           return;
         }
-
-        // 1: CASIO RETRO (Classic 80s digital watch quartz beep)
         if (idx === 1) {
           scheduleNote(ctx, 2048.0, 0.00, 0.07, 'square', 0.18);
           scheduleNote(ctx, 2048.0, 0.11, 0.07, 'square', 0.18);
@@ -1277,8 +1261,6 @@
           scheduleNote(ctx, 2048.0, 0.33, 0.07, 'square', 0.18);
           return;
         }
-
-        // 2: CYBER PULSE (Rising radar sweep + tactical double tap)
         if (idx === 2) {
           scheduleNote(ctx, 523.25, 0.00, 0.12, 'sawtooth', 0.18);
           scheduleNote(ctx, 783.99, 0.12, 0.12, 'sawtooth', 0.20);
@@ -1286,16 +1268,12 @@
           scheduleNote(ctx, 1567.98, 0.42, 0.18, 'triangle', 0.28);
           return;
         }
-
-        // 3: ZEN BELLS (Warm, soft sine temple chimes)
         if (idx === 3) {
           scheduleNote(ctx, 528.0, 0.00, 0.45, 'sine', 0.26);
           scheduleNote(ctx, 792.0, 0.18, 0.45, 'sine', 0.22);
           scheduleNote(ctx, 1056.0, 0.36, 0.55, 'sine', 0.20);
           return;
         }
-
-        // 4: RED ALERT (Urgent alternating klaxon pulse)
         scheduleNote(ctx, 980.0, 0.00, 0.15, 'square', 0.22);
         scheduleNote(ctx, 720.0, 0.16, 0.15, 'square', 0.22);
         scheduleNote(ctx, 980.0, 0.32, 0.15, 'square', 0.22);
@@ -1303,12 +1281,8 @@
       }
 
       // ============================================================
-      // DATE & TIME HELPER FUNCTIONS
+      // SCROLL-WHEEL HELPERS & DATE CALCULATIONS
       // ============================================================
-      function pad2(num) {
-        return num < 10 ? '0' + num : '' + num;
-      }
-
       function getDaysInMonth(year, month) {
         return new Date(year, month, 0).getDate();
       }
@@ -1321,10 +1295,6 @@
         var maxD = getDaysInMonth(editYear, editMonth);
         if (editDay < 1) editDay = 1;
         if (editDay > maxD) editDay = maxD;
-      }
-
-      function buildIsoDate(y, m, d) {
-        return y + '-' + pad2(m) + '-' + pad2(d);
       }
 
       function formatHumanDateFromIso(isoStr) {
@@ -1369,42 +1339,68 @@
 
       function renderAlarmEditor() {
         clampEditDate();
-        var inpH = document.getElementById('inp-hour');
-        var inpM = document.getElementById('inp-min');
-        var ampmBtn = document.getElementById('btn-ampm-toggle');
 
+        // 1. Hour & Minute Wheels
+        var ampmBtn = document.getElementById('btn-ampm-toggle');
         if (use24Hour) {
-          inpH.value = pad2(editHour);
+          var hPrev24 = (editHour + 23) % 24;
+          var hNext24 = (editHour + 1) % 24;
+          document.getElementById('wh-top').innerHTML = '&#9650; ' + pad2(hNext24);
+          document.getElementById('wh-curr').innerHTML = pad2(editHour);
+          document.getElementById('wh-bot').innerHTML = '&#9660; ' + pad2(hPrev24);
           ampmBtn.innerHTML = '24H';
           ampmBtn.className = 'cte-ampm-btn mode24';
         } else {
           var h12 = editHour % 12;
           if (h12 === 0) h12 = 12;
-          inpH.value = pad2(h12);
+          var h12Next = (h12 % 12) + 1;
+          var h12Prev = h12 === 1 ? 12 : h12 - 1;
+          document.getElementById('wh-top').innerHTML = '&#9650; ' + pad2(h12Next);
+          document.getElementById('wh-curr').innerHTML = pad2(h12);
+          document.getElementById('wh-bot').innerHTML = '&#9660; ' + pad2(h12Prev);
           ampmBtn.innerHTML = editHour >= 12 ? 'PM' : 'AM';
           ampmBtn.className = 'cte-ampm-btn';
         }
-        inpM.value = pad2(editMin);
 
-        // Date mode UI
-        document.getElementById('mode-daily').className = editIsDaily ? 'step-btn active-mode' : 'step-btn';
-        document.getElementById('mode-date').className = !editIsDaily ? 'step-btn active-mode' : 'step-btn';
+        var mNext = (editMin + 1) % 60;
+        var mPrev = (editMin + 59) % 60;
+        document.getElementById('wm-top').innerHTML = '&#9650; ' + pad2(mNext);
+        document.getElementById('wm-curr').innerHTML = pad2(editMin);
+        document.getElementById('wm-bot').innerHTML = '&#9660; ' + pad2(mPrev);
 
-        var dateInputsRow = document.getElementById('date-inputs-row');
-        var summaryEl = document.getElementById('date-summary-label');
-        if (editIsDaily) {
-          dateInputsRow.style.display = 'none';
-          summaryEl.innerHTML = 'REPEATS EVERY DAY AT ' + formatAlarmClock(editHour, editMin);
-        } else {
-          dateInputsRow.style.display = 'table';
-          document.getElementById('inp-day').value = pad2(editDay);
-          document.getElementById('inp-month').value = pad2(editMonth);
-          document.getElementById('inp-year').value = '' + editYear;
-          var iso = buildIsoDate(editYear, editMonth, editDay);
-          summaryEl.innerHTML = 'ONE-TIME ALARM: ' + formatHumanDateFromIso(iso);
-        }
+        // 2. Date Wheels (Day, Month, Year)
+        var maxD = getDaysInMonth(editYear, editMonth);
+        var dNext = editDay >= maxD ? 1 : editDay + 1;
+        var dPrev = editDay <= 1 ? maxD : editDay - 1;
+        document.getElementById('wd-top').innerHTML = '&#9650; ' + pad2(dNext);
+        document.getElementById('wd-curr').innerHTML = pad2(editDay);
+        document.getElementById('wd-bot').innerHTML = '&#9660; ' + pad2(dPrev);
 
-        // Ringtone highlight
+        var moNext = editMonth >= 12 ? 1 : editMonth + 1;
+        var moPrev = editMonth <= 1 ? 12 : editMonth - 1;
+        document.getElementById('wmo-tag').innerHTML = 'MONTH (' + MONTHS_SHORT[editMonth - 1] + ')';
+        document.getElementById('wmo-top').innerHTML = '&#9650; ' + pad2(moNext);
+        document.getElementById('wmo-curr').innerHTML = pad2(editMonth);
+        document.getElementById('wmo-bot').innerHTML = '&#9660; ' + pad2(moPrev);
+
+        var yNext = Math.min(2099, editYear + 1);
+        var yPrev = Math.max(2025, editYear - 1);
+        document.getElementById('wy-top').innerHTML = '&#9650; ' + yNext;
+        document.getElementById('wy-curr').innerHTML = '' + editYear;
+        document.getElementById('wy-bot').innerHTML = '&#9660; ' + yPrev;
+
+        // 3. Automatic Right-Side Day-of-Week Card
+        var dtObj = new Date(editYear, editMonth - 1, editDay);
+        var dow = dtObj.getDay();
+        document.getElementById('wk-short').innerHTML = DAYS_SHORT[dow];
+        document.getElementById('wk-full').innerHTML = DAYS_FULL[dow];
+        document.getElementById('wk-date-str').innerHTML =
+          pad2(editDay) + ' ' + MONTHS_SHORT[editMonth - 1] + ' ' + editYear;
+
+        document.getElementById('sched-mode-toggle').innerHTML =
+          editIsDaily ? 'MODE: EVERY DAY' : 'MODE: SPECIFIC DATE';
+
+        // 4. Ringtone Buttons
         var i;
         for (i = 0; i < 5; i++) {
           document.getElementById('tone-' + i).className =
@@ -1412,40 +1408,115 @@
         }
       }
 
-      function syncInputsToEditState() {
-        var rawH = parseInt(document.getElementById('inp-hour').value, 10);
-        var rawM = parseInt(document.getElementById('inp-min').value, 10);
+      // Attach Scroll Up (+1), Scroll Down (-1), Touch Drag, and Top/Bot Tap to each drum
+      function bindScrollWheel(wheelId, topId, botId, onStep) {
+        var el = document.getElementById(wheelId);
+        var topEl = document.getElementById(topId);
+        var botEl = document.getElementById(botId);
+        var lastWheelTime = 0;
+        var touchStartY = 0;
 
-        if (!isNaN(rawH)) {
-          if (use24Hour) {
-            if (rawH >= 0 && rawH <= 23) editHour = rawH;
-          } else {
-            if (rawH >= 1 && rawH <= 12) {
-              var isPm = editHour >= 12;
-              if (rawH === 12) {
-                editHour = isPm ? 12 : 0;
-              } else {
-                editHour = isPm ? rawH + 12 : rawH;
-              }
-            } else if (rawH === 0) {
-              editHour = 0;
-            }
+        // Mouse wheel / Trackpad scroll: Scroll UP -> +1, Scroll DOWN -> -1
+        function handleWheel(e) {
+          e = e || window.event;
+          if (e.preventDefault) e.preventDefault();
+          var nowMs = new Date().getTime();
+          if (nowMs - lastWheelTime < 45) return;
+          lastWheelTime = nowMs;
+
+          var delta = 0;
+          if (typeof e.deltaY === 'number') {
+            delta = e.deltaY;
+          } else if (typeof e.wheelDelta === 'number') {
+            delta = -e.wheelDelta;
+          } else if (typeof e.detail === 'number') {
+            delta = e.detail;
+          }
+
+          if (delta < 0) {
+            onStep(1);  // Scroll UP increases (+1)
+          } else if (delta > 0) {
+            onStep(-1); // Scroll DOWN decreases (-1)
           }
         }
 
-        if (!isNaN(rawM) && rawM >= 0 && rawM <= 59) {
-          editMin = rawM;
+        if (el.addEventListener) {
+          el.addEventListener('wheel', handleWheel, false);
+          el.addEventListener('mousewheel', handleWheel, false);
+          el.addEventListener('DOMMouseScroll', handleWheel, false);
+
+          // iPad Touch Drag: Drag UP -> +1, Drag DOWN -> -1
+          el.addEventListener('touchstart', function (e) {
+            if (e.touches && e.touches.length > 0) {
+              touchStartY = e.touches[0].clientY;
+            }
+          }, false);
+
+          el.addEventListener('touchmove', function (e) {
+            if (e.preventDefault) e.preventDefault();
+            if (e.touches && e.touches.length > 0) {
+              var currentY = e.touches[0].clientY;
+              var diff = touchStartY - currentY;
+              if (Math.abs(diff) >= 18) {
+                var steps = diff > 0 ? 1 : -1;
+                touchStartY = currentY;
+                onStep(steps);
+              }
+            }
+          }, false);
         }
 
-        if (!editIsDaily) {
-          var rawD = parseInt(document.getElementById('inp-day').value, 10);
-          var rawMo = parseInt(document.getElementById('inp-month').value, 10);
-          var rawY = parseInt(document.getElementById('inp-year').value, 10);
-          if (!isNaN(rawY) && rawY >= 2025 && rawY <= 2099) editYear = rawY;
-          if (!isNaN(rawMo) && rawMo >= 1 && rawMo <= 12) editMonth = rawMo;
-          if (!isNaN(rawD) && rawD >= 1 && rawD <= 31) editDay = rawD;
-          clampEditDate();
+        // Tap top row (+1) or bottom row (-1)
+        topEl.onclick = function (e) {
+          if (e && e.stopPropagation) e.stopPropagation();
+          onStep(1);
+        };
+        botEl.onclick = function (e) {
+          if (e && e.stopPropagation) e.stopPropagation();
+          onStep(-1);
+        };
+      }
+
+      function stepEditHour(delta) {
+        if (use24Hour) {
+          editHour = (editHour + delta + 24) % 24;
+        } else {
+          var isPm = editHour >= 12;
+          var h12 = editHour % 12;
+          h12 = (h12 + delta + 12) % 12;
+          editHour = isPm ? h12 + 12 : h12;
         }
+        renderAlarmEditor();
+      }
+
+      function stepEditMin(delta) {
+        editMin = (editMin + delta + 60) % 60;
+        renderAlarmEditor();
+      }
+
+      function stepEditDay(delta) {
+        editIsDaily = false;
+        var maxD = getDaysInMonth(editYear, editMonth);
+        editDay += delta;
+        if (editDay > maxD) editDay = 1;
+        if (editDay < 1) editDay = maxD;
+        renderAlarmEditor();
+      }
+
+      function stepEditMonth(delta) {
+        editIsDaily = false;
+        editMonth += delta;
+        if (editMonth > 12) editMonth = 1;
+        if (editMonth < 1) editMonth = 12;
+        clampEditDate();
+        renderAlarmEditor();
+      }
+
+      function stepEditYear(delta) {
+        editIsDaily = false;
+        editYear += delta;
+        clampEditDate();
+        renderAlarmEditor();
       }
 
       function openAlarmModal() {
@@ -1486,7 +1557,6 @@
           schedText + ' &bull; ' + TONE_NAMES[alarmToneIdx];
         document.getElementById('ring-overlay').className = 'ring-backdrop ringing';
 
-        // If this was a one-time specific-date alarm, disarm it after triggering
         if (!alarmIsDaily) {
           alarmEnabled = false;
           saveAlarmStorage();
@@ -1564,12 +1634,8 @@
       }
 
       function formatInrCompact(num) {
-        if (num >= 10000000) {
-          return '&#8377;' + (num / 10000000).toFixed(2) + ' Cr';
-        }
-        if (num >= 100000) {
-          return '&#8377;' + (num / 100000).toFixed(2) + ' L';
-        }
+        if (num >= 10000000) return '&#8377;' + (num / 10000000).toFixed(2) + ' Cr';
+        if (num >= 100000) return '&#8377;' + (num / 100000).toFixed(2) + ' L';
         return '&#8377;' + formatCommas(num);
       }
 
@@ -1611,7 +1677,6 @@
 
         updateNightMode(rawHours);
 
-        // Check if armed alarm matches current date & time
         var dateMatches = alarmIsDaily || (todayIso === alarmDateStr);
         if (
           alarmEnabled &&
@@ -2023,7 +2088,7 @@
       }
 
       // ============================================================
-      // EVENT LISTENERS (Strict ES5)
+      // EVENT LISTENERS & SCROLL-WHEEL BINDINGS (Strict ES5)
       // ============================================================
       document.getElementById('cards-row').onclick = function () {
         switchToGroup(currentGroup + 1);
@@ -2053,7 +2118,7 @@
         updateClock();
       };
 
-      // Alarm Modal Controls
+      // Alarm Modal Open / Close
       document.getElementById('alarm-pill').onclick = function (e) {
         if (e && e.stopPropagation) e.stopPropagation();
         openAlarmModal();
@@ -2067,19 +2132,14 @@
         if (e && e.stopPropagation) e.stopPropagation();
       };
 
-      // Direct Custom Time Input Handlers
-      document.getElementById('inp-hour').onchange = function () {
-        syncInputsToEditState();
-        renderAlarmEditor();
-      };
-
-      document.getElementById('inp-min').onchange = function () {
-        syncInputsToEditState();
-        renderAlarmEditor();
-      };
+      // Bind Scroll Wheels (Scroll UP = +1, Scroll DOWN = -1)
+      bindScrollWheel('wheel-hour', 'wh-top', 'wh-bot', stepEditHour);
+      bindScrollWheel('wheel-min', 'wm-top', 'wm-bot', stepEditMin);
+      bindScrollWheel('wheel-day', 'wd-top', 'wd-bot', stepEditDay);
+      bindScrollWheel('wheel-month', 'wmo-top', 'wmo-bot', stepEditMonth);
+      bindScrollWheel('wheel-year', 'wy-top', 'wy-bot', stepEditYear);
 
       document.getElementById('btn-ampm-toggle').onclick = function () {
-        syncInputsToEditState();
         if (use24Hour) {
           use24Hour = false;
           lastRenderedClockKey = '';
@@ -2091,108 +2151,11 @@
         renderAlarmEditor();
       };
 
-      document.getElementById('btn-h-minus').onclick = function () {
-        syncInputsToEditState();
-        editHour = (editHour + 23) % 24;
+      document.getElementById('sched-mode-toggle').onclick = function () {
+        editIsDaily = !editIsDaily;
         renderAlarmEditor();
       };
 
-      document.getElementById('btn-h-plus').onclick = function () {
-        syncInputsToEditState();
-        editHour = (editHour + 1) % 24;
-        renderAlarmEditor();
-      };
-
-      document.getElementById('btn-m-minus5').onclick = function () {
-        syncInputsToEditState();
-        editMin = (editMin + 55) % 60;
-        renderAlarmEditor();
-      };
-
-      document.getElementById('btn-m-minus1').onclick = function () {
-        syncInputsToEditState();
-        editMin = (editMin + 59) % 60;
-        renderAlarmEditor();
-      };
-
-      document.getElementById('btn-m-plus1').onclick = function () {
-        syncInputsToEditState();
-        editMin = (editMin + 1) % 60;
-        renderAlarmEditor();
-      };
-
-      document.getElementById('btn-m-plus5').onclick = function () {
-        syncInputsToEditState();
-        editMin = (editMin + 5) % 60;
-        renderAlarmEditor();
-      };
-
-      // Schedule & Custom Date Handlers
-      document.getElementById('mode-daily').onclick = function () {
-        syncInputsToEditState();
-        editIsDaily = true;
-        renderAlarmEditor();
-      };
-
-      document.getElementById('mode-date').onclick = function () {
-        syncInputsToEditState();
-        editIsDaily = false;
-        renderAlarmEditor();
-      };
-
-      function shiftEditDateByDays(deltaDays) {
-        syncInputsToEditState();
-        editIsDaily = false;
-        var dt = new Date(editYear, editMonth - 1, editDay + deltaDays);
-        editYear = dt.getFullYear();
-        editMonth = dt.getMonth() + 1;
-        editDay = dt.getDate();
-        renderAlarmEditor();
-      }
-
-      document.getElementById('btn-date-today').onclick = function () {
-        editIsDaily = false;
-        var d = new Date();
-        editYear = d.getFullYear();
-        editMonth = d.getMonth() + 1;
-        editDay = d.getDate();
-        renderAlarmEditor();
-      };
-
-      document.getElementById('btn-date-tomorrow').onclick = function () {
-        editIsDaily = false;
-        var d = new Date();
-        d.setDate(d.getDate() + 1);
-        editYear = d.getFullYear();
-        editMonth = d.getMonth() + 1;
-        editDay = d.getDate();
-        renderAlarmEditor();
-      };
-
-      document.getElementById('btn-date-minus').onclick = function () {
-        shiftEditDateByDays(-1);
-      };
-
-      document.getElementById('btn-date-plus').onclick = function () {
-        shiftEditDateByDays(1);
-      };
-
-      document.getElementById('inp-day').onchange = function () {
-        syncInputsToEditState();
-        renderAlarmEditor();
-      };
-
-      document.getElementById('inp-month').onchange = function () {
-        syncInputsToEditState();
-        renderAlarmEditor();
-      };
-
-      document.getElementById('inp-year').onchange = function () {
-        syncInputsToEditState();
-        renderAlarmEditor();
-      };
-
-      // Ringtone Picker Handlers (Preview on tap!)
       function selectTone(idx) {
         editToneIdx = idx;
         renderAlarmEditor();
@@ -2205,9 +2168,7 @@
       document.getElementById('tone-3').onclick = function () { selectTone(3); };
       document.getElementById('tone-4').onclick = function () { selectTone(4); };
 
-      // Save / Off / Test Actions
       document.getElementById('btn-alarm-save').onclick = function () {
-        syncInputsToEditState();
         unlockAndGetAudio();
         alarmHour = editHour;
         alarmMin = editMin;
