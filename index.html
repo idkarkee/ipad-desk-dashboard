@@ -8,782 +8,209 @@
   <meta name="apple-mobile-web-app-title" content="Nothing Desk">
   <title>Nothing Pixel Desk Console</title>
   <style type="text/css">
-    * {
-      -webkit-box-sizing: border-box;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-    }
-
+    * { -webkit-box-sizing: border-box; box-sizing: border-box; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background-color: #060402;
-      color: #ff9f1c;
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background-color: #060402; color: #ff9f1c;
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      overflow: hidden;
-      -webkit-user-select: none;
-      user-select: none;
+      overflow: hidden; -webkit-user-select: none; user-select: none;
     }
-
     #app {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      padding: 14px 18px;
+      position: relative; width: 100%; height: 100%; padding: 14px 18px;
       background-color: #070503;
       background-image: -webkit-radial-gradient(#241506 1px, transparent 1px);
       background-image: radial-gradient(#241506 1px, transparent 1px);
       background-size: 16px 16px;
-      -webkit-transition: opacity 0.6s ease;
-      transition: opacity 0.6s ease;
+      -webkit-transition: opacity 0.6s ease; transition: opacity 0.6s ease;
     }
-
     body.night-mode #app { opacity: 0.36; }
     body.alarm-active #app { opacity: 1.0 !important; }
-
     .chassis {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border: 2px solid #2c1a06;
-      background-color: rgba(12, 7, 2, 0.92);
-      padding: 12px 14px;
+      position: relative; width: 100%; height: 100%;
+      border: 2px solid #2c1a06; background-color: rgba(12, 7, 2, 0.92); padding: 12px 14px;
     }
+    .corner-mark { position: absolute; width: 8px; height: 8px; border: 1px solid #6e420c; background-color: #1a0f04; z-index: 5; }
+    .cm-tl { top: 4px; left: 4px; } .cm-tr { top: 4px; right: 4px; }
+    .cm-bl { bottom: 4px; left: 4px; } .cm-br { bottom: 4px; right: 4px; }
+    .clear { clear: both; }
 
-    .corner-mark {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border: 1px solid #6e420c;
-      background-color: #1a0f04;
-      z-index: 5;
-    }
-    .cm-tl { top: 4px; left: 4px; }
-    .cm-tr { top: 4px; right: 4px; }
-    .cm-bl { bottom: 4px; left: 4px; }
-    .cm-br { bottom: 4px; right: 4px; }
-
-    /* ============================================================
-       UPPER SECTION: FULL-WIDTH NOTHING PIXEL CLOCK CONSOLE
-       ============================================================ */
-    .clock-console {
-      width: 100%;
-      border: 2px solid #301c07;
-      background-color: #120a03;
-      cursor: pointer;
-    }
-
+    /* UPPER CLOCK CONSOLE */
+    .clock-console { width: 100%; border: 2px solid #301c07; background-color: #120a03; cursor: pointer; }
     .console-meta-bar {
-      display: table;
-      table-layout: fixed;
-      width: 100%;
-      border-bottom: 2px solid #291806;
-      background-color: #170d04;
-      padding: 6px 12px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
+      display: table; table-layout: fixed; width: 100%;
+      border-bottom: 2px solid #291806; background-color: #170d04;
+      padding: 6px 12px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
     }
-
-    .meta-left {
-      display: table-cell;
-      width: 26%;
-      vertical-align: middle;
-      text-align: left;
-      color: #c77714;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .meta-center {
-      display: table-cell;
-      width: 28%;
-      vertical-align: middle;
-      text-align: center;
-      color: #9c5d10;
-    }
-
-    .meta-right {
-      display: table-cell;
-      width: 46%;
-      vertical-align: middle;
-      text-align: right;
-    }
-
-    .led-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 4px;
-      background-color: #ff9f1c;
-      margin-right: 6px;
-      vertical-align: middle;
-    }
+    .meta-left { display: table-cell; width: 26%; vertical-align: middle; text-align: left; color: #c77714; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .meta-center { display: table-cell; width: 28%; vertical-align: middle; text-align: center; color: #9c5d10; }
+    .meta-right { display: table-cell; width: 46%; vertical-align: middle; text-align: right; }
+    .led-dot { display: inline-block; width: 8px; height: 8px; border-radius: 4px; background-color: #ff9f1c; margin-right: 6px; vertical-align: middle; }
     .led-dot.live { background-color: #4cd964; }
-
     .day-meter-wrap { display: inline-block; vertical-align: middle; }
-    .day-pip {
-      display: inline-block;
-      width: 4px;
-      height: 9px;
-      margin-right: 2px;
-      background-color: #261605;
-      vertical-align: middle;
-    }
+    .day-pip { display: inline-block; width: 4px; height: 9px; margin-right: 2px; background-color: #261605; vertical-align: middle; }
     .day-pip.on { background-color: #ff9f1c; }
-
     .top-pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border: 1px solid #4d2e0a;
-      background-color: #1f1205;
-      color: #ff9f1c;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.1px;
-      cursor: pointer;
-      margin-left: 6px;
+      display: inline-block; padding: 3px 9px; border: 1px solid #4d2e0a; background-color: #1f1205;
+      color: #ff9f1c; font-size: 10px; font-weight: 700; letter-spacing: 1.1px; cursor: pointer; margin-left: 6px;
     }
-    .top-pill.armed {
-      background-color: #ff9f1c;
-      border-color: #ff9f1c;
-      color: #120a03;
-    }
+    .top-pill.armed { background-color: #ff9f1c; border-color: #ff9f1c; color: #120a03; }
 
-    .clock-sub-row {
-      display: table;
-      table-layout: fixed;
-      width: 100%;
-      border-bottom: 2px solid #291806;
-      background-color: #150c03;
-    }
+    .clock-sub-row { display: table; table-layout: fixed; width: 100%; border-bottom: 2px solid #291806; background-color: #150c03; }
+    .date-cell { display: table-cell; width: 58%; vertical-align: middle; padding: 10px 16px; border-right: 2px solid #291806; text-align: left; }
+    .sec-cell { display: table-cell; width: 22%; vertical-align: middle; padding: 10px; border-right: 2px solid #291806; text-align: center; background-color: #120a03; }
+    .ampm-cell { display: table-cell; width: 20%; vertical-align: middle; padding: 8px 12px; text-align: center; }
+    .ampm-badge { display: block; width: 100%; padding: 6px 0; background-color: #ff9f1c; text-align: center; }
 
-    .date-cell {
-      display: table-cell;
-      width: 58%;
-      vertical-align: middle;
-      padding: 10px 16px;
-      border-right: 2px solid #291806;
-      text-align: left;
-    }
-
-    .sec-cell {
-      display: table-cell;
-      width: 22%;
-      vertical-align: middle;
-      padding: 10px;
-      border-right: 2px solid #291806;
-      text-align: center;
-      background-color: #120a03;
-    }
-
-    .ampm-cell {
-      display: table-cell;
-      width: 20%;
-      vertical-align: middle;
-      padding: 8px 12px;
-      text-align: center;
-    }
-
-    .ampm-badge {
-      display: block;
-      width: 100%;
-      padding: 6px 0;
-      background-color: #ff9f1c;
-      text-align: center;
-    }
-
-    .clock-digits-row {
-      display: table;
-      table-layout: fixed;
-      width: 100%;
-      background-color: #110902;
-    }
-
-    .digit-box {
-      display: table-cell;
-      width: 23.5%;
-      vertical-align: middle;
-      text-align: center;
-      padding: 18px 6px;
-      border-right: 2px solid #261605;
-    }
+    .clock-digits-row { display: table; table-layout: fixed; width: 100%; background-color: #110902; }
+    .digit-box { display: table-cell; width: 23.5%; vertical-align: middle; text-align: center; padding: 18px 6px; border-right: 2px solid #261605; }
     .digit-box.last { border-right: none; }
+    .colon-box { display: table-cell; width: 6%; vertical-align: middle; text-align: center; padding: 18px 0; border-right: 2px solid #261605; }
 
-    .colon-box {
-      display: table-cell;
-      width: 6%;
-      vertical-align: middle;
-      text-align: center;
-      padding: 18px 0;
-      border-right: 2px solid #261605;
-    }
-
-    /* ============================================================
-       LOWER SECTION: 3 LARGE GRAPHIC TELEMETRY CARDS + GROUP TABS
-       ============================================================ */
-    .telemetry-section {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 12px;
-    }
-
+    /* LOWER TELEMETRY DECK */
+    .telemetry-section { position: absolute; left: 14px; right: 14px; bottom: 12px; }
     .cards-row {
-      display: table;
-      table-layout: fixed;
-      width: -webkit-calc(100% + 24px);
-      width: calc(100% + 24px);
-      border-spacing: 12px 0;
-      margin-left: -12px;
-      margin-right: -12px;
-      margin-bottom: 10px;
-      -webkit-transition: opacity 0.25s ease;
-      transition: opacity 0.25s ease;
-      cursor: pointer;
+      display: table; table-layout: fixed;
+      width: -webkit-calc(100% + 24px); width: calc(100% + 24px);
+      border-spacing: 12px 0; margin-left: -12px; margin-right: -12px; margin-bottom: 10px;
+      -webkit-transition: opacity 0.25s ease; transition: opacity 0.25s ease; cursor: pointer;
     }
     .cards-row.fading { opacity: 0.14; }
-
     .big-card {
-      display: table-cell;
-      width: 33.333%;
-      vertical-align: top;
-      background-color: #130b03;
-      border: 2px solid #301c07;
-      padding: 14px 16px 12px 16px;
-      height: 226px;
+      display: table-cell; width: 33.333%; vertical-align: top;
+      background-color: #130b03; border: 2px solid #301c07; padding: 14px 16px 12px 16px; height: 226px;
     }
-
     .card-top {
-      width: 100%;
-      border-bottom: 1px solid #291806;
-      padding-bottom: 7px;
-      margin-bottom: 12px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
+      width: 100%; border-bottom: 1px solid #291806; padding-bottom: 7px; margin-bottom: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase;
     }
     .card-mod { float: left; color: #8f5710; }
     .card-kicker { float: right; color: #d98618; }
-
-    .card-hero-wrap {
-      width: 100%;
-      min-height: 46px;
-      margin-bottom: 10px;
-    }
-
+    .card-hero-wrap { width: 100%; min-height: 46px; margin-bottom: 10px; }
+    .card-hero-wrap.news-wrap { height: 58px; min-height: 58px; margin-bottom: 8px; overflow: hidden; }
     .card-main {
-      font-size: 34px;
-      font-weight: 700;
-      color: #ff9f1c;
-      letter-spacing: -0.4px;
-      line-height: 1.12;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 34px; font-weight: 700; color: #ff9f1c; letter-spacing: -0.4px; line-height: 1.12;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
-    .card-main.news-headline {
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.34;
-      white-space: normal;
-      max-height: 92px;
-      overflow: hidden;
+    .card-main.news-body {
+      font-size: 14.5px; font-weight: 600; letter-spacing: 0; line-height: 1.32;
+      white-space: normal; color: #ff9f1c;
     }
-
-    .card-graphic {
-      width: 100%;
-      min-height: 52px;
-      margin-bottom: 10px;
-    }
-
-    .meter-track {
-      width: 100%;
-      height: 14px;
-      background-color: #1f1205;
-      border: 1px solid #452909;
-      padding: 2px;
-      margin-bottom: 6px;
-    }
+    .card-graphic { width: 100%; min-height: 50px; margin-bottom: 10px; }
+    .meter-track { width: 100%; height: 14px; background-color: #1f1205; border: 1px solid #452909; padding: 2px; margin-bottom: 6px; }
     .meter-fill { height: 100%; background-color: #ff9f1c; }
     .meter-fill.green { background-color: #4cd964; }
+    .meter-labels { width: 100%; font-size: 10px; font-weight: 700; letter-spacing: 0.8px; color: #9e5f11; text-transform: uppercase; }
+    .ml-left { float: left; } .ml-right { float: right; color: #d98618; }
 
-    .meter-labels {
-      width: 100%;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: #9e5f11;
-      text-transform: uppercase;
-    }
-    .ml-left { float: left; }
-    .ml-right { float: right; color: #d98618; }
+    .dual-box { display: table; table-layout: fixed; width: 100%; border: 1px solid #382108; background-color: #1b0f04; }
+    .dual-cell { display: table-cell; vertical-align: middle; padding: 8px 10px; }
+    .dual-cell.right { text-align: right; border-left: 1px solid #382108; }
+    .dual-tag { display: block; font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #9c5d10; text-transform: uppercase; margin-bottom: 2px; }
+    .dual-val { font-size: 15px; font-weight: 700; color: #ff9f1c; }
 
-    .dual-box {
-      display: table;
-      table-layout: fixed;
-      width: 100%;
-      border: 1px solid #382108;
-      background-color: #1b0f04;
-    }
-    .dual-cell {
-      display: table-cell;
-      vertical-align: middle;
-      padding: 8px 10px;
-    }
-    .dual-cell.right {
-      text-align: right;
-      border-left: 1px solid #382108;
-    }
-    .dual-tag {
-      display: block;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #9c5d10;
-      text-transform: uppercase;
-      margin-bottom: 2px;
-    }
-    .dual-val { font-size: 16px; font-weight: 700; color: #ff9f1c; }
-
-    .aqi-bar {
-      display: table;
-      table-layout: fixed;
-      width: 100%;
-      height: 14px;
-      border: 1px solid #3d2409;
-      margin-bottom: 6px;
-    }
-    .aqi-seg {
-      display: table-cell;
-      height: 12px;
-      opacity: 0.25;
-      border-right: 1px solid #120a03;
-    }
+    .aqi-bar { display: table; table-layout: fixed; width: 100%; height: 14px; border: 1px solid #3d2409; margin-bottom: 6px; }
+    .aqi-seg { display: table-cell; height: 12px; opacity: 0.25; border-right: 1px solid #120a03; }
     .aqi-seg.active { opacity: 1.0; }
 
     .card-footer {
-      width: 100%;
-      border-top: 1px solid #241505;
-      padding-top: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #c77714;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      width: 100%; border-top: 1px solid #241505; padding-top: 8px;
+      font-size: 12px; font-weight: 600; color: #c77714; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .pos { color: #4cd964; }
-    .neg { color: #ff5947; }
+    .pos { color: #4cd964; } .neg { color: #ff5947; }
 
     .group-tabs {
-      display: table;
-      table-layout: fixed;
-      width: -webkit-calc(100% + 16px);
-      width: calc(100% + 16px);
-      border-spacing: 8px 0;
-      margin-left: -8px;
-      margin-right: -8px;
+      display: table; table-layout: fixed;
+      width: -webkit-calc(100% + 16px); width: calc(100% + 16px);
+      border-spacing: 8px 0; margin-left: -8px; margin-right: -8px;
     }
     .gtab {
-      display: table-cell;
-      width: 25%;
-      text-align: center;
-      padding: 8px 6px;
-      background-color: #120a03;
-      border: 1px solid #2e1b06;
-      color: #8f5710;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
-      cursor: pointer;
+      display: table-cell; width: 25%; text-align: center; padding: 8px 6px;
+      background-color: #120a03; border: 1px solid #2e1b06; color: #8f5710;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; cursor: pointer;
     }
-    .gtab.active {
-      background-color: #ff9f1c;
-      border-color: #ff9f1c;
-      color: #120a03;
-    }
+    .gtab.active { background-color: #ff9f1c; border-color: #ff9f1c; color: #120a03; }
 
-    /* ============================================================
-       OVERSIZED PURE-SCROLL ALARM CONSOLE (NO TYPING / NO 6 BUTTONS)
-       ============================================================ */
+    /* OVERSIZED SCROLL-WHEEL ALARM CONSOLE */
     .modal-backdrop {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: rgba(4, 2, 1, 0.94);
-      z-index: 50;
-      padding: 16px 22px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(4, 2, 1, 0.94); z-index: 50; padding: 16px 22px;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .modal-backdrop.open { display: block; }
-
     .alarm-box {
-      width: 100%;
-      max-width: 860px;
-      margin: 8px auto 0 auto;
-      border: 3px solid #ff9f1c;
-      background-color: #120a03;
-      padding: 18px 24px;
-      text-align: center;
+      width: 100%; max-width: 860px; margin: 8px auto 0 auto;
+      border: 3px solid #ff9f1c; background-color: #120a03; padding: 18px 24px; text-align: center;
     }
-
     .alarm-box-header {
-      width: 100%;
-      border-bottom: 2px solid #2e1b06;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: #ff9f1c;
+      width: 100%; border-bottom: 2px solid #2e1b06; padding-bottom: 10px; margin-bottom: 14px;
+      font-size: 14px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #ff9f1c;
     }
-
-    .sec-head-row {
-      width: 100%;
-      margin-bottom: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
-      color: #a86610;
-    }
+    .sec-head-row { width: 100%; margin-bottom: 8px; font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: #a86610; }
     .sec-head-left { float: left; }
-    .sec-head-right {
-      float: right;
-      color: #ff9f1c;
-      border: 1px solid #5c360b;
-      background-color: #1c1004;
-      padding: 2px 10px;
-      cursor: pointer;
-    }
+    .sec-head-right { float: right; color: #ff9f1c; border: 1px solid #5c360b; background-color: #1c1004; padding: 2px 10px; cursor: pointer; }
 
-    /* Drum Wheel Scrollers */
-    .wheel-drum {
-      position: relative;
-      width: 100%;
-      background-color: #0e0702;
-      border: 2px solid #5c360b;
-      cursor: ns-resize;
-      overflow: hidden;
-    }
+    .wheel-drum { position: relative; width: 100%; background-color: #0e0702; border: 2px solid #5c360b; cursor: ns-resize; overflow: hidden; }
     .wheel-drum.date-drum { border-color: #4a2b08; }
-
     .wheel-tag {
-      display: block;
-      background-color: #1b0f04;
-      border-bottom: 1px solid #2e1b06;
-      padding: 4px 0;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.3px;
-      color: #a86610;
-      text-transform: uppercase;
+      display: block; background-color: #1b0f04; border-bottom: 1px solid #2e1b06; padding: 4px 0;
+      font-size: 10px; font-weight: 700; letter-spacing: 1.3px; color: #a86610; text-transform: uppercase;
     }
-
-    .w-row {
-      width: 100%;
-      text-align: center;
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    }
-
-    .w-top, .w-bot {
-      height: 28px;
-      line-height: 28px;
-      font-size: 17px;
-      font-weight: 600;
-      color: #6b3f0d;
-      cursor: pointer;
-    }
-
+    .w-row { width: 100%; text-align: center; }
+    .w-top, .w-bot { height: 28px; line-height: 28px; font-size: 17px; font-weight: 600; color: #6b3f0d; cursor: pointer; }
     .w-curr {
-      height: 50px;
-      line-height: 50px;
-      font-size: 40px;
-      font-weight: 700;
-      color: #ff9f1c;
-      background-color: #1f1205;
-      border-top: 1px solid #5c360b;
-      border-bottom: 1px solid #5c360b;
+      height: 50px; line-height: 50px; font-size: 40px; font-weight: 700; color: #ff9f1c;
+      background-color: #1f1205; border-top: 1px solid #5c360b; border-bottom: 1px solid #5c360b;
     }
+    .wheel-drum.date-drum .w-top, .wheel-drum.date-drum .w-bot { height: 24px; line-height: 24px; font-size: 15px; }
+    .wheel-drum.date-drum .w-curr { height: 42px; line-height: 42px; font-size: 28px; }
 
-    .wheel-drum.date-drum .w-top,
-    .wheel-drum.date-drum .w-bot {
-      height: 24px;
-      line-height: 24px;
-      font-size: 15px;
-    }
-
-    .wheel-drum.date-drum .w-curr {
-      height: 42px;
-      line-height: 42px;
-      font-size: 28px;
-    }
-
-    /* Section 01: Time Scroller Panel */
-    .time-scroll-panel {
-      display: table;
-      table-layout: fixed;
-      width: 100%;
-      background-color: #170d04;
-      border: 1px solid #362008;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-    .tsp-cell {
-      display: table-cell;
-      vertical-align: middle;
-      text-align: center;
-      padding: 0 6px;
-    }
-    .tsp-colon {
-      font-size: 44px;
-      font-weight: 700;
-      color: #ff9f1c;
-    }
+    .time-scroll-panel { display: table; table-layout: fixed; width: 100%; background-color: #170d04; border: 1px solid #362008; padding: 12px 14px; margin-bottom: 14px; }
+    .tsp-cell { display: table-cell; vertical-align: middle; text-align: center; padding: 0 6px; }
+    .tsp-colon { font-size: 44px; font-weight: 700; color: #ff9f1c; }
     .cte-ampm-btn {
-      display: block;
-      width: 100%;
-      height: 128px;
-      line-height: 124px;
-      background-color: #ff9f1c;
-      border: 2px solid #ff9f1c;
-      color: #120a03;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      cursor: pointer;
+      display: block; width: 100%; height: 128px; line-height: 124px; background-color: #ff9f1c;
+      border: 2px solid #ff9f1c; color: #120a03; font-size: 28px; font-weight: 700; letter-spacing: 1.5px; cursor: pointer;
     }
-    .cte-ampm-btn.mode24 {
-      background-color: #1f1205;
-      border-color: #5c360b;
-      color: #ff9f1c;
-      font-size: 20px;
-    }
+    .cte-ampm-btn.mode24 { background-color: #1f1205; border-color: #5c360b; color: #ff9f1c; font-size: 20px; }
 
-    /* Section 02: Pure Date Scrollers + Right-Side Day of Week Card */
-    .date-panel {
-      background-color: #170d04;
-      border: 1px solid #362008;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-    .date-scroll-split {
-      display: table;
-      table-layout: fixed;
-      width: 100%;
-    }
-    .ds-left {
-      display: table-cell;
-      width: 67%;
-      vertical-align: middle;
-      padding-right: 10px;
-    }
-    .ds-drums-table {
-      display: table;
-      table-layout: fixed;
-      width: 100%;
-      border-spacing: 8px 0;
-      margin-left: -8px;
-      margin-right: -8px;
-    }
-    .ds-drum-cell {
-      display: table-cell;
-      vertical-align: middle;
-    }
-    .ds-right {
-      display: table-cell;
-      width: 33%;
-      vertical-align: middle;
-      padding-left: 6px;
-    }
+    .date-panel { background-color: #170d04; border: 1px solid #362008; padding: 12px 14px; margin-bottom: 14px; }
+    .date-scroll-split { display: table; table-layout: fixed; width: 100%; }
+    .ds-left { display: table-cell; width: 67%; vertical-align: middle; padding-right: 10px; }
+    .ds-drums-table { display: table; table-layout: fixed; width: 100%; border-spacing: 8px 0; margin-left: -8px; margin-right: -8px; }
+    .ds-drum-cell { display: table-cell; vertical-align: middle; }
+    .ds-right { display: table-cell; width: 33%; vertical-align: middle; padding-left: 6px; }
 
-    .weekday-card {
-      width: 100%;
-      height: 114px;
-      background-color: #120a03;
-      border: 2px solid #ff9f1c;
-      padding: 10px 10px;
-      text-align: center;
-    }
-    .wk-top-tag {
-      display: block;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      color: #a86610;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-    .wk-big {
-      display: block;
-      font-size: 40px;
-      font-weight: 700;
-      line-height: 1.05;
-      color: #ff9f1c;
-      letter-spacing: 1.5px;
-    }
-    .wk-full {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      color: #e6911c;
-      text-transform: uppercase;
-      margin-top: 3px;
-    }
-    .wk-date-sub {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #9e5f11;
-      margin-top: 3px;
-    }
+    .weekday-card { width: 100%; height: 114px; background-color: #120a03; border: 2px solid #ff9f1c; padding: 10px; text-align: center; }
+    .wk-top-tag { display: block; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; color: #a86610; text-transform: uppercase; margin-bottom: 4px; }
+    .wk-big { display: block; font-size: 40px; font-weight: 700; line-height: 1.05; color: #ff9f1c; letter-spacing: 1.5px; }
+    .wk-full { display: block; font-size: 13px; font-weight: 700; letter-spacing: 1.2px; color: #e6911c; text-transform: uppercase; margin-top: 3px; }
+    .wk-date-sub { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #9e5f11; margin-top: 3px; }
 
-    /* Section 03: Ringtone Selector Grid */
-    .tone-table {
-      display: table;
-      table-layout: fixed;
-      width: 100%;
-      border-spacing: 8px 0;
-      margin-left: -8px;
-      margin-right: -8px;
-      margin-bottom: 14px;
-    }
+    .tone-table { display: table; table-layout: fixed; width: 100%; border-spacing: 8px 0; margin-left: -8px; margin-right: -8px; margin-bottom: 14px; }
     .tone-btn {
-      display: table-cell;
-      width: 20%;
-      vertical-align: middle;
-      padding: 11px 6px;
-      background-color: #1a0f04;
-      border: 1px solid #4d2e0a;
-      color: #c77714;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      cursor: pointer;
+      display: table-cell; width: 20%; vertical-align: middle; padding: 11px 6px;
+      background-color: #1a0f04; border: 1px solid #4d2e0a; color: #c77714;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer;
     }
-    .tone-btn.selected {
-      background-color: #ff9f1c;
-      border-color: #ff9f1c;
-      color: #120a03;
-    }
+    .tone-btn.selected { background-color: #ff9f1c; border-color: #ff9f1c; color: #120a03; }
 
-    /* Section 04: Action Buttons */
-    .alarm-actions-table {
-      display: table;
-      table-layout: fixed;
-      width: 100%;
-      border-spacing: 10px 0;
-      margin-left: -10px;
-      margin-right: -10px;
-      margin-bottom: 8px;
-    }
+    .alarm-actions-table { display: table; table-layout: fixed; width: 100%; border-spacing: 10px 0; margin-left: -10px; margin-right: -10px; margin-bottom: 8px; }
     .act-btn {
-      display: table-cell;
-      padding: 14px 8px;
-      border: 2px solid #ff9f1c;
-      background-color: #1a0f04;
-      color: #ff9f1c;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
-      cursor: pointer;
+      display: table-cell; padding: 14px 8px; border: 2px solid #ff9f1c; background-color: #1a0f04;
+      color: #ff9f1c; font-size: 13px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; cursor: pointer;
     }
-    .act-btn.primary {
-      background-color: #ff9f1c;
-      color: #120a03;
-    }
+    .act-btn.primary { background-color: #ff9f1c; color: #120a03; }
+    .alarm-hint { font-size: 11px; color: #9e5f11; letter-spacing: 0.4px; }
 
-    .alarm-hint {
-      font-size: 11px;
-      color: #9e5f11;
-      letter-spacing: 0.4px;
-    }
-
-    /* Full-Screen Ringing Banner */
-    .ring-backdrop {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: rgba(18, 9, 2, 0.96);
-      z-index: 90;
-      padding: 28px;
-      text-align: center;
-    }
+    /* RINGING OVERLAY */
+    .ring-backdrop { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(18, 9, 2, 0.96); z-index: 90; padding: 28px; text-align: center; }
     .ring-backdrop.ringing { display: block; }
-
-    .ring-frame {
-      width: 100%;
-      max-width: 720px;
-      margin: 48px auto 0 auto;
-      border: 4px solid #ff9f1c;
-      background-color: #140b03;
-      padding: 32px 26px;
-    }
-    .ring-badge {
-      display: inline-block;
-      padding: 6px 18px;
-      background-color: #ff9f1c;
-      color: #120a03;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .ring-clock-big {
-      font-size: 86px;
-      font-weight: 700;
-      color: #ff9f1c;
-      line-height: 1.05;
-      margin-bottom: 10px;
-    }
-    .ring-sub {
-      font-size: 15px;
-      color: #d98216;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-    }
-    .ring-btn-row {
-      display: table;
-      table-layout: fixed;
-      width: 100%;
-      border-spacing: 16px 0;
-      margin-left: -16px;
-      margin-right: -16px;
-    }
-    .ring-btn {
-      display: table-cell;
-      padding: 20px 12px;
-      border: 2px solid #ff9f1c;
-      background-color: #1f1205;
-      color: #ff9f1c;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
+    .ring-frame { width: 100%; max-width: 720px; margin: 48px auto 0 auto; border: 4px solid #ff9f1c; background-color: #140b03; padding: 32px 26px; }
+    .ring-badge { display: inline-block; padding: 6px 18px; background-color: #ff9f1c; color: #120a03; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+    .ring-clock-big { font-size: 86px; font-weight: 700; color: #ff9f1c; line-height: 1.05; margin-bottom: 10px; }
+    .ring-sub { font-size: 15px; color: #d98216; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 28px; }
+    .ring-btn-row { display: table; table-layout: fixed; width: 100%; border-spacing: 16px 0; margin-left: -16px; margin-right: -16px; }
+    .ring-btn { display: table-cell; padding: 20px 12px; border: 2px solid #ff9f1c; background-color: #1f1205; color: #ff9f1c; font-size: 18px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; }
     .ring-btn.stop { background-color: #ff9f1c; color: #120a03; }
 
     @media screen and (max-width: 820px) {
@@ -845,7 +272,7 @@
               <span class="card-kicker" id="k-0">--</span>
               <div class="clear"></div>
             </div>
-            <div class="card-hero-wrap">
+            <div class="card-hero-wrap" id="hw-0">
               <div class="card-main" id="m-0">--</div>
             </div>
             <div class="card-graphic" id="g-0"></div>
@@ -858,7 +285,7 @@
               <span class="card-kicker" id="k-1">--</span>
               <div class="clear"></div>
             </div>
-            <div class="card-hero-wrap">
+            <div class="card-hero-wrap" id="hw-1">
               <div class="card-main" id="m-1">--</div>
             </div>
             <div class="card-graphic" id="g-1"></div>
@@ -871,7 +298,7 @@
               <span class="card-kicker" id="k-2">--</span>
               <div class="clear"></div>
             </div>
-            <div class="card-hero-wrap">
+            <div class="card-hero-wrap" id="hw-2">
               <div class="card-main" id="m-2">--</div>
             </div>
             <div class="card-graphic" id="g-2"></div>
@@ -894,10 +321,9 @@
     <div class="alarm-box" id="alarm-modal-box">
       <div class="alarm-box-header">NOTHING DESK ALARM // SCROLL UP (+1) &bull; SCROLL DOWN (-1)</div>
 
-      <!-- 01. SCROLLABLE TIME SETTER -->
       <div class="sec-head-row">
         <span class="sec-head-left">01 // ALARM TIME (SCROLL UP TO INCREASE &bull; SCROLL DOWN TO DECREASE)</span>
-        <div style="clear:both;"></div>
+        <div class="clear"></div>
       </div>
       <div class="time-scroll-panel">
         <div class="tsp-cell" style="width:36%;">
@@ -924,11 +350,10 @@
         </div>
       </div>
 
-      <!-- 02. PURE DATE SCROLLER + RIGHT-SIDE AUTOMATIC WEEKDAY DISPLAY -->
       <div class="sec-head-row">
         <span class="sec-head-left">02 // ALARM DATE (SCROLL NUMBERS TO SET DATE)</span>
         <span class="sec-head-right" id="sched-mode-toggle">MODE: SPECIFIC DATE</span>
-        <div style="clear:both;"></div>
+        <div class="clear"></div>
       </div>
       <div class="date-panel">
         <div class="date-scroll-split">
@@ -972,10 +397,9 @@
         </div>
       </div>
 
-      <!-- 03. RINGTONE SELECTOR -->
       <div class="sec-head-row">
         <span class="sec-head-left">03 // ALARM RINGTONE (TAP TO PREVIEW &amp; SELECT)</span>
-        <div style="clear:both;"></div>
+        <div class="clear"></div>
       </div>
       <div class="tone-table">
         <div class="tone-btn selected" id="tone-0">01 GLYPH<br>CHIME</div>
@@ -985,7 +409,6 @@
         <div class="tone-btn" id="tone-4">05 RED<br>ALERT</div>
       </div>
 
-      <!-- 04. SAVE / OFF / TEST -->
       <div class="alarm-actions-table">
         <div class="act-btn primary" id="btn-alarm-save">ARM ALARM</div>
         <div class="act-btn" id="btn-alarm-off">TURN OFF</div>
@@ -1014,10 +437,8 @@
   <script type="text/javascript">
     (function () {
       var ROTATION_MS = 24000;
+      var NEWS_ROTATE_MS = 300000; // 5 minutes per live gaming news story
 
-      // ============================================================
-      // 5x7 PIXEL MATRIX BITMAP FONT (Pure SVG for iOS 9.3.6)
-      // ============================================================
       var GLYPHS = {
         '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
         '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
@@ -1088,20 +509,14 @@
               if (fill) {
                 var x = (colOffset + c) * step;
                 var y = r * step;
-                rects +=
-                  '<rect x="' + x + '" y="' + y + '" width="' + pixelSize +
-                  '" height="' + pixelSize + '" fill="' + fill + '"/>';
+                rects += '<rect x="' + x + '" y="' + y + '" width="' + pixelSize + '" height="' + pixelSize + '" fill="' + fill + '"/>';
               }
             }
           }
           colOffset += cols + charSpacing;
         }
 
-        return (
-          '<svg viewBox="0 0 ' + vbWidth + ' ' + vbHeight +
-          '" style="height:' + heightPx + 'px; width:auto; display:inline-block; vertical-align:middle;" ' +
-          'xmlns="http://www.w3.org/2000/svg">' + rects + '</svg>'
-        );
+        return '<svg viewBox="0 0 ' + vbWidth + ' ' + vbHeight + '" style="height:' + heightPx + 'px; width:auto; display:inline-block; vertical-align:middle;" xmlns="http://www.w3.org/2000/svg">' + rects + '</svg>';
       }
 
       function buildWeatherIconSvg(conditionText) {
@@ -1114,7 +529,6 @@
         } else {
           grid = ['0001000', '0101010', '0011100', '1111111', '0011100', '0101010', '0001000'];
         }
-
         var rects = '';
         var r, c;
         var cols = grid[0].length;
@@ -1125,47 +539,32 @@
             }
           }
         }
-        return (
-          '<svg viewBox="0 0 ' + (cols * 5) + ' 35" style="height:30px; width:auto; vertical-align:middle;" ' +
-          'xmlns="http://www.w3.org/2000/svg">' + rects + '</svg>'
-        );
+        return '<svg viewBox="0 0 ' + (cols * 5) + ' 35" style="height:30px; width:auto; vertical-align:middle;" xmlns="http://www.w3.org/2000/svg">' + rects + '</svg>';
       }
 
-      // ============================================================
-      // STATE & PERSISTENT ALARM STORAGE
-      // ============================================================
       var use24Hour = false;
       var nightOverride = null;
       var currentGroup = 0;
       var totalGroups = 4;
       var groupStartTime = new Date().getTime();
       var newsIndex = 0;
+      var lastNewsRotateTime = new Date().getTime();
       var burnInStep = 0;
       var apiData = null;
       var lastRenderedClockKey = '';
       var lastRenderedSecKey = '';
 
-      function pad2(num) {
-        return num < 10 ? '0' + num : '' + num;
-      }
-
-      function buildIsoDate(y, m, d) {
-        return y + '-' + pad2(m) + '-' + pad2(d);
-      }
+      function pad2(num) { return num < 10 ? '0' + num : '' + num; }
+      function buildIsoDate(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
 
       var initNow = new Date();
       var alarmEnabled = false;
       var alarmHour = 7;
       var alarmMin = 30;
       var alarmIsDaily = false;
-      var alarmDateStr = buildIsoDate(
-        initNow.getFullYear(),
-        initNow.getMonth() + 1,
-        initNow.getDate()
-      );
+      var alarmDateStr = buildIsoDate(initNow.getFullYear(), initNow.getMonth() + 1, initNow.getDate());
       var alarmToneIdx = 0;
 
-      // Scroll-wheel editor working state
       var editHour = 7;
       var editMin = 30;
       var editIsDaily = false;
@@ -1209,18 +608,11 @@
         } catch (e) {}
       }
 
-      // ============================================================
-      // 5 SYNTHESIZED RINGTONES (iOS 9.3.6 webkitAudioContext Safe)
-      // ============================================================
       function unlockAndGetAudio() {
         var AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return null;
-        if (!audioCtx) {
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx.state === 'suspended' && audioCtx.resume) {
-          audioCtx.resume();
-        }
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
         return audioCtx;
       }
 
@@ -1231,11 +623,9 @@
         var gain = ctx.createGain();
         osc.type = waveType || 'triangle';
         osc.frequency.setValueAtTime(freq, t0);
-
         gain.gain.setValueAtTime(0.001, t0);
         gain.gain.linearRampToValueAtTime(peakGain || 0.24, t0 + 0.015);
         gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
-
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(t0);
@@ -1246,7 +636,6 @@
         var ctx = unlockAndGetAudio();
         if (!ctx) return;
         var idx = typeof toneIdx === 'number' ? toneIdx : alarmToneIdx;
-
         if (idx === 0) {
           scheduleNote(ctx, 880.0, 0.00, 0.16, 'triangle', 0.28);
           scheduleNote(ctx, 1318.5, 0.11, 0.16, 'triangle', 0.28);
@@ -1280,12 +669,7 @@
         scheduleNote(ctx, 720.0, 0.48, 0.15, 'square', 0.22);
       }
 
-      // ============================================================
-      // SCROLL-WHEEL HELPERS & DATE CALCULATIONS
-      // ============================================================
-      function getDaysInMonth(year, month) {
-        return new Date(year, month, 0).getDate();
-      }
+      function getDaysInMonth(year, month) { return new Date(year, month, 0).getDate(); }
 
       function clampEditDate() {
         if (editYear < 2025) editYear = 2025;
@@ -1310,15 +694,11 @@
       function formatShortDateFromIso(isoStr) {
         var parts = isoStr.split('-');
         if (parts.length !== 3) return '';
-        var m = parseInt(parts[1], 10);
-        var d = parseInt(parts[2], 10);
-        return pad2(d) + ' ' + MONTHS_SHORT[m - 1];
+        return pad2(parseInt(parts[2], 10)) + ' ' + MONTHS_SHORT[parseInt(parts[1], 10) - 1];
       }
 
       function formatAlarmClock(h24, m) {
-        if (use24Hour) {
-          return pad2(h24) + ':' + pad2(m);
-        }
+        if (use24Hour) return pad2(h24) + ':' + pad2(m);
         var suffix = h24 >= 12 ? 'PM' : 'AM';
         var h12 = h24 % 12;
         if (h12 === 0) h12 = 12;
@@ -1339,76 +719,53 @@
 
       function renderAlarmEditor() {
         clampEditDate();
-
-        // 1. Hour & Minute Wheels
         var ampmBtn = document.getElementById('btn-ampm-toggle');
         if (use24Hour) {
-          var hPrev24 = (editHour + 23) % 24;
-          var hNext24 = (editHour + 1) % 24;
-          document.getElementById('wh-top').innerHTML = '&#9650; ' + pad2(hNext24);
+          document.getElementById('wh-top').innerHTML = '&#9650; ' + pad2((editHour + 1) % 24);
           document.getElementById('wh-curr').innerHTML = pad2(editHour);
-          document.getElementById('wh-bot').innerHTML = '&#9660; ' + pad2(hPrev24);
+          document.getElementById('wh-bot').innerHTML = '&#9660; ' + pad2((editHour + 23) % 24);
           ampmBtn.innerHTML = '24H';
           ampmBtn.className = 'cte-ampm-btn mode24';
         } else {
           var h12 = editHour % 12;
           if (h12 === 0) h12 = 12;
-          var h12Next = (h12 % 12) + 1;
-          var h12Prev = h12 === 1 ? 12 : h12 - 1;
-          document.getElementById('wh-top').innerHTML = '&#9650; ' + pad2(h12Next);
+          document.getElementById('wh-top').innerHTML = '&#9650; ' + pad2((h12 % 12) + 1);
           document.getElementById('wh-curr').innerHTML = pad2(h12);
-          document.getElementById('wh-bot').innerHTML = '&#9660; ' + pad2(h12Prev);
+          document.getElementById('wh-bot').innerHTML = '&#9660; ' + pad2(h12 === 1 ? 12 : h12 - 1);
           ampmBtn.innerHTML = editHour >= 12 ? 'PM' : 'AM';
           ampmBtn.className = 'cte-ampm-btn';
         }
 
-        var mNext = (editMin + 1) % 60;
-        var mPrev = (editMin + 59) % 60;
-        document.getElementById('wm-top').innerHTML = '&#9650; ' + pad2(mNext);
+        document.getElementById('wm-top').innerHTML = '&#9650; ' + pad2((editMin + 1) % 60);
         document.getElementById('wm-curr').innerHTML = pad2(editMin);
-        document.getElementById('wm-bot').innerHTML = '&#9660; ' + pad2(mPrev);
+        document.getElementById('wm-bot').innerHTML = '&#9660; ' + pad2((editMin + 59) % 60);
 
-        // 2. Date Wheels (Day, Month, Year)
         var maxD = getDaysInMonth(editYear, editMonth);
-        var dNext = editDay >= maxD ? 1 : editDay + 1;
-        var dPrev = editDay <= 1 ? maxD : editDay - 1;
-        document.getElementById('wd-top').innerHTML = '&#9650; ' + pad2(dNext);
+        document.getElementById('wd-top').innerHTML = '&#9650; ' + pad2(editDay >= maxD ? 1 : editDay + 1);
         document.getElementById('wd-curr').innerHTML = pad2(editDay);
-        document.getElementById('wd-bot').innerHTML = '&#9660; ' + pad2(dPrev);
+        document.getElementById('wd-bot').innerHTML = '&#9660; ' + pad2(editDay <= 1 ? maxD : editDay - 1);
 
-        var moNext = editMonth >= 12 ? 1 : editMonth + 1;
-        var moPrev = editMonth <= 1 ? 12 : editMonth - 1;
         document.getElementById('wmo-tag').innerHTML = 'MONTH (' + MONTHS_SHORT[editMonth - 1] + ')';
-        document.getElementById('wmo-top').innerHTML = '&#9650; ' + pad2(moNext);
+        document.getElementById('wmo-top').innerHTML = '&#9650; ' + pad2(editMonth >= 12 ? 1 : editMonth + 1);
         document.getElementById('wmo-curr').innerHTML = pad2(editMonth);
-        document.getElementById('wmo-bot').innerHTML = '&#9660; ' + pad2(moPrev);
+        document.getElementById('wmo-bot').innerHTML = '&#9660; ' + pad2(editMonth <= 1 ? 12 : editMonth - 1);
 
-        var yNext = Math.min(2099, editYear + 1);
-        var yPrev = Math.max(2025, editYear - 1);
-        document.getElementById('wy-top').innerHTML = '&#9650; ' + yNext;
+        document.getElementById('wy-top').innerHTML = '&#9650; ' + Math.min(2099, editYear + 1);
         document.getElementById('wy-curr').innerHTML = '' + editYear;
-        document.getElementById('wy-bot').innerHTML = '&#9660; ' + yPrev;
+        document.getElementById('wy-bot').innerHTML = '&#9660; ' + Math.max(2025, editYear - 1);
 
-        // 3. Automatic Right-Side Day-of-Week Card
         var dtObj = new Date(editYear, editMonth - 1, editDay);
         var dow = dtObj.getDay();
         document.getElementById('wk-short').innerHTML = DAYS_SHORT[dow];
         document.getElementById('wk-full').innerHTML = DAYS_FULL[dow];
-        document.getElementById('wk-date-str').innerHTML =
-          pad2(editDay) + ' ' + MONTHS_SHORT[editMonth - 1] + ' ' + editYear;
+        document.getElementById('wk-date-str').innerHTML = pad2(editDay) + ' ' + MONTHS_SHORT[editMonth - 1] + ' ' + editYear;
+        document.getElementById('sched-mode-toggle').innerHTML = editIsDaily ? 'MODE: EVERY DAY' : 'MODE: SPECIFIC DATE';
 
-        document.getElementById('sched-mode-toggle').innerHTML =
-          editIsDaily ? 'MODE: EVERY DAY' : 'MODE: SPECIFIC DATE';
-
-        // 4. Ringtone Buttons
-        var i;
-        for (i = 0; i < 5; i++) {
-          document.getElementById('tone-' + i).className =
-            i === editToneIdx ? 'tone-btn selected' : 'tone-btn';
+        for (var i = 0; i < 5; i++) {
+          document.getElementById('tone-' + i).className = i === editToneIdx ? 'tone-btn selected' : 'tone-btn';
         }
       }
 
-      // Attach Scroll Up (+1), Scroll Down (-1), Touch Drag, and Top/Bot Tap to each drum
       function bindScrollWheel(wheelId, topId, botId, onStep) {
         var el = document.getElementById(wheelId);
         var topEl = document.getElementById(topId);
@@ -1416,65 +773,39 @@
         var lastWheelTime = 0;
         var touchStartY = 0;
 
-        // Mouse wheel / Trackpad scroll: Scroll UP -> +1, Scroll DOWN -> -1
         function handleWheel(e) {
           e = e || window.event;
           if (e.preventDefault) e.preventDefault();
           var nowMs = new Date().getTime();
           if (nowMs - lastWheelTime < 45) return;
           lastWheelTime = nowMs;
-
-          var delta = 0;
-          if (typeof e.deltaY === 'number') {
-            delta = e.deltaY;
-          } else if (typeof e.wheelDelta === 'number') {
-            delta = -e.wheelDelta;
-          } else if (typeof e.detail === 'number') {
-            delta = e.detail;
-          }
-
-          if (delta < 0) {
-            onStep(1);  // Scroll UP increases (+1)
-          } else if (delta > 0) {
-            onStep(-1); // Scroll DOWN decreases (-1)
-          }
+          var delta = typeof e.deltaY === 'number' ? e.deltaY : (typeof e.wheelDelta === 'number' ? -e.wheelDelta : e.detail);
+          if (delta < 0) onStep(1);
+          else if (delta > 0) onStep(-1);
         }
 
         if (el.addEventListener) {
           el.addEventListener('wheel', handleWheel, false);
           el.addEventListener('mousewheel', handleWheel, false);
           el.addEventListener('DOMMouseScroll', handleWheel, false);
-
-          // iPad Touch Drag: Drag UP -> +1, Drag DOWN -> -1
           el.addEventListener('touchstart', function (e) {
-            if (e.touches && e.touches.length > 0) {
-              touchStartY = e.touches[0].clientY;
-            }
+            if (e.touches && e.touches.length > 0) touchStartY = e.touches[0].clientY;
           }, false);
-
           el.addEventListener('touchmove', function (e) {
             if (e.preventDefault) e.preventDefault();
             if (e.touches && e.touches.length > 0) {
               var currentY = e.touches[0].clientY;
               var diff = touchStartY - currentY;
               if (Math.abs(diff) >= 18) {
-                var steps = diff > 0 ? 1 : -1;
                 touchStartY = currentY;
-                onStep(steps);
+                onStep(diff > 0 ? 1 : -1);
               }
             }
           }, false);
         }
 
-        // Tap top row (+1) or bottom row (-1)
-        topEl.onclick = function (e) {
-          if (e && e.stopPropagation) e.stopPropagation();
-          onStep(1);
-        };
-        botEl.onclick = function (e) {
-          if (e && e.stopPropagation) e.stopPropagation();
-          onStep(-1);
-        };
+        topEl.onclick = function (e) { if (e && e.stopPropagation) e.stopPropagation(); onStep(1); };
+        botEl.onclick = function (e) { if (e && e.stopPropagation) e.stopPropagation(); onStep(-1); };
       }
 
       function stepEditHour(delta) {
@@ -1482,18 +813,12 @@
           editHour = (editHour + delta + 24) % 24;
         } else {
           var isPm = editHour >= 12;
-          var h12 = editHour % 12;
-          h12 = (h12 + delta + 12) % 12;
+          var h12 = ((editHour % 12) + delta + 12) % 12;
           editHour = isPm ? h12 + 12 : h12;
         }
         renderAlarmEditor();
       }
-
-      function stepEditMin(delta) {
-        editMin = (editMin + delta + 60) % 60;
-        renderAlarmEditor();
-      }
-
+      function stepEditMin(delta) { editMin = (editMin + delta + 60) % 60; renderAlarmEditor(); }
       function stepEditDay(delta) {
         editIsDaily = false;
         var maxD = getDaysInMonth(editYear, editMonth);
@@ -1502,7 +827,6 @@
         if (editDay < 1) editDay = maxD;
         renderAlarmEditor();
       }
-
       function stepEditMonth(delta) {
         editIsDaily = false;
         editMonth += delta;
@@ -1511,20 +835,13 @@
         clampEditDate();
         renderAlarmEditor();
       }
-
-      function stepEditYear(delta) {
-        editIsDaily = false;
-        editYear += delta;
-        clampEditDate();
-        renderAlarmEditor();
-      }
+      function stepEditYear(delta) { editIsDaily = false; editYear += delta; clampEditDate(); renderAlarmEditor(); }
 
       function openAlarmModal() {
         editHour = alarmHour;
         editMin = alarmMin;
         editIsDaily = alarmIsDaily;
         editToneIdx = alarmToneIdx;
-
         var parts = alarmDateStr.split('-');
         if (parts.length === 3) {
           editYear = parseInt(parts[0], 10);
@@ -1532,29 +849,21 @@
           editDay = parseInt(parts[2], 10);
         } else {
           var d = new Date();
-          editYear = d.getFullYear();
-          editMonth = d.getMonth() + 1;
-          editDay = d.getDate();
+          editYear = d.getFullYear(); editMonth = d.getMonth() + 1; editDay = d.getDate();
         }
-
         renderAlarmEditor();
         document.getElementById('alarm-modal').className = 'modal-backdrop open';
       }
 
-      function closeAlarmModal() {
-        document.getElementById('alarm-modal').className = 'modal-backdrop';
-      }
+      function closeAlarmModal() { document.getElementById('alarm-modal').className = 'modal-backdrop'; }
 
       function startAlarmRinging() {
         if (isRinging) return;
         isRinging = true;
         document.body.className = 'alarm-active';
-        document.getElementById('ring-time-text').innerHTML =
-          formatAlarmClock(alarmHour, alarmMin);
-
+        document.getElementById('ring-time-text').innerHTML = formatAlarmClock(alarmHour, alarmMin);
         var schedText = alarmIsDaily ? 'DAILY SCHEDULE' : formatHumanDateFromIso(alarmDateStr);
-        document.getElementById('ring-sub-text').innerHTML =
-          schedText + ' &bull; ' + TONE_NAMES[alarmToneIdx];
+        document.getElementById('ring-sub-text').innerHTML = schedText + ' &bull; ' + TONE_NAMES[alarmToneIdx];
         document.getElementById('ring-overlay').className = 'ring-backdrop ringing';
 
         if (!alarmIsDaily) {
@@ -1562,46 +871,28 @@
           saveAlarmStorage();
           updateAlarmPill();
         }
-
         playRingtoneBurst(alarmToneIdx);
-        ringChimeTimer = setInterval(function () {
-          playRingtoneBurst(alarmToneIdx);
-        }, 1450);
-
+        ringChimeTimer = setInterval(function () { playRingtoneBurst(alarmToneIdx); }, 1450);
         ringSafetyTimer = setTimeout(function () {
-          if (ringChimeTimer) {
-            clearInterval(ringChimeTimer);
-            ringChimeTimer = null;
-          }
+          if (ringChimeTimer) { clearInterval(ringChimeTimer); ringChimeTimer = null; }
         }, 180000);
       }
 
       function stopAlarmRinging() {
         isRinging = false;
-        if (ringChimeTimer) {
-          clearInterval(ringChimeTimer);
-          ringChimeTimer = null;
-        }
-        if (ringSafetyTimer) {
-          clearTimeout(ringSafetyTimer);
-          ringSafetyTimer = null;
-        }
+        if (ringChimeTimer) { clearInterval(ringChimeTimer); ringChimeTimer = null; }
+        if (ringSafetyTimer) { clearTimeout(ringSafetyTimer); ringSafetyTimer = null; }
         document.getElementById('ring-overlay').className = 'ring-backdrop';
         updateClock();
       }
 
       function snoozeAlarm5Min() {
         stopAlarmRinging();
-        var now = new Date();
-        var future = new Date(now.getTime() + 5 * 60000);
+        var future = new Date(new Date().getTime() + 5 * 60000);
         alarmHour = future.getHours();
         alarmMin = future.getMinutes();
         if (!alarmIsDaily) {
-          alarmDateStr = buildIsoDate(
-            future.getFullYear(),
-            future.getMonth() + 1,
-            future.getDate()
-          );
+          alarmDateStr = buildIsoDate(future.getFullYear(), future.getMonth() + 1, future.getDate());
         }
         alarmEnabled = true;
         lastTriggeredMinuteKey = '';
@@ -1609,9 +900,6 @@
         updateAlarmPill();
       }
 
-      // ============================================================
-      // DEMOGRAPHIC COUNTERS & UI RENDERING
-      // ============================================================
       var POP_EPOCH_MS = Date.UTC(2026, 11, 11, 0, 0, 0);
       var POP_BASE = 8342190000;
       var BIRTHS_PER_SEC = 4.50;
@@ -1622,13 +910,10 @@
         var str = '' + Math.floor(num);
         var out = '';
         var count = 0;
-        var i;
-        for (i = str.length - 1; i >= 0; i--) {
+        for (var i = str.length - 1; i >= 0; i--) {
           out = str.charAt(i) + out;
           count++;
-          if (count % 3 === 0 && i !== 0 && str.charAt(i - 1) !== '-') {
-            out = ',' + out;
-          }
+          if (count % 3 === 0 && i !== 0 && str.charAt(i - 1) !== '-') out = ',' + out;
         }
         return out;
       }
@@ -1658,10 +943,7 @@
         var pct = Math.min(100, Math.floor((secToday / 86400) * 100));
         var activePips = Math.round((pct / 100) * 12);
         var html = '';
-        var i;
-        for (i = 0; i < 12; i++) {
-          html += '<span class="day-pip' + (i < activePips ? ' on' : '') + '"></span>';
-        }
+        for (var i = 0; i < 12; i++) html += '<span class="day-pip' + (i < activePips ? ' on' : '') + '"></span>';
         document.getElementById('day-pips').innerHTML = html;
         document.getElementById('day-pct-label').innerHTML = 'DAY ' + pct + '%';
       }
@@ -1678,14 +960,7 @@
         updateNightMode(rawHours);
 
         var dateMatches = alarmIsDaily || (todayIso === alarmDateStr);
-        if (
-          alarmEnabled &&
-          !isRinging &&
-          dateMatches &&
-          rawHours === alarmHour &&
-          mins === alarmMin &&
-          secs <= 2
-        ) {
+        if (alarmEnabled && !isRinging && dateMatches && rawHours === alarmHour && mins === alarmMin && secs <= 2) {
           var minKey = todayIso + '-' + rawHours + ':' + mins;
           if (minKey !== lastTriggeredMinuteKey) {
             lastTriggeredMinuteKey = minKey;
@@ -1702,41 +977,26 @@
         var secStr = ':' + pad2(secs);
         if (secStr !== lastRenderedSecKey) {
           lastRenderedSecKey = secStr;
-          document.getElementById('svg-sec').innerHTML =
-            buildPixelSvg(secStr, 5, 1, '#ff9f1c', '#241405', 32);
+          document.getElementById('svg-sec').innerHTML = buildPixelSvg(secStr, 5, 1, '#ff9f1c', '#241405', 32);
           updateDayMeter(now);
         }
 
         var hmStr = pad2(hours) + pad2(mins);
-        var dateStr =
-          DAYS_SHORT[now.getDay()] + ' ' +
-          pad2(now.getDate()) + ' ' +
-          MONTHS_SHORT[now.getMonth()] + ' ' +
-          now.getFullYear();
+        var dateStr = DAYS_SHORT[now.getDay()] + ' ' + pad2(now.getDate()) + ' ' + MONTHS_SHORT[now.getMonth()] + ' ' + now.getFullYear();
         var colonVisible = (secs % 2 === 0);
         var renderKey = hmStr + '|' + dateStr + '|' + ampmStr + '|' + (colonVisible ? '1' : '0');
-
         if (renderKey === lastRenderedClockKey) return;
         lastRenderedClockKey = renderKey;
 
-        document.getElementById('svg-date').innerHTML =
-          buildPixelSvg(dateStr, 5, 1, '#ff9f1c', null, 32);
-
-        document.getElementById('svg-ampm').innerHTML =
-          buildPixelSvg(ampmStr, 5, 1, '#120a03', null, 32);
+        document.getElementById('svg-date').innerHTML = buildPixelSvg(dateStr, 5, 1, '#ff9f1c', null, 32);
+        document.getElementById('svg-ampm').innerHTML = buildPixelSvg(ampmStr, 5, 1, '#120a03', null, 32);
 
         var dChars = hmStr.split('');
-        document.getElementById('svg-d0').innerHTML =
-          buildPixelSvg(dChars[0], 18, 2, '#ff9f1c', '#211204', 196);
-        document.getElementById('svg-d1').innerHTML =
-          buildPixelSvg(dChars[1], 18, 2, '#ff9f1c', '#211204', 196);
-        document.getElementById('svg-d2').innerHTML =
-          buildPixelSvg(dChars[2], 18, 2, '#ff9f1c', '#211204', 196);
-        document.getElementById('svg-d3').innerHTML =
-          buildPixelSvg(dChars[3], 18, 2, '#ff9f1c', '#211204', 196);
-
-        document.getElementById('svg-colon').innerHTML =
-          buildPixelSvg(':', 18, 2, colonVisible ? '#ff9f1c' : '#331c05', null, 196);
+        document.getElementById('svg-d0').innerHTML = buildPixelSvg(dChars[0], 18, 2, '#ff9f1c', '#211204', 196);
+        document.getElementById('svg-d1').innerHTML = buildPixelSvg(dChars[1], 18, 2, '#ff9f1c', '#211204', 196);
+        document.getElementById('svg-d2').innerHTML = buildPixelSvg(dChars[2], 18, 2, '#ff9f1c', '#211204', 196);
+        document.getElementById('svg-d3').innerHTML = buildPixelSvg(dChars[3], 18, 2, '#ff9f1c', '#211204', 196);
+        document.getElementById('svg-colon').innerHTML = buildPixelSvg(':', 18, 2, colonVisible ? '#ff9f1c' : '#331c05', null, 196);
       }
 
       function getLiveDemographics() {
@@ -1744,17 +1004,10 @@
         var nowMs = now.getTime();
         var elapsedSec = (nowMs - POP_EPOCH_MS) / 1000;
         var worldPop = POP_BASE + (elapsedSec * NET_PER_SEC);
-
-        var startUtcMs = Date.UTC(
-          now.getUTCFullYear(),
-          now.getUTCMonth(),
-          now.getUTCDate(),
-          0, 0, 0
-        );
+        var startUtcMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, 0, 0);
         var secToday = (nowMs - startUtcMs) / 1000;
         var utcPct = Math.min(100, Math.round((secToday / 86400) * 100));
         var milestonePct = Math.min(100, Math.max(0, Math.round(((worldPop - 8300000000) / 100000000) * 100)));
-
         return {
           pop: formatCommas(worldPop),
           births: formatCommas(secToday * BIRTHS_PER_SEC),
@@ -1766,41 +1019,21 @@
 
       function buildMeterHtml(pct, leftText, rightText, isGreen) {
         var safePct = Math.max(2, Math.min(100, pct));
-        return (
-          '<div class="meter-track"><div class="meter-fill' + (isGreen ? ' green' : '') +
-          '" style="width:' + safePct + '%;"></div></div>' +
-          '<div class="meter-labels"><span class="ml-left">' + leftText +
-          '</span><span class="ml-right">' + rightText + '</span><div class="clear"></div></div>'
-        );
+        return '<div class="meter-track"><div class="meter-fill' + (isGreen ? ' green' : '') + '" style="width:' + safePct + '%;"></div></div>' +
+          '<div class="meter-labels"><span class="ml-left">' + leftText + '</span><span class="ml-right">' + rightText + '</span><div class="clear"></div></div>';
       }
 
       function buildDualBoxHtml(leftTag, leftVal, rightTag, rightVal) {
-        return (
-          '<div class="dual-box">' +
-            '<div class="dual-cell"><span class="dual-tag">' + leftTag + '</span><span class="dual-val">' + leftVal + '</span></div>' +
-            '<div class="dual-cell right"><span class="dual-tag">' + rightTag + '</span><span class="dual-val">' + rightVal + '</span></div>' +
-          '</div>'
-        );
+        return '<div class="dual-box"><div class="dual-cell"><span class="dual-tag">' + leftTag + '</span><span class="dual-val">' + leftVal + '</span></div>' +
+          '<div class="dual-cell right"><span class="dual-tag">' + rightTag + '</span><span class="dual-val">' + rightVal + '</span></div></div>';
       }
 
       function buildAqiBarHtml(usAqi) {
         var colors = ['#4cd964', '#ffd60a', '#ff9f0a', '#ff453a', '#bf5af2', '#ac1c3a'];
-        var activeIdx = 0;
-        if (usAqi > 300) activeIdx = 5;
-        else if (usAqi > 200) activeIdx = 4;
-        else if (usAqi > 150) activeIdx = 3;
-        else if (usAqi > 100) activeIdx = 2;
-        else if (usAqi > 50) activeIdx = 1;
-
+        var activeIdx = usAqi > 300 ? 5 : (usAqi > 200 ? 4 : (usAqi > 150 ? 3 : (usAqi > 100 ? 2 : (usAqi > 50 ? 1 : 0))));
         var segs = '';
-        var i;
-        for (i = 0; i < 6; i++) {
-          segs += '<div class="aqi-seg' + (i === activeIdx ? ' active' : '') + '" style="background-color:' + colors[i] + ';"></div>';
-        }
-        return (
-          '<div class="aqi-bar">' + segs + '</div>' +
-          '<div class="meter-labels"><span class="ml-left">0 GOOD</span><span class="ml-right">300+ HAZ</span><div class="clear"></div></div>'
-        );
+        for (var i = 0; i < 6; i++) segs += '<div class="aqi-seg' + (i === activeIdx ? ' active' : '') + '" style="background-color:' + colors[i] + ';"></div>';
+        return '<div class="aqi-bar">' + segs + '</div><div class="meter-labels"><span class="ml-left">0 GOOD</span><span class="ml-right">300+ HAZ</span><div class="clear"></div></div>';
       }
 
       function getGroupCards(groupIdx) {
@@ -1809,147 +1042,61 @@
         if (groupIdx === 0) {
           var demo = getLiveDemographics();
           return [
-            {
-              mod: 'S1 // GLOBAL',
-              kicker: 'World Population',
-              main: demo.pop,
-              graphic: buildMeterHtml(demo.milestonePct, '8.30B', demo.milestonePct + '% TO 8.40B', false),
-              footer: 'NET GROWTH: +2.67 HUMANS / SEC'
-            },
-            {
-              mod: 'S2 // UTC DAY',
-              kicker: 'Births Today',
-              main: demo.births,
-              graphic: buildMeterHtml(demo.utcPct, '00:00 UTC', demo.utcPct + '% DAY ELAPSED', true),
-              footer: 'GLOBAL RATE: ~4.50 BIRTHS / SEC'
-            },
-            {
-              mod: 'S3 // UTC DAY',
-              kicker: 'Deaths Today',
-              main: demo.deaths,
-              graphic: buildMeterHtml(demo.utcPct, '00:00 UTC', demo.utcPct + '% DAY ELAPSED', false),
-              footer: 'GLOBAL RATE: ~1.83 DEATHS / SEC'
-            }
+            { mod: 'S1 // GLOBAL', kicker: 'World Population', main: demo.pop, graphic: buildMeterHtml(demo.milestonePct, '8.30B', demo.milestonePct + '% TO 8.40B', false), footer: 'NET GROWTH: +2.67 HUMANS / SEC' },
+            { mod: 'S2 // UTC DAY', kicker: 'Births Today', main: demo.births, graphic: buildMeterHtml(demo.utcPct, '00:00 UTC', demo.utcPct + '% DAY ELAPSED', true), footer: 'GLOBAL RATE: ~4.50 BIRTHS / SEC' },
+            { mod: 'S3 // UTC DAY', kicker: 'Deaths Today', main: demo.deaths, graphic: buildMeterHtml(demo.utcPct, '00:00 UTC', demo.utcPct + '% DAY ELAPSED', false), footer: 'GLOBAL RATE: ~1.83 DEATHS / SEC' }
           ];
         }
 
         if (groupIdx === 1) {
-          var cWeather = {
-            mod: 'S4 // ATMOS',
-            kicker: city + ' Weather',
-            main: '--',
-            graphic: buildDualBoxHtml('CONDITION', 'SYNCING', 'FEELS LIKE', '--'),
-            footer: 'WAITING FOR OPEN-METEO FEED'
-          };
+          var cWeather = { mod: 'S4 // ATMOS', kicker: city + ' Weather', main: '--', graphic: buildDualBoxHtml('CONDITION', 'SYNCING', 'FEELS LIKE', '--'), footer: 'WAITING FOR OPEN-METEO FEED' };
           if (apiData && apiData.weather) {
             cWeather.main = apiData.weather.tempC + '&deg;C';
-            cWeather.graphic =
-              '<div class="dual-box">' +
-                '<div class="dual-cell"><span class="dual-tag">SKY STATUS</span><span class="dual-val">' + apiData.weather.condition + '</span></div>' +
-                '<div class="dual-cell right" style="width:68px; text-align:center;">' + buildWeatherIconSvg(apiData.weather.condition) + '</div>' +
-              '</div>';
-            cWeather.footer =
-              'FEELS LIKE ' + apiData.weather.feelsC + '&deg;C &bull; WIND ' + apiData.weather.windKmh + ' KM/H';
+            cWeather.graphic = '<div class="dual-box"><div class="dual-cell"><span class="dual-tag">SKY STATUS</span><span class="dual-val">' + apiData.weather.condition + '</span></div>' +
+              '<div class="dual-cell right" style="width:68px; text-align:center;">' + buildWeatherIconSvg(apiData.weather.condition) + '</div></div>';
+            cWeather.footer = 'FEELS LIKE ' + apiData.weather.feelsC + '&deg;C &bull; WIND ' + apiData.weather.windKmh + ' KM/H';
           }
-
-          var cAir = {
-            mod: 'S5 // AIR',
-            kicker: city + ' Air Quality',
-            main: '--',
-            graphic: buildAqiBarHtml(0),
-            footer: 'WAITING FOR AQI SENSOR'
-          };
+          var cAir = { mod: 'S5 // AIR', kicker: city + ' Air Quality', main: '--', graphic: buildAqiBarHtml(0), footer: 'WAITING FOR AQI SENSOR' };
           if (apiData && apiData.air) {
             cAir.main = 'AQI ' + apiData.air.usAqi;
             cAir.graphic = buildAqiBarHtml(apiData.air.usAqi);
-            cAir.footer =
-              'STATUS: ' + apiData.air.label.toUpperCase() + ' &bull; PM2.5 ' + apiData.air.pm25 + ' &micro;g/m&sup3;';
+            cAir.footer = 'STATUS: ' + apiData.air.label.toUpperCase() + ' &bull; PM2.5 ' + apiData.air.pm25 + ' &micro;g/m&sup3;';
           }
-
-          var cSun = {
-            mod: 'S11 // SOLAR',
-            kicker: 'Sunrise &amp; Sunset',
-            main: '--',
-            graphic: buildDualBoxHtml('SUNRISE', '--:--', 'SUNSET', '--:--'),
-            footer: 'SOLAR HORIZON CYCLE'
-          };
+          var cSun = { mod: 'S11 // SOLAR', kicker: 'Sunrise &amp; Sunset', main: '--', graphic: buildDualBoxHtml('SUNRISE', '--:--', 'SUNSET', '--:--'), footer: 'SOLAR HORIZON CYCLE' };
           if (apiData && apiData.sun) {
             cSun.main = apiData.sun.sunrise;
             cSun.graphic = buildDualBoxHtml('DAWN RISE', apiData.sun.sunrise, 'DUSK SET', apiData.sun.sunset);
             cSun.footer = city.toUpperCase() + ' LOCAL SOLAR TIMINGS';
           }
-
           return [cWeather, cAir, cSun];
         }
 
         if (groupIdx === 2) {
-          var cFx = {
-            mod: 'S8 // FOREX',
-            kicker: 'USD &harr; INR Rate',
-            main: '--',
-            graphic: buildDualBoxHtml('$100 USD', '--', '&#8377;1,000 INR', '--'),
-            footer: 'MID-MARKET EXCHANGE RATE'
-          };
+          var cFx = { mod: 'S8 // FOREX', kicker: 'USD &harr; INR Rate', main: '--', graphic: buildDualBoxHtml('$100 USD', '--', '&#8377;1,000 INR', '--'), footer: 'MID-MARKET EXCHANGE RATE' };
           if (apiData && apiData.fx) {
-            var usdFor1000Inr = (1000 / apiData.fx.usdInr).toFixed(2);
             cFx.main = '$1 = &#8377;' + apiData.fx.usdInr.toFixed(2);
-            cFx.graphic = buildDualBoxHtml(
-              '$100 USD',
-              '&#8377;' + formatCommas(apiData.fx.inrPer100Usd),
-              '&#8377;1,000 INR',
-              '$' + usdFor1000Inr
-            );
+            cFx.graphic = buildDualBoxHtml('$100 USD', '&#8377;' + formatCommas(apiData.fx.inrPer100Usd), '&#8377;1,000 INR', '$' + (1000 / apiData.fx.usdInr).toFixed(2));
             cFx.footer = 'LIVE INTERBANK USD/INR CONVERSION';
           }
-
-          var cBtc = {
-            mod: 'S6 // CRYPTO',
-            kicker: 'Bitcoin (USD / INR)',
-            main: '--',
-            graphic: buildDualBoxHtml('INR VALUE', '--', '24H MOVE', '--'),
-            footer: 'COINGECKO LIVE SPOT'
-          };
+          var cBtc = { mod: 'S6 // CRYPTO', kicker: 'Bitcoin (USD / INR)', main: '--', graphic: buildDualBoxHtml('INR VALUE', '--', '24H MOVE', '--'), footer: 'COINGECKO LIVE SPOT' };
           if (apiData && apiData.btc) {
             var sign = apiData.btc.change24h >= 0 ? '&#9650; +' : '&#9660; ';
             var cls = apiData.btc.change24h >= 0 ? 'pos' : 'neg';
             cBtc.main = '$' + formatCommas(apiData.btc.usd);
-            cBtc.graphic = buildDualBoxHtml(
-              'INR SPOT',
-              formatInrCompact(apiData.btc.inr),
-              '24H DELTA',
-              '<span class="' + cls + '">' + sign + apiData.btc.change24h + '%</span>'
-            );
+            cBtc.graphic = buildDualBoxHtml('INR SPOT', formatInrCompact(apiData.btc.inr), '24H DELTA', '<span class="' + cls + '">' + sign + apiData.btc.change24h + '%</span>');
             cBtc.footer = '1 BTC = &#8377;' + formatCommas(apiData.btc.inr) + ' INR';
           }
-
-          var cGold = {
-            mod: 'XAU // METAL',
-            kicker: '24K Gold (USD / INR)',
-            main: '--',
-            graphic: buildDualBoxHtml('INDIAN 10G', '--', 'TROY OZ', '--'),
-            footer: 'BULLION SPOT PRICE'
-          };
+          var cGold = { mod: 'XAU // METAL', kicker: '24K Gold (USD / INR)', main: '--', graphic: buildDualBoxHtml('INDIAN 10G', '--', 'TROY OZ', '--'), footer: 'BULLION SPOT PRICE' };
           if (apiData && apiData.gold) {
             cGold.main = '$' + formatCommas(apiData.gold.usdOz) + '/oz';
-            cGold.graphic = buildDualBoxHtml(
-              '24K / 10 GRAMS',
-              apiData.gold.inr10g ? ('&#8377;' + formatCommas(apiData.gold.inr10g)) : '--',
-              'GLOBAL XAU',
-              '$' + formatCommas(apiData.gold.usdOz)
-            );
+            cGold.graphic = buildDualBoxHtml('24K / 10 GRAMS', apiData.gold.inr10g ? ('&#8377;' + formatCommas(apiData.gold.inr10g)) : '--', 'GLOBAL XAU', '$' + formatCommas(apiData.gold.usdOz));
             cGold.footer = 'LIVE SPOT GOLD IN USD &amp; INR (10G)';
           }
-
           return [cFx, cBtc, cGold];
         }
 
-        var cVal = {
-          mod: 'RIOT // MMR',
-          kicker: 'Valorant Comp Rank',
-          main: '--',
-          graphic: buildMeterHtml(0, '0 RR', '100 RR', false),
-          footer: 'ARKEE#FTW &bull; AP SERVER'
-        };
+        // GROUP 4: Valorant Rank, Steam #1 Live Game, Live Gaming Wire (5-Min Auto Update + Full Box Layout)
+        var cVal = { mod: 'RIOT // MMR', kicker: 'Valorant Comp Rank', main: '--', graphic: buildMeterHtml(0, '0 RR', '100 RR', false), footer: 'ARKEE#FTW &bull; AP SERVER' };
         if (apiData && apiData.valorant) {
           cVal.main = apiData.valorant.rank;
           var rrVal = apiData.valorant.rr || 0;
@@ -1959,44 +1106,35 @@
             deltaTxt = 'LAST: ' + dSign + apiData.valorant.lastChange + ' RR';
           }
           cVal.graphic = buildMeterHtml(rrVal, rrVal + ' / 100 RR', deltaTxt, rrVal >= 50);
-          cVal.footer =
-            apiData.valorant.note
-              ? (apiData.valorant.riotId + ' &bull; ' + apiData.valorant.note)
-              : (apiData.valorant.riotId + (apiData.valorant.peak ? (' &bull; PEAK: ' + apiData.valorant.peak.toUpperCase()) : ''));
+          cVal.footer = apiData.valorant.note ? (apiData.valorant.riotId + ' &bull; ' + apiData.valorant.note) : (apiData.valorant.riotId + (apiData.valorant.peak ? (' &bull; PEAK: ' + apiData.valorant.peak.toUpperCase()) : ''));
         }
 
-        var cSteam = {
-          mod: 'STEAM // LIVE',
-          kicker: 'Most Played on Steam',
-          main: '--',
-          graphic: buildDualBoxHtml('#1 CONCURRENT', '--', '#2 RUNNER UP', '--'),
-          footer: 'VALVE LIVE PLAYER TELEMETRY'
-        };
+        var cSteam = { mod: 'STEAM // LIVE', kicker: 'Most Played on Steam', main: '--', graphic: buildDualBoxHtml('#1 CONCURRENT', '--', '#2 RUNNER UP', '--'), footer: 'VALVE LIVE PLAYER TELEMETRY' };
         if (apiData && apiData.steam) {
           cSteam.main = apiData.steam.topName;
-          cSteam.graphic = buildDualBoxHtml(
-            '#1 LIVE PLAYERS',
-            formatCommas(apiData.steam.topPlayers),
-            '#2 ' + (apiData.steam.runnerUpName || 'DOTA 2').toUpperCase(),
-            formatCommas(apiData.steam.runnerUpPlayers)
-          );
+          cSteam.graphic = buildDualBoxHtml('#1 LIVE PLAYERS', formatCommas(apiData.steam.topPlayers), '#2 ' + (apiData.steam.runnerUpName || 'DOTA 2').toUpperCase(), formatCommas(apiData.steam.runnerUpPlayers));
           cSteam.footer = 'GLOBAL CONCURRENT STEAM PLAYERS ONLINE';
         }
 
         var cNews = {
-          mod: 'WIRE // NEWS',
-          kicker: 'Esports &amp; Gaming',
-          main: 'Loading global headlines...',
-          graphic: '',
-          footer: 'DOT ESPORTS LIVE FEED',
+          mod: 'WIRE // LIVE',
+          kicker: 'Gaming World',
+          main: 'Syncing live gaming &amp; esports headlines...',
+          graphic: buildDualBoxHtml('OUTLET', 'SYNCING', 'REFRESH', 'EVERY 5 MIN'),
+          footer: 'LIVE MULTI-SOURCE GAMING WIRE',
           isNews: true
         };
         if (apiData && apiData.news && apiData.news.length > 0) {
           var idx = newsIndex % apiData.news.length;
           var item = apiData.news[idx];
           cNews.main = item.title;
-          cNews.footer =
-            item.source.toUpperCase() + ' &bull; STORY ' + (idx + 1) + ' OF ' + apiData.news.length;
+          cNews.graphic = buildDualBoxHtml(
+            'SOURCE WIRE',
+            item.source.toUpperCase(),
+            'PUBLISHED',
+            item.age || 'LIVE'
+          );
+          cNews.footer = 'STORY ' + (idx + 1) + ' OF ' + apiData.news.length + ' &bull; NEXT HEADLINE IN 5M';
         }
 
         return [cVal, cSteam, cNews];
@@ -2004,31 +1142,26 @@
 
       function renderCards() {
         var cards = getGroupCards(currentGroup);
-        var i;
-
-        for (i = 0; i < 3; i++) {
+        for (var i = 0; i < 3; i++) {
           var c = cards[i];
           document.getElementById('mod-' + i).innerHTML = c.mod;
           document.getElementById('k-' + i).innerHTML = c.kicker;
 
+          var hwEl = document.getElementById('hw-' + i);
           var mainEl = document.getElementById('m-' + i);
+          hwEl.className = c.isNews ? 'card-hero-wrap news-wrap' : 'card-hero-wrap';
+          mainEl.className = c.isNews ? 'card-main news-body' : 'card-main';
           mainEl.innerHTML = c.main;
-          mainEl.className = c.isNews ? 'card-main news-headline' : 'card-main';
 
           var graphicEl = document.getElementById('g-' + i);
-          if (c.isNews) {
-            graphicEl.style.display = 'none';
-          } else {
-            graphicEl.style.display = 'block';
-            graphicEl.innerHTML = c.graphic;
-          }
+          graphicEl.style.display = 'block';
+          graphicEl.innerHTML = c.graphic;
 
           document.getElementById('f-' + i).innerHTML = c.footer;
         }
 
-        for (i = 0; i < totalGroups; i++) {
-          document.getElementById('tab-' + i).className =
-            i === currentGroup ? 'gtab active' : 'gtab';
+        for (var t = 0; t < totalGroups; t++) {
+          document.getElementById('tab-' + t).className = t === currentGroup ? 'gtab active' : 'gtab';
         }
       }
 
@@ -2037,9 +1170,6 @@
         rowEl.className = 'cards-row fading';
         setTimeout(function () {
           currentGroup = targetIdx % totalGroups;
-          if (currentGroup === 3) {
-            newsIndex++;
-          }
           groupStartTime = new Date().getTime();
           renderCards();
           rowEl.className = 'cards-row';
@@ -2049,8 +1179,7 @@
       function fetchStats() {
         var xhr = new XMLHttpRequest();
         xhr.open('GET', '/api/stats?t=' + new Date().getTime(), true);
-        xhr.timeout = 9000;
-
+        xhr.timeout = 9500;
         xhr.onreadystatechange = function () {
           if (xhr.readyState === 4) {
             if (xhr.status === 200) {
@@ -2058,8 +1187,7 @@
                 apiData = JSON.parse(xhr.responseText);
                 var now = new Date();
                 document.getElementById('sync-led').className = 'led-dot live';
-                document.getElementById('sync-label').innerHTML =
-                  'ONLINE &bull; ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+                document.getElementById('sync-label').innerHTML = 'ONLINE &bull; ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
                 renderCards();
               } catch (e) {
                 document.getElementById('sync-label').innerHTML = 'PARSE RETRY';
@@ -2070,12 +1198,10 @@
             }
           }
         };
-
         xhr.onerror = function () {
           document.getElementById('sync-led').className = 'led-dot';
           document.getElementById('sync-label').innerHTML = 'OFFLINE &bull; LOCAL LIVE';
         };
-
         xhr.send();
       }
 
@@ -2087,13 +1213,7 @@
         appEl.style.top = offsets[burnInStep][1] + 'px';
       }
 
-      // ============================================================
-      // EVENT LISTENERS & SCROLL-WHEEL BINDINGS (Strict ES5)
-      // ============================================================
-      document.getElementById('cards-row').onclick = function () {
-        switchToGroup(currentGroup + 1);
-      };
-
+      document.getElementById('cards-row').onclick = function () { switchToGroup(currentGroup + 1); };
       document.getElementById('tab-0').onclick = function () { switchToGroup(0); };
       document.getElementById('tab-1').onclick = function () { switchToGroup(1); };
       document.getElementById('tab-2').onclick = function () { switchToGroup(2); };
@@ -2108,31 +1228,17 @@
 
       document.getElementById('night-btn').onclick = function (e) {
         if (e && e.stopPropagation) e.stopPropagation();
-        if (nightOverride === null) {
-          nightOverride = true;
-        } else if (nightOverride === true) {
-          nightOverride = false;
-        } else {
-          nightOverride = null;
-        }
+        nightOverride = nightOverride === null ? true : (nightOverride === true ? false : null);
         updateClock();
       };
 
-      // Alarm Modal Open / Close
       document.getElementById('alarm-pill').onclick = function (e) {
         if (e && e.stopPropagation) e.stopPropagation();
         openAlarmModal();
       };
+      document.getElementById('alarm-modal').onclick = function () { closeAlarmModal(); };
+      document.getElementById('alarm-modal-box').onclick = function (e) { if (e && e.stopPropagation) e.stopPropagation(); };
 
-      document.getElementById('alarm-modal').onclick = function () {
-        closeAlarmModal();
-      };
-
-      document.getElementById('alarm-modal-box').onclick = function (e) {
-        if (e && e.stopPropagation) e.stopPropagation();
-      };
-
-      // Bind Scroll Wheels (Scroll UP = +1, Scroll DOWN = -1)
       bindScrollWheel('wheel-hour', 'wh-top', 'wh-bot', stepEditHour);
       bindScrollWheel('wheel-min', 'wm-top', 'wm-bot', stepEditMin);
       bindScrollWheel('wheel-day', 'wd-top', 'wd-bot', stepEditDay);
@@ -2156,12 +1262,7 @@
         renderAlarmEditor();
       };
 
-      function selectTone(idx) {
-        editToneIdx = idx;
-        renderAlarmEditor();
-        playRingtoneBurst(idx);
-      }
-
+      function selectTone(idx) { editToneIdx = idx; renderAlarmEditor(); playRingtoneBurst(idx); }
       document.getElementById('tone-0').onclick = function () { selectTone(0); };
       document.getElementById('tone-1').onclick = function () { selectTone(1); };
       document.getElementById('tone-2').onclick = function () { selectTone(2); };
@@ -2189,23 +1290,23 @@
         closeAlarmModal();
       };
 
-      document.getElementById('btn-alarm-test').onclick = function () {
-        playRingtoneBurst(editToneIdx);
-      };
+      document.getElementById('btn-alarm-test').onclick = function () { playRingtoneBurst(editToneIdx); };
+      document.getElementById('btn-snooze').onclick = function () { snoozeAlarm5Min(); };
+      document.getElementById('btn-dismiss').onclick = function () { stopAlarmRinging(); };
 
-      document.getElementById('btn-snooze').onclick = function () {
-        snoozeAlarm5Min();
-      };
-
-      document.getElementById('btn-dismiss').onclick = function () {
-        stopAlarmRinging();
-      };
-
-      // Main 250ms loop
+      // Main 250ms tick loop
       setInterval(function () {
-        var elapsed = new Date().getTime() - groupStartTime;
-        if (elapsed >= ROTATION_MS) {
+        var nowMs = new Date().getTime();
+        if (nowMs - groupStartTime >= ROTATION_MS) {
           switchToGroup(currentGroup + 1);
+        }
+        // Advance live gaming headline every 5 minutes (300,000 ms)
+        if (nowMs - lastNewsRotateTime >= NEWS_ROTATE_MS) {
+          lastNewsRotateTime = nowMs;
+          newsIndex++;
+          if (currentGroup === 3) {
+            renderCards();
+          }
         }
         updateClock();
         if (currentGroup === 0) {

@@ -24,7 +24,7 @@ function fetchDetailed(url, options) {
   const timeoutMs = opts.timeout || 6000;
   const headers = Object.assign(
     {
-      'User-Agent': 'Mozilla/5.0 (compatible; iPadDeskClock/2.1)',
+      'User-Agent': 'Mozilla/5.0 (compatible; iPadDeskClock/2.2)',
       'Accept': 'application/json, application/rss+xml, text/xml;q=0.9, */*;q=0.8'
     },
     opts.headers || {}
@@ -125,36 +125,98 @@ function formatIsoClock12(isoStr) {
 function decodeXmlEntities(str) {
   return str
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;|&apos;/g, "'")
+    .replace(/&amp;|&#038;/g, '&')
+    .replace(/&quot;|&ldquo;|&rdquo;|&#8220;|&#8221;/g, '"')
+    .replace(/&#039;|&apos;|&lsquo;|&rsquo;|&#8216;|&#8217;/g, "'")
+    .replace(/&ndash;|&mdash;|&#8211;|&#8212;/g, '-')
+    .replace(/&hellip;|&#8230;/g, '...')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
-    .replace(/&#8217;|&#8216;/g, "'")
-    .replace(/&#8220;|&#8221;/g, '"')
-    .replace(/&#8211;|&#8212;/g, '-')
+    .replace(/&#(\d+);/g, function (_, dec) {
+      return String.fromCharCode(parseInt(dec, 10));
+    })
+    .replace(/<[^>]+>/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-function parseRssHeadlines(xmlText, sourceLabel) {
+function formatRelativeAge(pubMs, nowMs) {
+  if (!pubMs || isNaN(pubMs)) return 'LIVE WIRE';
+  const diffMin = Math.max(1, Math.floor((nowMs - pubMs) / 60000));
+  if (diffMin < 60) return diffMin + 'M AGO';
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return diffHr + 'H AGO';
+  const diffDay = Math.floor(diffHr / 24);
+  return diffDay + 'D AGO';
+}
+
+function parseRssHeadlines(xmlText, sourceLabel, nowMs) {
   if (!xmlText) return [];
   const items = [];
   const itemRegex = /<item[\s\S]*?<\/item>/gi;
   let match;
-  while ((match = itemRegex.exec(xmlText)) !== null && items.length < 6) {
-    const titleMatch = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(match[0]);
+  while ((match = itemRegex.exec(xmlText)) !== null && items.length < 7) {
+    const block = match[0];
+    const titleMatch = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(block);
+    const dateMatch = /<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i.exec(block);
+
     if (titleMatch && titleMatch[1]) {
-      const clean = decodeXmlEntities(titleMatch[1]);
-      if (clean && clean.length > 12) {
+      const cleanTitle = decodeXmlEntities(titleMatch[1]);
+      if (cleanTitle && cleanTitle.length > 14) {
+        const pubMs = dateMatch && dateMatch[1] ? Date.parse(dateMatch[1].trim()) : 0;
         items.push({
-          title: clean,
-          source: sourceLabel
+          title: cleanTitle,
+          source: sourceLabel,
+          pubMs: isNaN(pubMs) ? 0 : pubMs,
+          age: formatRelativeAge(pubMs, nowMs)
         });
       }
     }
   }
   return items;
+}
+
+async function fetchLiveGamingNews() {
+  const nowMs = Date.now();
+  const feeds = [
+    { url: 'https://dotesports.com/feed', label: 'Dot Esports' },
+    { url: 'https://www.pcgamer.com/rss/', label: 'PC Gamer' },
+    { url: 'https://feeds.feedburner.com/ign/games-all', label: 'IGN Gaming' }
+  ];
+
+  const rawXmlList = await Promise.all(
+    feeds.map(function (f) {
+      return fetchUrl(f.url, { timeout: 4500 });
+    })
+  );
+
+  let combined = [];
+  for (let i = 0; i < feeds.length; i++) {
+    const parsed = parseRssHeadlines(rawXmlList[i], feeds[i].label, nowMs);
+    combined = combined.concat(parsed);
+  }
+
+  // Deduplicate by normalized title and sort newest first
+  const seen = {};
+  const unique = [];
+  combined.sort(function (a, b) {
+    return (b.pubMs || 0) - (a.pubMs || 0);
+  });
+
+  for (let j = 0; j < combined.length; j++) {
+    const key = combined[j].title.toLowerCase().slice(0, 48);
+    if (!seen[key]) {
+      seen[key] = true;
+      unique.push({
+        title: combined[j].title,
+        source: combined[j].source,
+        age: combined[j].age
+      });
+    }
+    if (unique.length >= 18) break;
+  }
+
+  return unique;
 }
 
 async function fetchTopSteamGame() {
@@ -302,7 +364,6 @@ async function refreshAllStats() {
   const cryptoUrl =
     'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,pax-gold&vs_currencies=usd,inr&include_24hr_change=true';
   const goldUrl = 'https://api.gold-api.com/price/XAU';
-  const newsUrl = 'https://dotesports.com/feed';
 
   const results = await Promise.all([
     fetchJson(weatherUrl, 5000),
@@ -312,7 +373,7 @@ async function refreshAllStats() {
     fetchJson(goldUrl, 4500),
     fetchValorantRank(),
     fetchTopSteamGame(),
-    fetchUrl(newsUrl, { timeout: 5000 })
+    fetchLiveGamingNews()
   ]);
 
   const weather = results[0];
@@ -322,7 +383,7 @@ async function refreshAllStats() {
   const goldSpot = results[4];
   const valorant = results[5];
   const steamTop = results[6];
-  const newsXml = results[7];
+  const liveNews = results[7];
 
   const prev = cachedPayload || {};
 
@@ -382,14 +443,14 @@ async function refreshAllStats() {
     };
   }
 
-  const parsedNews = parseRssHeadlines(newsXml, 'Dot Esports');
   const headlines =
-    parsedNews.length > 0
-      ? parsedNews
+    liveNews && liveNews.length > 0
+      ? liveNews
       : prev.news || [
           {
             title: 'Counter-Strike 2 & Valorant lead global PC esports viewership',
-            source: 'Esports Wire'
+            source: 'Esports Wire',
+            age: 'LIVE'
           }
         ];
 
