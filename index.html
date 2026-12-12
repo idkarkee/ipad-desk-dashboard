@@ -66,6 +66,31 @@
     .digit-box.last { border-right: none; }
     .colon-box { display: table-cell; width: 6%; vertical-align: middle; text-align: center; padding: 18px 0; border-right: 2px solid #261605; }
 
+    /* MIDDLE MOTIVATIONAL QUOTE CONSOLE (REFRESHES EVERY 2 HOURS) */
+    .quote-console {
+      display: table; table-layout: fixed; width: 100%;
+      margin-top: 12px; height: 68px;
+      border: 2px solid #301c07; background-color: #120a03;
+      cursor: pointer;
+    }
+    .quote-left-tag {
+      display: table-cell; width: 13%; vertical-align: middle; text-align: left;
+      padding-left: 14px; border-right: 1px solid #261605;
+      font-size: 10px; font-weight: 700; letter-spacing: 1.3px; color: #8f5710; text-transform: uppercase;
+    }
+    .quote-center-text {
+      display: table-cell; width: 76%; vertical-align: middle; text-align: center;
+      padding: 0 18px; font-size: 21px; font-weight: 700; letter-spacing: 0.5px;
+      color: #ff9f1c; line-height: 1.25;
+      -webkit-transition: opacity 0.25s ease; transition: opacity 0.25s ease;
+    }
+    .quote-center-text.fading { opacity: 0.15; }
+    .quote-right-tag {
+      display: table-cell; width: 11%; vertical-align: middle; text-align: right;
+      padding-right: 14px; border-left: 1px solid #261605;
+      font-size: 10px; font-weight: 700; letter-spacing: 1.2px; color: #9e5f11; text-transform: uppercase;
+    }
+
     /* LOWER TELEMETRY DECK */
     .telemetry-section { position: absolute; left: 14px; right: 14px; bottom: 12px; }
     .cards-row {
@@ -218,23 +243,17 @@
       background-color: #1a0f04; border: 2px solid #4d2e0a; color: #ff9f1c;
       font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
     }
-    .preset-btn.active {
-      border-color: #ff9f1c; background-color: #241506;
-    }
+    .preset-btn.active { border-color: #ff9f1c; background-color: #241506; }
     .swatch-bar {
       display: block; width: 100%; height: 14px; margin-bottom: 7px; border: 1px solid rgba(255,255,255,0.25);
     }
-    .preset-hex {
-      display: block; font-size: 10px; opacity: 0.78; margin-top: 3px; letter-spacing: 1px;
-    }
+    .preset-hex { display: block; font-size: 10px; opacity: 0.78; margin-top: 3px; letter-spacing: 1px; }
     .hex-entry-panel {
       display: table; table-layout: fixed; width: 100%;
       background-color: #170d04; border: 1px solid #362008; padding: 12px 14px; margin-bottom: 14px;
     }
     .hex-cell { display: table-cell; vertical-align: middle; padding: 0 6px; }
-    .hex-preview-box {
-      width: 100%; height: 48px; border: 2px solid #ff9f1c; background-color: #ff9f1c;
-    }
+    .hex-preview-box { width: 100%; height: 48px; border: 2px solid #ff9f1c; background-color: #ff9f1c; }
     .hex-input {
       width: 100%; height: 48px; background-color: #0e0702; border: 2px solid #5c360b;
       color: #ff9f1c; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -248,10 +267,7 @@
       background-color: #ff9f1c; border: 2px solid #ff9f1c; color: #120a03;
       font-size: 14px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; cursor: pointer;
     }
-    .hex-error-msg {
-      font-size: 11px; font-weight: 700; color: #ff5947; letter-spacing: 0.8px;
-      min-height: 16px; margin-bottom: 8px;
-    }
+    .hex-error-msg { font-size: 11px; font-weight: 700; color: #ff5947; letter-spacing: 0.8px; min-height: 16px; margin-bottom: 8px; }
 
     /* RINGING OVERLAY */
     .ring-backdrop { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(18, 9, 2, 0.96); z-index: 90; padding: 28px; text-align: center; }
@@ -270,6 +286,7 @@
       .dual-val { font-size: 13px; }
       .ring-clock-big { font-size: 62px; }
       .wk-big { font-size: 30px; }
+      .quote-center-text { font-size: 16px; }
     }
   </style>
   <style type="text/css" id="dynamic-theme-style"></style>
@@ -314,6 +331,13 @@
           <div class="digit-box" id="svg-d2"></div>
           <div class="digit-box last" id="svg-d3"></div>
         </div>
+      </div>
+
+      <!-- MIDDLE MOTIVATIONAL QUOTE STRIP (REFRESHES EVERY 2 HOURS) -->
+      <div class="quote-console" id="quote-console">
+        <div class="quote-left-tag">MINDSET // 2H</div>
+        <div class="quote-center-text" id="quote-text">FOCUS ON PROGRESS, NOT PERFECTION.</div>
+        <div class="quote-right-tag" id="quote-counter">01 / 24</div>
       </div>
 
       <!-- LOWER 3 LARGE GRAPHIC CARDS + 4 DIRECT GROUP TABS -->
@@ -570,7 +594,38 @@
   <script type="text/javascript">
     (function () {
       var ROTATION_MS = 24000;
-      var NEWS_ROTATE_MS = 300000; // 5 minutes per live gaming news story
+      var NEWS_ROTATE_MS = 300000;   // 5 minutes per live gaming news story
+      var QUOTE_ROTATE_MS = 7200000; // 2 hours per motivational quote
+
+      // ============================================================
+      // SMALL-MEDIUM MOTIVATIONAL QUOTES (2-HOUR ROTATION)
+      // ============================================================
+      var MOTIVATIONAL_QUOTES = [
+        'FOCUS ON PROGRESS, NOT PERFECTION.',
+        'SMALL STEPS EVERY DAY BUILD MASSIVE RESULTS.',
+        'YOUR FUTURE IS CREATED BY WHAT YOU DO TODAY.',
+        'DISCIPLINE BEATS MOTIVATION EVERY SINGLE DAY.',
+        'CONSISTENCY TURNS AVERAGE EFFORT INTO MASTERY.',
+        'DREAM BIG, START SMALL, ACT NOW.',
+        'ACTION CURES FEAR; HESITATION FEEDS IT.',
+        'WIN THE MORNING, WIN THE DAY.',
+        'BE STRONGER THAN YOUR STRONGEST EXCUSE.',
+        'MASTER THE BASICS AND THE REST WILL FOLLOW.',
+        'DEEP FOCUS FOR ONE HOUR BEATS TEN DISTRACTED HOURS.',
+        'EVERY EXPERT WAS ONCE A BEGINNER WHO KEPT GOING.',
+        'SILENCE THE NOISE AND EXECUTE THE PLAN.',
+        'BUILD HABITS YOUR FUTURE SELF WILL THANK YOU FOR.',
+        'GREATNESS IS EARNED WHEN NOBODY IS WATCHING.',
+        'STAY PATIENT, STAY SHARP, TRUST YOUR GRIND.',
+        'CONTROL YOUR TIME OR SOMEONE ELSE WILL.',
+        'SHARP MIND, STEADY HANDS, RELENTLESS EXECUTION.',
+        'PUSH PAST COMFORT; THAT IS WHERE GROWTH LIVES.',
+        'MAKE TODAY COUNT — YOU NEVER GET IT BACK.',
+        'SIMPLIFY, PRIORITIZE, AND FINISH WHAT YOU START.',
+        'MOMENTUM IS BUILT ONE COMPLETED TASK AT A TIME.',
+        'STAY HUNGRY, STAY HUMBLE, OUTWORK YOUR DOUBTS.',
+        'TODAY IS ANOTHER CHANCE TO LEVEL UP.'
+      ];
 
       // ============================================================
       // DYNAMIC THEME PALETTE GENERATOR (ES5 + iOS 9.3.6 SAFE)
@@ -669,6 +724,10 @@
           '.ampm-badge { background-color:' + p.c100 + '; }',
           '.clock-digits-row { background-color:' + p.c05 + '; }',
           '.digit-box, .colon-box { border-right-color:' + p.c15 + '; }',
+          '.quote-console { border-color:' + p.c20 + '; background-color:' + p.c08 + '; }',
+          '.quote-left-tag { border-right-color:' + p.c15 + '; color:' + p.c55 + '; }',
+          '.quote-center-text { color:' + p.c100 + '; }',
+          '.quote-right-tag { border-left-color:' + p.c15 + '; color:' + p.c62 + '; }',
           '.big-card { background-color:' + p.c08 + '; border-color:' + p.c20 + '; }',
           '.card-top { border-bottom-color:' + p.c15 + '; }',
           '.card-mod { color:' + p.c55 + '; }',
@@ -887,6 +946,8 @@
       var groupStartTime = new Date().getTime();
       var newsIndex = 0;
       var lastNewsRotateTime = new Date().getTime();
+      var quoteIndex = Math.floor(new Date().getTime() / QUOTE_ROTATE_MS) % MOTIVATIONAL_QUOTES.length;
+      var lastQuoteRotateTime = new Date().getTime();
       var burnInStep = 0;
       var apiData = null;
       var lastRenderedClockKey = '';
@@ -894,6 +955,28 @@
 
       function pad2(num) { return num < 10 ? '0' + num : '' + num; }
       function buildIsoDate(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
+
+      function renderQuote(animate) {
+        var textEl = document.getElementById('quote-text');
+        var countEl = document.getElementById('quote-counter');
+        if (!textEl || !countEl) return;
+
+        var total = MOTIVATIONAL_QUOTES.length;
+        var idx = quoteIndex % total;
+        var label = pad2(idx + 1) + ' / ' + pad2(total);
+
+        if (animate) {
+          textEl.className = 'quote-center-text fading';
+          setTimeout(function () {
+            textEl.innerHTML = MOTIVATIONAL_QUOTES[idx];
+            countEl.innerHTML = label;
+            textEl.className = 'quote-center-text';
+          }, 200);
+        } else {
+          textEl.innerHTML = MOTIVATIONAL_QUOTES[idx];
+          countEl.innerHTML = label;
+        }
+      }
 
       var initNow = new Date();
       var alarmEnabled = false;
@@ -1567,6 +1650,12 @@
       document.getElementById('tab-2').onclick = function () { switchToGroup(2); };
       document.getElementById('tab-3').onclick = function () { switchToGroup(3); };
 
+      document.getElementById('quote-console').onclick = function () {
+        quoteIndex = (quoteIndex + 1) % MOTIVATIONAL_QUOTES.length;
+        lastQuoteRotateTime = new Date().getTime();
+        renderQuote(true);
+      };
+
       document.getElementById('clock-console').onclick = function () {
         use24Hour = !use24Hour;
         lastRenderedClockKey = '';
@@ -1710,6 +1799,11 @@
             renderCards();
           }
         }
+        if (nowMs - lastQuoteRotateTime >= QUOTE_ROTATE_MS) {
+          lastQuoteRotateTime = nowMs;
+          quoteIndex = (quoteIndex + 1) % MOTIVATIONAL_QUOTES.length;
+          renderQuote(true);
+        }
         updateClock();
         if (currentGroup === 0) {
           renderCards();
@@ -1720,6 +1814,7 @@
       setInterval(shiftPixels, 180000);
 
       applyThemeHex(currentThemeHex, false);
+      renderQuote(false);
       updateAlarmPill();
       updateClock();
       renderCards();
