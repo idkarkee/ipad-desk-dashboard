@@ -24,7 +24,7 @@ function fetchDetailed(url, options) {
   const timeoutMs = opts.timeout || 5500;
   const headers = Object.assign(
     {
-      'User-Agent': 'Mozilla/5.0 (compatible; iPadDeskConsole/3.0)',
+      'User-Agent': 'Mozilla/5.0 (compatible; iPadDeskConsole/3.1)',
       'Accept': 'application/json, application/rss+xml, application/atom+xml, text/xml;q=0.9, */*;q=0.8'
     },
     opts.headers || {}
@@ -168,10 +168,10 @@ function formatRelativeAge(pubMs, nowMs) {
   return diffDay + 'D AGO';
 }
 
-function buildFallbackBrief(title, source, fallbackContext) {
+function buildFallbackBrief(title, source, fallbackContext, maxLen) {
   return truncateSmart(
-    fallbackContext + ' Reported via ' + source + ' — tap tab or wait for next cycle for additional updates.',
-    145
+    fallbackContext + ' Reported via ' + source + ' — use PREV/NEXT BRIEF to cycle additional live reports in this feed.',
+    maxLen
   );
 }
 
@@ -185,21 +185,24 @@ function parseFeedItems(xmlText, defaultSource, nowMs, fallbackContext) {
     const block = match[0];
     const titleMatch = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(block);
     const descMatch =
+      /<content:encoded[^>]*>([\s\S]*?)<\/content:encoded>/i.exec(block) ||
       /<description[^>]*>([\s\S]*?)<\/description>/i.exec(block) ||
       /<summary[^>]*>([\s\S]*?)<\/summary>/i.exec(block) ||
-      /<content:encoded[^>]*>([\s\S]*?)<\/content:encoded>/i.exec(block) ||
       /<content[^>]*>([\s\S]*?)<\/content>/i.exec(block);
     const dateMatch =
       /<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i.exec(block) ||
       /<updated[^>]*>([\s\S]*?)<\/updated>/i.exec(block) ||
       /<published[^>]*>([\s\S]*?)<\/published>/i.exec(block);
     const sourceMatch = /<source[^>]*>([\s\S]*?)<\/source>/i.exec(block);
+    const linkMatch =
+      /<link[^>]*href=["']([^"']+)["'][^>]*\/?>/i.exec(block) ||
+      /<link[^>]*>([\s\S]*?)<\/link>/i.exec(block);
 
     if (titleMatch && titleMatch[1]) {
       let rawTitle = cleanText(titleMatch[1]);
       let itemSource = sourceMatch && sourceMatch[1] ? cleanText(sourceMatch[1]) : defaultSource;
+      const itemLink = linkMatch && linkMatch[1] ? cleanText(linkMatch[1]) : '';
 
-      // Strip trailing " - Outlet Name" commonly appended by Google News titles
       const dashIdx = rawTitle.lastIndexOf(' - ');
       if (dashIdx > 18 && rawTitle.length - dashIdx < 42) {
         if (!sourceMatch) {
@@ -210,7 +213,6 @@ function parseFeedItems(xmlText, defaultSource, nowMs, fallbackContext) {
 
       if (rawTitle && rawTitle.length > 12) {
         let rawDesc = descMatch && descMatch[1] ? cleanText(descMatch[1]) : '';
-        // Remove repeated title or outlet name if RSS description only echoes title
         if (
           rawDesc.toLowerCase().indexOf(rawTitle.toLowerCase().slice(0, 28)) === 0 &&
           rawDesc.length <= rawTitle.length + itemSource.length + 12
@@ -221,12 +223,20 @@ function parseFeedItems(xmlText, defaultSource, nowMs, fallbackContext) {
         const brief =
           rawDesc && rawDesc.length >= 28
             ? truncateSmart(rawDesc, 148)
-            : buildFallbackBrief(rawTitle, itemSource, fallbackContext);
+            : buildFallbackBrief(rawTitle, itemSource, fallbackContext, 148);
+
+        const fullBrief =
+          rawDesc && rawDesc.length >= 28
+            ? truncateSmart(rawDesc, 760)
+            : buildFallbackBrief(rawTitle, itemSource, fallbackContext, 420);
 
         const pubMs = dateMatch && dateMatch[1] ? Date.parse(dateMatch[1].trim()) : 0;
         items.push({
           title: truncateSmart(rawTitle, 92),
+          fullTitle: truncateSmart(rawTitle, 220),
           brief: brief,
+          fullBrief: fullBrief,
+          link: itemLink,
           source: itemSource || defaultSource,
           pubMs: isNaN(pubMs) ? 0 : pubMs,
           age: formatRelativeAge(pubMs, nowMs)
@@ -276,7 +286,7 @@ async function fetchTechUpdates(nowMs) {
         xmls[i],
         feeds[i].label,
         nowMs,
-        'Global technology breakthrough, research finding, or platform update.'
+        'Global technology breakthrough, research finding, invention, or major platform update.'
       )
     );
   }
@@ -290,7 +300,7 @@ async function fetchUniversalGiveaways(nowMs) {
       url: 'https://www.reddit.com/r/FreeGameFindings/new/.rss',
       label: 'FreeGameFindings',
       tag: 'GAME / KEY',
-      ctx: 'Limited-time digital game, software key, or beta claimable free.'
+      ctx: 'Limited-time digital game, software key, or beta access claimable free.'
     },
     {
       url: 'https://www.reddit.com/r/freestuff/new/.rss',
@@ -321,17 +331,24 @@ async function fetchUniversalGiveaways(nowMs) {
       const g = gpData[i];
       if (g && g.title) {
         const pubMs = g.published_date ? Date.parse(g.published_date) : nowMs;
-        const worthStr = g.worth && g.worth !== 'N/A' ? ' (' + g.worth + ' value)' : '';
-        const platStr = g.platforms ? ' on ' + g.platforms : '';
+        const worthStr = g.worth && g.worth !== 'N/A' ? 'Original Value: ' + g.worth + '. ' : '';
+        const platStr = g.platforms ? 'Platforms: ' + g.platforms + '. ' : '';
+        const endStr = g.end_date && g.end_date !== 'N/A' ? 'Ends: ' + g.end_date + '. ' : '';
         const descClean = cleanText(g.description || '');
-        const brief = truncateSmart(
-          (descClean || 'Claimable free digital giveaway' + platStr + worthStr + '.') +
-            (g.instructions ? ' ' + cleanText(g.instructions) : ''),
-          148
-        );
+        const instrClean = cleanText(g.instructions || '');
+        const fullText =
+          (descClean ? descClean + ' ' : '') +
+          worthStr +
+          platStr +
+          endStr +
+          (instrClean ? 'How to claim: ' + instrClean : '');
+
         merged.push({
           title: truncateSmart(cleanText(g.title), 90),
-          brief: brief,
+          fullTitle: cleanText(g.title),
+          brief: truncateSmart(fullText || 'Claimable free digital giveaway.', 148),
+          fullBrief: truncateSmart(fullText || 'Claimable free digital giveaway.', 760),
+          link: g.open_giveaway_url || '',
           source: (g.platforms ? g.platforms.split(',')[0].trim() : 'GamerPower') + ' Freebie',
           tag: (g.type || 'FREE CLAIM').toUpperCase(),
           pubMs: isNaN(pubMs) ? nowMs : pubMs,
@@ -395,13 +412,19 @@ async function fetchHackersStats(nowMs) {
     for (let i = 0; i < recentKev.length; i++) {
       const v = recentKev[i];
       const pubMs = v.dateAdded ? Date.parse(v.dateAdded) : nowMs;
+      const fullTitle = v.cveID + ': ' + (v.vulnerabilityName || v.product);
+      const detailedDesc =
+        (v.shortDescription ||
+          'Actively exploited vulnerability affecting ' + v.vendorProject + ' ' + v.product + '.') +
+        (v.requiredAction ? ' Required Action: ' + v.requiredAction : '') +
+        (v.dueDate ? ' (Remediation Due: ' + v.dueDate + ')' : '');
+
       merged.push({
-        title: truncateSmart(v.cveID + ': ' + (v.vulnerabilityName || v.product), 90),
-        brief: truncateSmart(
-          v.shortDescription ||
-            'Actively exploited vulnerability affecting ' + v.vendorProject + ' ' + v.product + '.',
-          148
-        ),
+        title: truncateSmart(fullTitle, 90),
+        fullTitle: fullTitle,
+        brief: truncateSmart(detailedDesc, 148),
+        fullBrief: truncateSmart(detailedDesc, 760),
+        link: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog',
         source: 'CISA KEV (' + (v.vendorProject || 'Active') + ')',
         tag: 'ACTIVE EXPLOIT',
         pubMs: isNaN(pubMs) ? nowMs : pubMs,
@@ -553,7 +576,6 @@ async function fetchNaturalDisasters(nowMs) {
 
   const buckets = { jaipur: [], india: [], asia: [], world: [] };
 
-  // 1. Jaipur & India news hazards
   const jNews = parseFeedItems(
     results[2],
     'Jaipur Hazard',
@@ -576,7 +598,6 @@ async function fetchNaturalDisasters(nowMs) {
     buckets.india.push(iNews[i]);
   }
 
-  // 2. USGS Real-Time Earthquakes
   const usgs = results[0];
   if (usgs && Array.isArray(usgs.features)) {
     for (let i = 0; i < Math.min(25, usgs.features.length); i++) {
@@ -588,15 +609,31 @@ async function fetchNaturalDisasters(nowMs) {
       const lon = coords[0];
       const lat = coords[1];
       const depth = typeof coords[2] === 'number' ? Math.round(coords[2]) + ' km' : 'N/A';
+      const tsunamiTxt = f.properties.tsunami === 1 ? 'Tsunami Advisory Issued.' : 'No Tsunami Warning.';
+      const coordTxt =
+        typeof lat === 'number' && typeof lon === 'number'
+          ? ' Coordinates: ' + lat.toFixed(2) + ', ' + lon.toFixed(2) + '.'
+          : '';
       const pubMs = f.properties.time || nowMs;
       const region = classifyGeoRegion(lat, lon, place);
+      const fullTitle = 'M' + mag + ' Earthquake - ' + place;
+      const fullDetail =
+        'USGS real-time seismic telemetry recorded a magnitude ' +
+        mag +
+        ' earthquake at a depth of ' +
+        depth +
+        ' near ' +
+        place +
+        '. ' +
+        tsunamiTxt +
+        coordTxt;
 
       buckets[region].push({
-        title: truncateSmart('M' + mag + ' Earthquake - ' + place, 90),
-        brief: truncateSmart(
-          'USGS seismic telemetry recorded a magnitude ' + mag + ' quake at depth ' + depth + ' near ' + place + '.',
-          148
-        ),
+        title: truncateSmart(fullTitle, 90),
+        fullTitle: fullTitle,
+        brief: truncateSmart(fullDetail, 148),
+        fullBrief: fullDetail,
+        link: f.properties.url || 'https://earthquake.usgs.gov/',
         source: 'USGS Seismic',
         regionLabel: region === 'world' ? 'WORLDWIDE' : region.toUpperCase(),
         pubMs: pubMs,
@@ -605,7 +642,6 @@ async function fetchNaturalDisasters(nowMs) {
     }
   }
 
-  // 3. GDACS Global Cyclones, Floods, Volcanoes & Wildfires
   const gdacsItems = parseFeedItems(
     results[1],
     'GDACS Alert',
@@ -649,7 +685,6 @@ async function fetchWorldGovActions(nowMs) {
     })
   );
 
-  // Filter out indigenous/tribal or petty municipal/hyper-local items
   const excludeRegex =
     /\b(indigenous|tribal|first nations|aboriginal|native tribe|adivasi|panchayat|ward councillor|municipal corporator|zoning board|school board)\b/i;
 
@@ -916,7 +951,9 @@ async function refreshAllStats() {
         : prev.news || [
             {
               title: 'Counter-Strike 2 & Valorant lead global PC esports viewership',
+              fullTitle: 'Counter-Strike 2 & Valorant lead global PC esports viewership',
               brief: 'Competitive tactical shooters continue to top daily concurrent player charts worldwide.',
+              fullBrief: 'Competitive tactical shooters continue to top daily concurrent player charts worldwide.',
               source: 'Esports Wire',
               age: 'LIVE'
             }
