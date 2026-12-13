@@ -1,4 +1,4 @@
-const http = require('http');
+﻿const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const statsHandler = require('./api/stats');
@@ -29,10 +29,10 @@ async function requestHandler(req, res) {
       return;
     }
 
-    if (cleanUrl === '/app.js') {
+    if (cleanUrl === '/client.js') {
       sendFile(
         res,
-        path.join(__dirname, 'app.js'),
+        path.join(__dirname, 'public', 'client.js'),
         'application/javascript; charset=utf-8'
       );
       return;
