@@ -16,7 +16,7 @@
       overflow: hidden; -webkit-user-select: none; user-select: none;
     }
     #app {
-      position: relative; width: 100%; height: 100%; padding: 14px 18px;
+      position: relative; width: 100%; height: 100%; padding: 12px 16px;
       background-color: #070503;
       background-image: -webkit-radial-gradient(#241506 1px, transparent 1px);
       background-image: radial-gradient(#241506 1px, transparent 1px);
@@ -27,7 +27,7 @@
     body.alarm-active #app { opacity: 1.0 !important; }
     .chassis {
       position: relative; width: 100%; height: 100%;
-      border: 2px solid #2c1a06; background-color: rgba(12, 7, 2, 0.92); padding: 12px 14px;
+      border: 2px solid #2c1a06; background-color: rgba(12, 7, 2, 0.92); padding: 10px 12px;
     }
     .corner-mark { position: absolute; width: 8px; height: 8px; border: 1px solid #6e420c; background-color: #1a0f04; z-index: 5; }
     .cm-tl { top: 4px; left: 4px; } .cm-tr { top: 4px; right: 4px; }
@@ -39,7 +39,7 @@
     .console-meta-bar {
       display: table; table-layout: fixed; width: 100%;
       border-bottom: 2px solid #291806; background-color: #170d04;
-      padding: 6px 12px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+      padding: 5px 12px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
     }
     .meta-left { display: table-cell; width: 24%; vertical-align: middle; text-align: left; color: #c77714; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .meta-center { display: table-cell; width: 24%; vertical-align: middle; text-align: center; color: #9c5d10; }
@@ -56,20 +56,20 @@
     .top-pill.armed { background-color: #ff9f1c; border-color: #ff9f1c; color: #120a03; }
 
     .clock-sub-row { display: table; table-layout: fixed; width: 100%; border-bottom: 2px solid #291806; background-color: #150c03; }
-    .date-cell { display: table-cell; width: 58%; vertical-align: middle; padding: 10px 16px; border-right: 2px solid #291806; text-align: left; }
-    .sec-cell { display: table-cell; width: 22%; vertical-align: middle; padding: 10px; border-right: 2px solid #291806; text-align: center; background-color: #120a03; }
-    .ampm-cell { display: table-cell; width: 20%; vertical-align: middle; padding: 8px 12px; text-align: center; }
-    .ampm-badge { display: block; width: 100%; padding: 6px 0; background-color: #ff9f1c; text-align: center; }
+    .date-cell { display: table-cell; width: 58%; vertical-align: middle; padding: 8px 16px; border-right: 2px solid #291806; text-align: left; }
+    .sec-cell { display: table-cell; width: 22%; vertical-align: middle; padding: 8px; border-right: 2px solid #291806; text-align: center; background-color: #120a03; }
+    .ampm-cell { display: table-cell; width: 20%; vertical-align: middle; padding: 6px 12px; text-align: center; }
+    .ampm-badge { display: block; width: 100%; padding: 5px 0; background-color: #ff9f1c; text-align: center; }
 
     .clock-digits-row { display: table; table-layout: fixed; width: 100%; background-color: #110902; }
-    .digit-box { display: table-cell; width: 23.5%; vertical-align: middle; text-align: center; padding: 18px 6px; border-right: 2px solid #261605; }
+    .digit-box { display: table-cell; width: 23.5%; vertical-align: middle; text-align: center; padding: 14px 6px; border-right: 2px solid #261605; }
     .digit-box.last { border-right: none; }
-    .colon-box { display: table-cell; width: 6%; vertical-align: middle; text-align: center; padding: 18px 0; border-right: 2px solid #261605; }
+    .colon-box { display: table-cell; width: 6%; vertical-align: middle; text-align: center; padding: 14px 0; border-right: 2px solid #261605; }
 
     /* MIDDLE MOTIVATIONAL QUOTE CONSOLE (REFRESHES EVERY 2 HOURS) */
     .quote-console {
       display: table; table-layout: fixed; width: 100%;
-      margin-top: 12px; height: 68px;
+      margin-top: 10px; height: 54px;
       border: 2px solid #301c07; background-color: #120a03;
       cursor: pointer;
     }
@@ -80,7 +80,7 @@
     }
     .quote-center-text {
       display: table-cell; width: 76%; vertical-align: middle; text-align: center;
-      padding: 0 18px; font-size: 21px; font-weight: 700; letter-spacing: 0.5px;
+      padding: 0 18px; font-size: 20px; font-weight: 700; letter-spacing: 0.5px;
       color: #ff9f1c; line-height: 1.25;
       -webkit-transition: opacity 0.25s ease; transition: opacity 0.25s ease;
     }
@@ -92,35 +92,64 @@
     }
 
     /* LOWER TELEMETRY DECK */
-    .telemetry-section { position: absolute; left: 14px; right: 14px; bottom: 12px; }
+    .telemetry-section { position: absolute; left: 12px; right: 12px; bottom: 10px; }
     .cards-row {
       display: table; table-layout: fixed;
-      width: -webkit-calc(100% + 24px); width: calc(100% + 24px);
-      border-spacing: 12px 0; margin-left: -12px; margin-right: -12px; margin-bottom: 10px;
+      width: -webkit-calc(100% + 20px); width: calc(100% + 20px);
+      border-spacing: 10px 0; margin-left: -10px; margin-right: -10px; margin-bottom: 8px;
       -webkit-transition: opacity 0.25s ease; transition: opacity 0.25s ease; cursor: pointer;
     }
     .cards-row.fading { opacity: 0.14; }
     .big-card {
       display: table-cell; width: 33.333%; vertical-align: top;
-      background-color: #130b03; border: 2px solid #301c07; padding: 14px 16px 12px 16px; height: 226px;
+      background-color: #130b03; border: 2px solid #301c07; padding: 12px 14px 10px 14px; height: 256px;
     }
     .card-top {
-      width: 100%; border-bottom: 1px solid #291806; padding-bottom: 7px; margin-bottom: 10px;
-      font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase;
+      width: 100%; border-bottom: 1px solid #291806; padding-bottom: 6px; margin-bottom: 9px;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
     }
     .card-mod { float: left; color: #8f5710; }
     .card-kicker { float: right; color: #d98618; }
+
+    /* Standard Metric Hero */
     .card-hero-wrap { width: 100%; min-height: 46px; margin-bottom: 10px; }
-    .card-hero-wrap.news-wrap { height: 58px; min-height: 58px; margin-bottom: 8px; overflow: hidden; }
     .card-main {
       font-size: 34px; font-weight: 700; color: #ff9f1c; letter-spacing: -0.4px; line-height: 1.12;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .card-main.news-body {
-      font-size: 14.5px; font-weight: 600; letter-spacing: 0; line-height: 1.32;
-      white-space: normal; color: #ff9f1c;
+
+    /* Unified Briefing Card (Headline + Summary Brief) */
+    .card-hero-wrap.brief-wrap {
+      height: 174px;
+      min-height: 174px;
+      margin-bottom: 6px;
+      overflow: hidden;
     }
-    .card-graphic { width: 100%; min-height: 50px; margin-bottom: 10px; }
+    .brief-headline {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: #ff9f1c;
+      max-height: 42px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .brief-divider {
+      width: 36px;
+      height: 2px;
+      background-color: #4d2e0a;
+      margin-bottom: 8px;
+    }
+    .brief-summary {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.42;
+      color: #d98718;
+      max-height: 112px;
+      overflow: hidden;
+    }
+
+    .card-graphic { width: 100%; min-height: 54px; margin-bottom: 12px; }
     .meter-track { width: 100%; height: 14px; background-color: #1f1205; border: 1px solid #452909; padding: 2px; margin-bottom: 6px; }
     .meter-fill { height: 100%; background-color: #ff9f1c; }
     .meter-fill.green { background-color: #4cd964 !important; }
@@ -128,7 +157,7 @@
     .ml-left { float: left; } .ml-right { float: right; color: #d98618; }
 
     .dual-box { display: table; table-layout: fixed; width: 100%; border: 1px solid #382108; background-color: #1b0f04; }
-    .dual-cell { display: table-cell; vertical-align: middle; padding: 8px 10px; }
+    .dual-cell { display: table-cell; vertical-align: middle; padding: 9px 10px; }
     .dual-cell.right { text-align: right; border-left: 1px solid #382108; }
     .dual-tag { display: block; font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #9c5d10; text-transform: uppercase; margin-bottom: 2px; }
     .dual-val { font-size: 15px; font-weight: 700; color: #ff9f1c; }
@@ -138,10 +167,10 @@
     .aqi-seg.active { opacity: 1.0; }
 
     .card-footer {
-      width: 100%; border-top: 1px solid #241505; padding-top: 8px;
-      font-size: 12px; font-weight: 600; color: #c77714; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      width: 100%; border-top: 1px solid #241505; padding-top: 7px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.4px; color: #c77714;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .pos { color: #4cd964; } .neg { color: #ff5947; }
 
     .group-tabs {
       display: table; table-layout: fixed;
@@ -282,7 +311,7 @@
 
     @media screen and (max-width: 820px) {
       .card-main { font-size: 24px; }
-      .big-card { height: 245px; padding: 12px; }
+      .big-card { height: 265px; padding: 12px; }
       .dual-val { font-size: 13px; }
       .ring-clock-big { font-size: 62px; }
       .wk-big { font-size: 30px; }
@@ -340,7 +369,7 @@
         <div class="quote-right-tag" id="quote-counter">01 / 24</div>
       </div>
 
-      <!-- LOWER 3 LARGE GRAPHIC CARDS + 4 DIRECT GROUP TABS -->
+      <!-- LOWER 3 LARGE BRIEFING / TELEMETRY CARDS + 4 GROUP TABS -->
       <div class="telemetry-section">
         <div class="cards-row" id="cards-row">
           <div class="big-card">
@@ -384,9 +413,9 @@
         </div>
 
         <div class="group-tabs">
-          <div class="gtab active" id="tab-0">01 &bull; WORLD</div>
+          <div class="gtab active" id="tab-0">01 &bull; TECH WORLD</div>
           <div class="gtab" id="tab-1">02 &bull; JAIPUR</div>
-          <div class="gtab" id="tab-2">03 &bull; MARKETS</div>
+          <div class="gtab" id="tab-2">03 &bull; IRL ALERTS</div>
           <div class="gtab" id="tab-3">04 &bull; GAMING</div>
         </div>
       </div>
@@ -593,13 +622,10 @@
 
   <script type="text/javascript">
     (function () {
-      var ROTATION_MS = 24000;
-      var NEWS_ROTATE_MS = 300000;   // 5 minutes per live gaming news story
+      var ROTATION_MS = 45000;       // 45 seconds per group so you can read all 3 briefs comfortably
+      var ITEM_ROTATE_MS = 120000;   // Advance story/brief every 2 minutes
       var QUOTE_ROTATE_MS = 7200000; // 2 hours per motivational quote
 
-      // ============================================================
-      // SMALL-MEDIUM MOTIVATIONAL QUOTES (2-HOUR ROTATION)
-      // ============================================================
       var MOTIVATIONAL_QUOTES = [
         'FOCUS ON PROGRESS, NOT PERFECTION.',
         'SMALL STEPS EVERY DAY BUILD MASSIVE RESULTS.',
@@ -732,7 +758,9 @@
           '.card-top { border-bottom-color:' + p.c15 + '; }',
           '.card-mod { color:' + p.c55 + '; }',
           '.card-kicker { color:' + p.c85 + '; }',
-          '.card-main, .card-main.news-body { color:' + p.c100 + '; }',
+          '.card-main, .brief-headline { color:' + p.c100 + '; }',
+          '.brief-divider { background-color:' + p.c28 + '; }',
+          '.brief-summary { color:' + p.c85 + '; }',
           '.meter-track { background-color:' + p.c11 + '; border-color:' + p.c28 + '; }',
           '.meter-fill { background-color:' + p.c100 + '; }',
           '.meter-labels { color:' + p.c62 + '; }',
@@ -944,14 +972,44 @@
       var currentGroup = 0;
       var totalGroups = 4;
       var groupStartTime = new Date().getTime();
-      var newsIndex = 0;
-      var lastNewsRotateTime = new Date().getTime();
+      var itemCycleIndex = 0;
+      var disasterRegionTurn = 0;
+      var lastItemRotateTime = new Date().getTime();
       var quoteIndex = Math.floor(new Date().getTime() / QUOTE_ROTATE_MS) % MOTIVATIONAL_QUOTES.length;
       var lastQuoteRotateTime = new Date().getTime();
       var burnInStep = 0;
       var apiData = null;
       var lastRenderedClockKey = '';
       var lastRenderedSecKey = '';
+
+      // Jaipur Crime Repeat Escalation Tracking (localStorage persisted)
+      var jaipurCrimeSig = '';
+      var jaipurCrimeRepeatCount = 0;
+      try {
+        jaipurCrimeSig = localStorage.getItem('nothing_crime_jaipur_sig') || '';
+        var savedRep = localStorage.getItem('nothing_crime_jaipur_repeats');
+        if (savedRep !== null && !isNaN(parseInt(savedRep, 10))) {
+          jaipurCrimeRepeatCount = parseInt(savedRep, 10);
+        }
+      } catch (e) {}
+
+      function saveJaipurCrimeTracker() {
+        try {
+          localStorage.setItem('nothing_crime_jaipur_sig', jaipurCrimeSig);
+          localStorage.setItem('nothing_crime_jaipur_repeats', '' + jaipurCrimeRepeatCount);
+        } catch (e) {}
+      }
+
+      function updateJaipurCrimeSignature(data) {
+        if (!data || !data.irl || !data.irl.crime || !data.irl.crime.jaipur) return;
+        var jList = data.irl.crime.jaipur;
+        var newSig = jList.length > 0 ? (jList[0].title + '|' + jList.length) : 'EMPTY';
+        if (newSig !== jaipurCrimeSig) {
+          jaipurCrimeSig = newSig;
+          jaipurCrimeRepeatCount = 0;
+          saveJaipurCrimeTracker();
+        }
+      }
 
       function pad2(num) { return num < 10 ? '0' + num : '' + num; }
       function buildIsoDate(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
@@ -1331,12 +1389,6 @@
         updateAlarmPill();
       }
 
-      var POP_EPOCH_MS = Date.UTC(2026, 11, 11, 0, 0, 0);
-      var POP_BASE = 8342190000;
-      var BIRTHS_PER_SEC = 4.50;
-      var DEATHS_PER_SEC = 1.83;
-      var NET_PER_SEC = BIRTHS_PER_SEC - DEATHS_PER_SEC;
-
       function formatCommas(num) {
         var str = '' + Math.floor(num);
         var out = '';
@@ -1347,12 +1399,6 @@
           if (count % 3 === 0 && i !== 0 && str.charAt(i - 1) !== '-') out = ',' + out;
         }
         return out;
-      }
-
-      function formatInrCompact(num) {
-        if (num >= 10000000) return '&#8377;' + (num / 10000000).toFixed(2) + ' Cr';
-        if (num >= 100000) return '&#8377;' + (num / 100000).toFixed(2) + ' L';
-        return '&#8377;' + formatCommas(num);
       }
 
       function updateNightMode(hour) {
@@ -1423,29 +1469,11 @@
         document.getElementById('svg-ampm').innerHTML = buildPixelSvg(ampmStr, 5, 1, THEME_PALETTE.onAccent, null, 32);
 
         var dChars = hmStr.split('');
-        document.getElementById('svg-d0').innerHTML = buildPixelSvg(dChars[0], 18, 2, THEME_PALETTE.c100, THEME_PALETTE.c15, 196);
-        document.getElementById('svg-d1').innerHTML = buildPixelSvg(dChars[1], 18, 2, THEME_PALETTE.c100, THEME_PALETTE.c15, 196);
-        document.getElementById('svg-d2').innerHTML = buildPixelSvg(dChars[2], 18, 2, THEME_PALETTE.c100, THEME_PALETTE.c15, 196);
-        document.getElementById('svg-d3').innerHTML = buildPixelSvg(dChars[3], 18, 2, THEME_PALETTE.c100, THEME_PALETTE.c15, 196);
-        document.getElementById('svg-colon').innerHTML = buildPixelSvg(':', 18, 2, colonVisible ? THEME_PALETTE.c100 : THEME_PALETTE.c20, null, 196);
-      }
-
-      function getLiveDemographics() {
-        var now = new Date();
-        var nowMs = now.getTime();
-        var elapsedSec = (nowMs - POP_EPOCH_MS) / 1000;
-        var worldPop = POP_BASE + (elapsedSec * NET_PER_SEC);
-        var startUtcMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, 0, 0);
-        var secToday = (nowMs - startUtcMs) / 1000;
-        var utcPct = Math.min(100, Math.round((secToday / 86400) * 100));
-        var milestonePct = Math.min(100, Math.max(0, Math.round(((worldPop - 8300000000) / 100000000) * 100)));
-        return {
-          pop: formatCommas(worldPop),
-          births: formatCommas(secToday * BIRTHS_PER_SEC),
-          deaths: formatCommas(secToday * DEATHS_PER_SEC),
-          utcPct: utcPct,
-          milestonePct: milestonePct
-        };
+        document.getElementById('svg-d0').innerHTML = buildPixelSvg(dChars[0], 18, 2, THEME_PALETTE.c100, THEME_PALETTE.c15, 168);
+        document.getElementById('svg-d1').innerHTML = buildPixelSvg(dChars[1], 18, 2, THEME_PALETTE.c100, THEME_PALETTE.c15, 168);
+        document.getElementById('svg-d2').innerHTML = buildPixelSvg(dChars[2], 18, 2, THEME_PALETTE.c100, THEME_PALETTE.c15, 168);
+        document.getElementById('svg-d3').innerHTML = buildPixelSvg(dChars[3], 18, 2, THEME_PALETTE.c100, THEME_PALETTE.c15, 168);
+        document.getElementById('svg-colon').innerHTML = buildPixelSvg(':', 18, 2, colonVisible ? THEME_PALETTE.c100 : THEME_PALETTE.c20, null, 168);
       }
 
       function buildMeterHtml(pct, leftText, rightText, isGreen) {
@@ -1467,18 +1495,144 @@
         return '<div class="aqi-bar">' + segs + '</div><div class="meter-labels"><span class="ml-left">0 GOOD</span><span class="ml-right">300+ HAZ</span><div class="clear"></div></div>';
       }
 
+      function makeBriefCard(modLabel, kickerLabel, list, idxOffset, fallbackTitle, fallbackBrief, fallbackFooter) {
+        if (!list || list.length === 0) {
+          return {
+            mod: modLabel,
+            kicker: kickerLabel,
+            isBrief: true,
+            headline: fallbackTitle,
+            brief: fallbackBrief,
+            footer: fallbackFooter
+          };
+        }
+        var idx = (itemCycleIndex + idxOffset) % list.length;
+        var item = list[idx];
+        var scopeTag = item.regionLabel || item.tag || kickerLabel;
+        return {
+          mod: modLabel,
+          kicker: scopeTag,
+          isBrief: true,
+          headline: item.title,
+          brief: item.brief,
+          footer: (item.source || 'WIRE').toUpperCase() + ' &bull; ' + (item.age || 'LIVE') + ' &bull; ' + (idx + 1) + '/' + list.length
+        };
+      }
+
+      // Smart Jaipur -> India -> Asia -> Worldwide escalation for Crime & Man-Made Disasters
+      function resolveCrimeAlertList() {
+        if (!apiData || !apiData.irl || !apiData.irl.crime) {
+          return { scope: 'JAIPUR', items: [] };
+        }
+        var c = apiData.irl.crime;
+        var hasJaipur = c.jaipur && c.jaipur.length > 0;
+
+        // If Jaipur alerts exist and haven't repeated more than twice (0, 1, 2), prioritize Jaipur
+        if (hasJaipur && jaipurCrimeRepeatCount <= 2) {
+          return { scope: 'JAIPUR', items: c.jaipur };
+        }
+        // Broaden to India (repeats 3, 4, 5)
+        if (c.india && c.india.length > 0 && jaipurCrimeRepeatCount <= 5) {
+          return { scope: 'INDIA', items: c.india };
+        }
+        // Broaden to Asia (repeats 6, 7, 8)
+        if (c.asia && c.asia.length > 0 && jaipurCrimeRepeatCount <= 8) {
+          return { scope: 'ASIA', items: c.asia };
+        }
+        // Broaden to Worldwide
+        if (c.world && c.world.length > 0) {
+          return { scope: 'WORLDWIDE', items: c.world };
+        }
+        if (c.india && c.india.length > 0) return { scope: 'INDIA', items: c.india };
+        return { scope: 'JAIPUR', items: c.jaipur || [] };
+      }
+
+      // Prioritized Jaipur first, then continuously rotating Jaipur -> India -> Asia -> Worldwide
+      function resolveNaturalDisasterItem() {
+        if (!apiData || !apiData.irl || !apiData.irl.disasters) {
+          return {
+            mod: 'IRL // HAZARD',
+            kicker: 'JAIPUR',
+            isBrief: true,
+            headline: 'Scanning seismic & weather hazard feeds...',
+            brief: 'Monitoring Jaipur, India, Asia, and global USGS/GDACS natural disaster telemetry.',
+            footer: 'USGS &bull; GDACS LIVE MONITOR'
+          };
+        }
+
+        var d = apiData.irl.disasters;
+        var orderedPools = [];
+        if (d.jaipur && d.jaipur.length > 0) orderedPools.push({ name: 'JAIPUR', list: d.jaipur });
+        if (d.india && d.india.length > 0) orderedPools.push({ name: 'INDIA', list: d.india });
+        if (d.asia && d.asia.length > 0) orderedPools.push({ name: 'ASIA', list: d.asia });
+        if (d.world && d.world.length > 0) orderedPools.push({ name: 'WORLDWIDE', list: d.world });
+
+        if (orderedPools.length === 0) {
+          return {
+            mod: 'IRL // HAZARD',
+            kicker: 'CLEAR',
+            isBrief: true,
+            headline: 'No severe natural disasters reported',
+            brief: 'No active earthquakes, cyclones, or severe hazard alerts detected across monitored zones.',
+            footer: 'USGS &bull; GDACS LIVE MONITOR'
+          };
+        }
+
+        var pool = orderedPools[disasterRegionTurn % orderedPools.length];
+        var itemIdx = itemCycleIndex % pool.list.length;
+        var item = pool.list[itemIdx];
+
+        return {
+          mod: 'IRL // HAZARD',
+          kicker: pool.name,
+          isBrief: true,
+          headline: item.title,
+          brief: item.brief,
+          footer: (item.source || 'HAZARD').toUpperCase() + ' &bull; ' + (item.age || 'LIVE') + ' &bull; ZONE ' + ((disasterRegionTurn % orderedPools.length) + 1) + '/' + orderedPools.length
+        };
+      }
+
       function getGroupCards(groupIdx) {
         var city = (apiData && apiData.city) ? apiData.city : 'Jaipur';
 
+        // GROUP 01: TECH AROUND WORLD
         if (groupIdx === 0) {
-          var demo = getLiveDemographics();
+          var tList = apiData && apiData.tech ? apiData.tech.updates : [];
+          var gList = apiData && apiData.tech ? apiData.tech.giveaways : [];
+          var hList = apiData && apiData.tech ? apiData.tech.hackers : [];
+
           return [
-            { mod: 'S1 // GLOBAL', kicker: 'World Population', main: demo.pop, graphic: buildMeterHtml(demo.milestonePct, '8.30B', demo.milestonePct + '% TO 8.40B', false), footer: 'NET GROWTH: +2.67 HUMANS / SEC' },
-            { mod: 'S2 // UTC DAY', kicker: 'Births Today', main: demo.births, graphic: buildMeterHtml(demo.utcPct, '00:00 UTC', demo.utcPct + '% DAY ELAPSED', true), footer: 'GLOBAL RATE: ~4.50 BIRTHS / SEC' },
-            { mod: 'S3 // UTC DAY', kicker: 'Deaths Today', main: demo.deaths, graphic: buildMeterHtml(demo.utcPct, '00:00 UTC', demo.utcPct + '% DAY ELAPSED', false), footer: 'GLOBAL RATE: ~1.83 DEATHS / SEC' }
+            makeBriefCard(
+              'TECH // GLOBAL',
+              'Inventions & Tech',
+              tList,
+              0,
+              'Syncing global tech & invention briefings...',
+              'Fetching latest breakthroughs, scientific discoveries, AI models, and major platform updates.',
+              'GLOBAL TECH WIRE &bull; 45S ROLLOUT'
+            ),
+            makeBriefCard(
+              'FREE // CLAIM',
+              'Giveaways & Perks',
+              gList,
+              0,
+              'Scanning digital & physical freebies...',
+              'Checking claimable free games, cloud/server credits, AI perks, crypto drops, and physical freebies.',
+              'UNIVERSAL FREEBIE TRACKER'
+            ),
+            makeBriefCard(
+              'CYBER // OPS',
+              'Hackers & SecOps',
+              hList,
+              0,
+              'Loading cyber threat & tool intelligence...',
+              'Tracking active hacked scenarios, CISA exploited vulnerabilities, and open-source security tools.',
+              'CISA KEV &bull; THN &bull; OSS TOOLS'
+            )
           ];
         }
 
+        // GROUP 02: JAIPUR ATMOSPHERE & SOLAR
         if (groupIdx === 1) {
           var cWeather = { mod: 'S4 // ATMOS', kicker: city + ' Weather', main: '--', graphic: buildDualBoxHtml('CONDITION', 'SYNCING', 'FEELS LIKE', '--'), footer: 'WAITING FOR OPEN-METEO FEED' };
           if (apiData && apiData.weather) {
@@ -1502,30 +1656,36 @@
           return [cWeather, cAir, cSun];
         }
 
+        // GROUP 03: IRL ALERTS (CRIME/MAN-MADE, NATURAL DISASTERS, WORLD GOV ACTIONS)
         if (groupIdx === 2) {
-          var cFx = { mod: 'S8 // FOREX', kicker: 'USD &harr; INR Rate', main: '--', graphic: buildDualBoxHtml('$100 USD', '--', '&#8377;1,000 INR', '--'), footer: 'MID-MARKET EXCHANGE RATE' };
-          if (apiData && apiData.fx) {
-            cFx.main = '$1 = &#8377;' + apiData.fx.usdInr.toFixed(2);
-            cFx.graphic = buildDualBoxHtml('$100 USD', '&#8377;' + formatCommas(apiData.fx.inrPer100Usd), '&#8377;1,000 INR', '$' + (1000 / apiData.fx.usdInr).toFixed(2));
-            cFx.footer = 'LIVE INTERBANK USD/INR CONVERSION';
-          }
-          var cBtc = { mod: 'S6 // CRYPTO', kicker: 'Bitcoin (USD / INR)', main: '--', graphic: buildDualBoxHtml('INR VALUE', '--', '24H MOVE', '--'), footer: 'COINGECKO LIVE SPOT' };
-          if (apiData && apiData.btc) {
-            var sign = apiData.btc.change24h >= 0 ? '&#9650; +' : '&#9660; ';
-            var cls = apiData.btc.change24h >= 0 ? 'pos' : 'neg';
-            cBtc.main = '$' + formatCommas(apiData.btc.usd);
-            cBtc.graphic = buildDualBoxHtml('INR SPOT', formatInrCompact(apiData.btc.inr), '24H DELTA', '<span class="' + cls + '">' + sign + apiData.btc.change24h + '%</span>');
-            cBtc.footer = '1 BTC = &#8377;' + formatCommas(apiData.btc.inr) + ' INR';
-          }
-          var cGold = { mod: 'XAU // METAL', kicker: '24K Gold (USD / INR)', main: '--', graphic: buildDualBoxHtml('INDIAN 10G', '--', 'TROY OZ', '--'), footer: 'BULLION SPOT PRICE' };
-          if (apiData && apiData.gold) {
-            cGold.main = '$' + formatCommas(apiData.gold.usdOz) + '/oz';
-            cGold.graphic = buildDualBoxHtml('24K / 10 GRAMS', apiData.gold.inr10g ? ('&#8377;' + formatCommas(apiData.gold.inr10g)) : '--', 'GLOBAL XAU', '$' + formatCommas(apiData.gold.usdOz));
-            cGold.footer = 'LIVE SPOT GOLD IN USD &amp; INR (10G)';
-          }
-          return [cFx, cBtc, cGold];
+          var crimeResolved = resolveCrimeAlertList();
+          var cCrime = makeBriefCard(
+            'IRL // CRIME+',
+            crimeResolved.scope,
+            crimeResolved.items,
+            0,
+            'Monitoring ' + crimeResolved.scope + ' crime & incident wire...',
+            'Prioritizing new Jaipur crime and man-made incident alerts; auto-broadens to India, Asia & World.',
+            'SCOPE: ' + crimeResolved.scope + ' &bull; LIVE FEED'
+          );
+
+          var cDisaster = resolveNaturalDisasterItem();
+
+          var govList = apiData && apiData.irl ? apiData.irl.gov : [];
+          var cGov = makeBriefCard(
+            'GOV // WORLD',
+            'Global Policy',
+            govList,
+            0,
+            'Syncing world government statements & actions...',
+            'Tracking major national decrees, treaties, sanctions, and diplomatic actions worldwide.',
+            'MAJOR GOV WIRE &bull; FILTERED'
+          );
+
+          return [cCrime, cDisaster, cGov];
         }
 
+        // GROUP 04: GAMING (VALORANT, STEAM, LIVE GAMING BRIEFINGS)
         var cVal = { mod: 'RIOT // MMR', kicker: 'Valorant Comp Rank', main: '--', graphic: buildMeterHtml(0, '0 RR', '100 RR', false), footer: 'ARKEE#FTW &bull; AP SERVER' };
         if (apiData && apiData.valorant) {
           cVal.main = apiData.valorant.rank;
@@ -1546,26 +1706,16 @@
           cSteam.footer = 'GLOBAL CONCURRENT STEAM PLAYERS ONLINE';
         }
 
-        var cNews = {
-          mod: 'WIRE // LIVE',
-          kicker: 'Gaming World',
-          main: 'Syncing live gaming &amp; esports headlines...',
-          graphic: buildDualBoxHtml('OUTLET', 'SYNCING', 'REFRESH', 'EVERY 5 MIN'),
-          footer: 'LIVE MULTI-SOURCE GAMING WIRE',
-          isNews: true
-        };
-        if (apiData && apiData.news && apiData.news.length > 0) {
-          var idx = newsIndex % apiData.news.length;
-          var item = apiData.news[idx];
-          cNews.main = item.title;
-          cNews.graphic = buildDualBoxHtml(
-            'SOURCE WIRE',
-            item.source.toUpperCase(),
-            'PUBLISHED',
-            item.age || 'LIVE'
-          );
-          cNews.footer = 'STORY ' + (idx + 1) + ' OF ' + apiData.news.length + ' &bull; NEXT HEADLINE IN 5M';
-        }
+        var gNewsList = apiData && apiData.news ? apiData.news : [];
+        var cNews = makeBriefCard(
+          'WIRE // GAMING',
+          'Gaming Brief',
+          gNewsList,
+          0,
+          'Syncing live gaming & esports briefings...',
+          'Aggregating major game patches, tournament results, and studio announcements worldwide.',
+          'DOT ESPORTS &bull; PC GAMER &bull; IGN'
+        );
 
         return [cVal, cSteam, cNews];
       }
@@ -1578,14 +1728,21 @@
           document.getElementById('k-' + i).innerHTML = c.kicker;
 
           var hwEl = document.getElementById('hw-' + i);
-          var mainEl = document.getElementById('m-' + i);
-          hwEl.className = c.isNews ? 'card-hero-wrap news-wrap' : 'card-hero-wrap';
-          mainEl.className = c.isNews ? 'card-main news-body' : 'card-main';
-          mainEl.innerHTML = c.main;
-
           var graphicEl = document.getElementById('g-' + i);
-          graphicEl.style.display = 'block';
-          graphicEl.innerHTML = c.graphic;
+
+          if (c.isBrief) {
+            hwEl.className = 'card-hero-wrap brief-wrap';
+            hwEl.innerHTML =
+              '<div class="brief-headline">' + c.headline + '</div>' +
+              '<div class="brief-divider"></div>' +
+              '<div class="brief-summary">' + c.brief + '</div>';
+            graphicEl.style.display = 'none';
+          } else {
+            hwEl.className = 'card-hero-wrap';
+            hwEl.innerHTML = '<div class="card-main">' + c.main + '</div>';
+            graphicEl.style.display = 'block';
+            graphicEl.innerHTML = c.graphic;
+          }
 
           document.getElementById('f-' + i).innerHTML = c.footer;
         }
@@ -1595,12 +1752,25 @@
         }
       }
 
+      function onEnterGroup(groupIdx) {
+        if (groupIdx === 2) {
+          // Track how many times current Jaipur crime alerts have been viewed
+          if (apiData && apiData.irl && apiData.irl.crime && apiData.irl.crime.jaipur && apiData.irl.crime.jaipur.length > 0) {
+            jaipurCrimeRepeatCount++;
+            saveJaipurCrimeTracker();
+          }
+          // Rotate natural disaster region across Jaipur -> India -> Asia -> Worldwide
+          disasterRegionTurn++;
+        }
+      }
+
       function switchToGroup(targetIdx) {
         var rowEl = document.getElementById('cards-row');
         rowEl.className = 'cards-row fading';
         setTimeout(function () {
           currentGroup = targetIdx % totalGroups;
           groupStartTime = new Date().getTime();
+          onEnterGroup(currentGroup);
           renderCards();
           rowEl.className = 'cards-row';
         }, 200);
@@ -1609,12 +1779,13 @@
       function fetchStats() {
         var xhr = new XMLHttpRequest();
         xhr.open('GET', '/api/stats?t=' + new Date().getTime(), true);
-        xhr.timeout = 9500;
+        xhr.timeout = 10000;
         xhr.onreadystatechange = function () {
           if (xhr.readyState === 4) {
             if (xhr.status === 200) {
               try {
                 apiData = JSON.parse(xhr.responseText);
+                updateJaipurCrimeSignature(apiData);
                 var now = new Date();
                 document.getElementById('sync-led').className = 'led-dot live';
                 document.getElementById('sync-label').innerHTML = 'ONLINE &bull; ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
@@ -1792,12 +1963,11 @@
         if (nowMs - groupStartTime >= ROTATION_MS) {
           switchToGroup(currentGroup + 1);
         }
-        if (nowMs - lastNewsRotateTime >= NEWS_ROTATE_MS) {
-          lastNewsRotateTime = nowMs;
-          newsIndex++;
-          if (currentGroup === 3) {
-            renderCards();
-          }
+        if (nowMs - lastItemRotateTime >= ITEM_ROTATE_MS) {
+          lastItemRotateTime = nowMs;
+          itemCycleIndex++;
+          disasterRegionTurn++;
+          renderCards();
         }
         if (nowMs - lastQuoteRotateTime >= QUOTE_ROTATE_MS) {
           lastQuoteRotateTime = nowMs;
@@ -1805,9 +1975,6 @@
           renderQuote(true);
         }
         updateClock();
-        if (currentGroup === 0) {
-          renderCards();
-        }
       }, 250);
 
       setInterval(fetchStats, 60000);
